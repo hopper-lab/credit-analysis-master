@@ -1,0 +1,1102 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>재무분석 마스터 — Beta v3.1.6</title><style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#16243b;--muted:#6f7d91;--line:#dfe5ef;--accent:#2458d1;--pale:#edf3ff;--mint:#e4f5ed;--shadow:0 12px 38px rgba(31,48,77,.055)}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;line-height:1.65}button,input,textarea{font:inherit}button{cursor:pointer}header{background:#101d36;color:white;padding:24px clamp(18px,4vw,56px)}.top{max-width:1400px;margin:auto;display:flex;gap:18px;justify-content:space-between;align-items:center;flex-wrap:wrap}.brand{font-weight:850;font-size:22px;letter-spacing:-.7px}.sub{font-size:13px;color:#adbbd3}.tag{display:inline-block;border-radius:50px;padding:5px 11px;color:#b7d4ff;background:#21385d;font-size:12px;font-weight:700}.shell{max-width:1400px;margin:28px auto;padding:0 22px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px}.sidebar,.panel,.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.sidebar{padding:18px;height:max-content;position:sticky;top:16px}.sidebar h3{margin:0 0 18px;font-size:12px;color:var(--muted);letter-spacing:.5px}.nav{display:block;width:100%;text-align:left;border:0;border-radius:11px;background:transparent;padding:12px;margin:4px 0;font-weight:650;color:#3d4a5f}.nav.active{color:var(--accent);background:var(--pale)}.nav span{float:right;color:var(--muted);font-size:12px}.main{min-width:0}.breadcrumb{color:var(--muted);font-size:13px;margin:0 0 14px}.pageTitle{font-size:26px;letter-spacing:-.7px;margin:0 0 6px}.desc{color:var(--muted);margin:0 0 23px}.panel{padding:24px;margin-bottom:18px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card{padding:20px;text-align:left;border:1px solid var(--line);transition:.2s}.card:hover{transform:translateY(-2px);border-color:#99b3ed}.tiny{font-size:12px;color:var(--muted)}.card strong{display:block;font-size:18px;margin:4px 0}.pill{font-size:12px;color:var(--accent);background:var(--pale);padding:3px 9px;border-radius:99px}.chapterGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.chap{padding:16px;border:1px solid var(--line);border-radius:13px;background:white;text-align:left}.chap strong{display:block}.chap:hover{border-color:var(--accent)}.search{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:white;outline:none}.search:focus,textarea:focus,input:focus{border-color:var(--accent);outline:2px solid #cbdcff}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px;flex-wrap:wrap}.items{display:grid;gap:9px;max-height:520px;overflow:auto}.item{border:1px solid var(--line);background:white;border-radius:12px;padding:13px 16px;text-align:left;display:flex;justify-content:space-between;gap:14px;align-items:center}.item:hover{background:var(--pale)}.detailTop{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.btn{border:1px solid var(--line);background:white;border-radius:11px;padding:9px 13px;color:var(--ink);font-weight:700}.btn:hover{border-color:var(--accent);color:var(--accent)}.primary{background:var(--accent);color:white;border-color:var(--accent)}.primary:hover{color:white;background:#153eac}.formula{font-size:clamp(18px,2.2vw,27px);line-height:1.65;letter-spacing:-.5px;font-weight:780;text-align:center;padding:22px 14px;border-radius:14px;background:#edf3ff;overflow-wrap:anywhere}.formula.small{font-size:18px;font-weight:720;background:white;border:1px solid var(--line)}.sectionTitle{font-size:18px;margin:0 0 13px}.step{padding:16px 18px;border:1px solid var(--line);border-radius:13px;margin-top:11px}.stephead{display:flex;justify-content:space-between;align-items:center;gap:12px}.step .explanation{margin:7px 0;color:#65758d;font-size:13px}.equation{font-size:19px;font-weight:800;line-height:1.7;letter-spacing:-.4px;overflow-wrap:anywhere}.swap{border:1px solid #b9caf5;background:var(--pale);color:#234bb0;border-radius:9px;padding:4px 10px;font-size:12px;font-weight:750}.swap.active{background:#234bb0;color:white}.arrow{text-align:center;color:#7e9dc9;font-size:22px;padding:5px}.notice{background:#fff7e8;border:1px solid #f5e0b4;border-radius:12px;padding:11px 14px;font-size:13px;color:#81591b;margin-top:15px}.related{display:flex;gap:8px;flex-wrap:wrap}.related button{border:1px solid #cfddf9;background:#f8faff;color:#2458d1;border-radius:100px;padding:7px 12px;font-weight:650}.tabs{display:flex;gap:5px;background:#eef1f7;padding:5px;border-radius:12px;flex-wrap:wrap;margin-bottom:14px}.tabs button{flex:1;border:0;background:transparent;border-radius:9px;padding:10px;color:#64738b;font-size:13px;font-weight:700}.tabs button.active{background:#fff;color:#2458d1;box-shadow:0 2px 7px #0001}.quizbox{padding:17px;background:#f7f9fd;border-radius:12px}.quizbox input{max-width:180px;padding:10px;border:1px solid var(--line);border-radius:8px}.memo{width:100%;min-height:120px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:13px}.muted{color:var(--muted);font-size:13px}.foot{text-align:center;color:var(--muted);font-size:12px;padding:24px}.stats{display:flex;gap:10px;flex-wrap:wrap}.stat{padding:7px 12px;border:1px solid var(--line);border-radius:12px;background:white;color:#51617b;font-size:13px}.no{color:var(--muted);text-align:center;padding:45px 10px}.focus{outline:3px solid #c8dafb} @media(max-width:920px){.shell{grid-template-columns:1fr}.sidebar{position:static;display:flex;gap:8px;overflow:auto;align-items:center}.sidebar h3{display:none}.nav{white-space:nowrap;width:auto;margin:0}.cards{grid-template-columns:repeat(2,1fr)}}@media(max-width:540px){.shell{padding:0 12px;margin:16px auto}.panel{padding:17px}.pageTitle{font-size:23px}.cards,.chapterGrid{grid-template-columns:1fr}.equation{font-size:16px}header{padding:18px}.card{padding:15px}}
+.browse-chapter{margin:0 0 23px}.group-chapter{font-size:17px;margin:18px 0 12px;padding-bottom:9px;border-bottom:2px solid #dce7f8}.group-chapter span,.group-label span{font-size:12px;color:#72829a;font-weight:500;margin-left:7px}.category-block{background:#fbfcff;border:1px solid #e4eaf4;border-radius:13px;margin:12px 0;padding:14px}.group-label{font-size:15px;margin:0 0 6px}.category-block .item{width:100%;margin:8px 0}.category-block .item:last-child{margin-bottom:0}.math-expression{display:inline-flex;align-items:center;justify-content:center;gap:.32em;flex-wrap:wrap;vertical-align:middle;max-width:100%;white-space:normal}.math-op{padding:0 .14em}.frac{display:inline-flex;flex-direction:column;align-items:stretch;justify-content:center;vertical-align:middle;line-height:1.35;max-width:100%;font-size:.93em;min-width:55px}.frac .num{display:block;text-align:center;padding:.08em .45em .2em;border-bottom:2px solid currentColor;overflow-wrap:anywhere}.frac .den{display:block;text-align:center;padding:.22em .45em .08em;overflow-wrap:anywhere}.math-paren{display:inline-flex;align-items:center;gap:.12em}.formula,.equation{overflow-x:auto;word-break:normal;overflow-wrap:normal}.formula{min-height:93px;display:flex;align-items:center;justify-content:center}.equation{padding:12px 2px}@media(max-width:540px){.math-expression{font-size:.88em}.frac{font-size:.92em}.formula{padding:20px 8px}}
+/* Beta v0.5 — 탐색 전용 밀도 높은 대시보드 */
+#results.items{display:block;max-height:none;overflow:visible}
+.browse-chapter{margin:0 0 24px}
+.group-chapter{margin:16px 0 12px;font-size:16px;border-bottom:1px solid #dce7f8;padding-bottom:8px}
+.category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:10px}
+.category-block{margin:0;padding:12px 13px;background:#f9fbff;border-radius:13px}
+.category-block .group-label{font-size:13px;margin:0 0 8px}
+.category-block .muted{font-size:11px;line-height:1.35}
+.category-items{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px}
+.category-block .item{display:inline-flex;width:auto;max-width:100%;min-width:0;margin:0;border-radius:8px;padding:7px 9px;gap:0;background:white;flex:0 1 auto;align-items:center;justify-content:flex-start;box-shadow:none}
+.category-block .item strong{display:block;font-size:12px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+.category-block .item .tiny{display:none!important}
+.category-block .item .pill{display:none}
+.category-block .item:hover{border-color:#8aa7e2;background:#eaf1ff}
+@media(min-width:1250px){.category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){.category-grid{grid-template-columns:1fr}.category-items{gap:7px}}
+
+/* v0.7: 공식 탐색 그리드 글자 +1~2pt, 분류 설명의 가독성 개선 */
+.category-block .item strong{font-size:14px;line-height:1.5}
+.category-block .group-label{font-size:15px;line-height:1.45}
+.category-block .muted{font-size:13px;line-height:1.5}
+.category-block .item{padding:8px 10px}
+.category-grid{gap:12px}
+@media(max-width:680px){.category-block .item strong{font-size:14px}}
+
+/* Beta v0.9: 선택 가능한 구성항목과 대입 결과 */
+.sub-panel{border:1px solid #cbd9ef;background:linear-gradient(160deg,#f6f9ff,#fff);border-radius:16px;padding:17px;margin:13px 0}
+.sub-buttons{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
+.sub-token{cursor:pointer;border:1px solid #b9cbe8;border-radius:9px;padding:10px 13px;background:white;color:#1b467e;font-size:15px;font-weight:700;line-height:1.5}
+.sub-token.active{background:#235bd2;color:white;border-color:#235bd2}
+.sub-result{background:white;border:1px solid #e0e7f1;border-radius:12px;padding:15px;margin-top:11px}
+.sub-caption{font-size:13px;color:#697991;margin-bottom:7px}
+.sub-math{font-size:19px;line-height:1.9;overflow-x:auto}
+.sub-note{font-size:13px;color:#617086;line-height:1.6;margin:10px 0 0}
+.sub-label{font-weight:750;margin-bottom:8px}
+@media(max-width:680px){.sub-math{font-size:16px}.sub-token{font-size:14px}}
+
+/* v1.0 - formula tokens are native accessible buttons, not overlays on rendered text */
+.inline-lab{background:#f1f6ff;border:1px solid #cbd9f0;border-radius:16px;padding:22px 12px;margin:12px 0;text-align:center}
+.inline-math{display:flex;align-items:center;justify-content:center;gap:.38em;flex-wrap:wrap;font-size:clamp(16px,2vw,23px);font-weight:740;line-height:1.7;overflow-x:auto}
+.inline-math + .inline-math{margin-top:15px}
+.i-frac{display:inline-flex;flex-direction:column;vertical-align:middle;align-items:stretch;line-height:1.3;max-width:100%}
+.i-num,.i-den{display:flex;align-items:center;justify-content:center;gap:.2em;padding:.20em .36em;text-align:center}
+.i-num{border-bottom:2px solid #23385c}
+.i-token{border:1px dashed #7a9bd9;border-radius:8px;background:white;color:#204fa7;font-size:inherit;font-weight:inherit;padding:4px 8px;cursor:pointer;line-height:1.5;white-space:normal;max-width:100%}
+.i-token:hover,.i-token:focus-visible{border-color:#225be0;background:#e3edff;outline:2px solid #b3cdfc}
+.i-token[aria-pressed="true"]{background:#e6f1ff;border-style:solid}
+.i-token .i-frac{font-size:.87em}
+.i-tip{text-align:center;color:#61728c;font-size:13px;margin:8px 0 0}
+@media(max-width:600px){.inline-math{font-size:16px}.inline-lab{padding:16px 7px}.i-token{padding:4px 5px}}
+
+.concept-focus{border:1px solid #b8cdf7;border-radius:13px;background:#f0f5ff;padding:18px 20px;margin:13px 0 17px}.concept-eyebrow{font-size:12px;color:#2b57a5;font-weight:750;letter-spacing:.02em}.concept-focus p{margin:8px 0 0;font-size:18px;line-height:1.75;font-weight:570;color:#1c335b}.concept-focus strong{font-weight:850;color:#1246ae}.fbep-two-lines{display:flex;flex-direction:column;gap:7px;line-height:1.55;font-size:17px}.fbep-two-lines strong{display:block}@media(max-width:540px){.concept-focus p{font-size:16px}}
+.forest-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:19px}.forest-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.forest-card{border:1px solid var(--line);border-radius:15px;padding:19px;min-width:0;display:flex;flex-direction:column;gap:9px}.forest-card h3{margin:0;font-size:20px;letter-spacing:-.4px}.forest-overline{font-size:11px;color:#5b7298;font-weight:800;letter-spacing:.04em}.forest-question{font-size:16px;font-weight:800;line-height:1.45;margin:0;color:#193e79}.forest-purpose{font-size:13px;color:#586780;margin:0 0 5px}.forest-label{font-size:12px;font-weight:800;color:#5c6c84;margin-top:7px}.forest-prereq,.forest-formulas{display:flex;flex-wrap:wrap;gap:6px}.forest-prereq span{background:#f2f5fa;border-radius:7px;padding:5px 8px;font-size:12px}.forest-formula{background:#edf3ff;border:1px solid #d5e3ff;border-radius:8px;padding:7px 9px;font-size:13px;font-weight:750;color:#2458d1;line-height:1.35;text-align:left}.forest-formula:hover{background:#dbe8ff}.forest-pending{font-size:12px;color:#8c6336;background:#fff4e5;padding:7px 9px;border-radius:8px}.forest-interpret{background:#f8fafc;border-radius:10px;padding:11px 12px;margin-top:auto}.forest-interpret strong{font-size:12px}.forest-interpret p{margin:4px 0 0;font-size:12px;line-height:1.6;color:#56657a}.forest-source{border-top:1px solid var(--line);padding-top:8px;font-size:11px;color:#64758e}.forest-source summary{cursor:pointer}.forest-source a{display:inline-block;margin:6px 10px 0 0;color:#2458d1}.forest-source small{display:block;margin-top:6px}@media(max-width:1150px){.forest-grid{grid-template-columns:1fr}}.forest4-flow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;background:#f3f7fe;border:1px solid #dce7f7;padding:13px;border-radius:12px;margin:14px 0 5px}.forest4-flow span{font-size:13px;font-weight:750;color:#1d457e}.forest4-flow b{color:#8aa4c9}.forest4-caveat{font-size:12px;margin:6px 0 15px}.forest4-compare{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin-top:19px}.forest4-compare>div:not(.forest4-vs){background:#f6f8fb;border:1px solid #e1e7f0;border-radius:12px;padding:15px}.forest4-compare strong{font-size:15px}.forest4-compare p{font-size:13px;color:#687991;margin:6px 0 0}.forest4-vs{font-size:23px;color:#8aa4c9}.forest4-note{margin-top:12px;background:#edf4ff;border-radius:12px;padding:15px;color:#234777}.forest4-note p{font-size:13px;line-height:1.65;margin:6px 0}.forest4-note small{font-size:11px;color:#667d9b}@media(max-width:650px){.forest4-compare{grid-template-columns:1fr}.forest4-vs{text-align:center;transform:rotate(90deg)}}
+/* 영업이익 경로 선택: 기존 클릭형 치환을 방해하지 않는 별도 컨트롤 */
+.oper-choice{margin:12px 0;padding:12px 14px;border:1px solid #cbdcf2;border-radius:12px;background:#f5f9ff;font-size:13px}
+.oper-choice-buttons{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.oper-choice-btn{border:1px solid #cbd6e4;background:#fff;color:#203b5c;padding:9px 10px;border-radius:9px;cursor:pointer;font:inherit;text-align:left}
+.oper-choice-btn.selected{background:#dcecff;border-color:#6c9ad0;font-weight:700}
+.oper-choice .i-tip{margin:9px 0 0}
+</style><style>.forest5-primary{margin:12px 0 14px;background:#fcfdff}.forest5-minor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.forest5-minor .forest-card h3{font-size:17px}.forest5-minor .forest-card{padding:16px}.forest5-minor .forest-purpose{line-height:1.7}@media(max-width:720px){.forest5-minor{grid-template-columns:1fr}}</style><style>
+.multiple-reading{display:grid;gap:8px;margin-top:12px}.multiple-reading>div{display:flex;gap:10px;align-items:flex-start;background:rgba(128,128,128,.075);border:1px solid rgba(128,128,128,.15);border-radius:9px;padding:10px 12px;font-size:13px;line-height:1.58}.multiple-reading b{min-width:42px;font-size:13px}.multiple-reading span{flex:1}@media(max-width:560px){.multiple-reading>div{flex-direction:column;gap:3px}}
+</style>
+<style>.forest67-distinction{padding:16px;border:1px solid #d5e3f6;background:#f4f8ff;border-radius:14px;margin-bottom:15px}.forest67-distinction>b{color:#214777;font-size:15px}.forest67-compare{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}.forest67-compare>div{background:white;border:1px solid #e0e8f5;border-radius:10px;padding:12px}.forest67-compare strong{font-size:13px;color:#263e65}.forest67-compare p{font-size:12px;line-height:1.6;color:#586780;margin:5px 0 0}.forest67-distinction small{color:#687991;font-size:11px}@media(max-width:720px){.forest67-compare{grid-template-columns:1fr}}</style><style>.toc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.toc-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:19px;display:flex;align-items:center;gap:12px;text-align:left;min-height:75px}.toc-item:hover{border-color:#91afe9;background:#f7faff}.toc-no{font-size:13px;color:#2458d1;white-space:nowrap;font-weight:800}.toc-item strong{font-size:16px;flex:1}.toc-arrow{color:#7895bd}.forest-chapter-nav{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:18px}.forest-chapter-nav select{flex:1;min-width:210px;border:1px solid var(--line);border-radius:10px;background:white;padding:10px 12px;font:inherit;color:var(--ink)}@media(max-width:680px){.toc-list{grid-template-columns:1fr}.forest-chapter-nav select{order:3;flex-basis:100%}}</style><style id="v24-reading-hierarchy">
+/* Guidance stays secondary; the actual learning content is the visual focus. */
+.forest-card .forest-purpose, .forest5-minor .forest-purpose {font-size:16px;line-height:1.75;color:#172235;font-weight:450;}
+.forest-card .forest-question {font-size:17px;line-height:1.55;color:#172f58;}
+.forest-card .forest-interpret p {font-size:15px;line-height:1.7;color:#172235;}
+.forest-card .forest-interpret strong {font-size:13px;color:#263955;}
+.forest-card .forest-prereq span {font-size:13px;color:#29374e;}
+.forest5-primary .forest-purpose,.forest5-primary p:not(.muted) {color:#172235;}
+.forest67-compare p {font-size:15px;color:#172235;line-height:1.7;}
+.forest4-compare p,.forest4-note p,.forest4-caveat {font-size:15px;line-height:1.7;color:#172235;}
+.multiple-reading>div,.multiple-reading span {font-size:14px;line-height:1.7;color:#172235;}
+.forest4-flow span{font-size:14px;}
+.forest-back-nav {display:flex;justify-content:flex-start;margin:0 0 14px;}
+.forest-back-button {font-weight:750;border-color:#bbceed;color:#234777;background:#edf3ff;}
+.forest-back-button:hover {background:#e0eaff;}
+@media(max-width:650px){.forest-card .forest-purpose{font-size:15px}.forest-card .forest-interpret p{font-size:14px}}
+</style><style id="v26-step-navigation">
+.step-navigation{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;margin:0 0 20px;padding:12px 14px;background:white;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.step-nav-left{justify-self:start}.step-nav-right{justify-self:end}.step-nav-center{display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap}.step-nav-label{font-size:12px;font-weight:750;color:#546984;white-space:nowrap}.step-nav-select{border:1px solid var(--line);border-radius:9px;padding:8px;max-width:260px;min-width:150px;background:#fff;color:var(--ink);font:inherit;font-size:13px}.step-navigation .btn{font-size:13px;white-space:nowrap}
+@media(max-width:680px){.step-navigation{grid-template-columns:1fr 1fr}.step-nav-center{grid-column:1/-1;grid-row:1}.step-nav-left{grid-column:1;grid-row:2}.step-nav-right{grid-column:2;grid-row:2}.step-navigation .btn{white-space:normal;text-align:center}}
+</style><style id="memorize-v27">
+.memory-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:16px}.memory-controls label{display:grid;gap:4px;font-size:12px;color:var(--muted);font-weight:700}.memory-controls select{border:1px solid var(--line);border-radius:9px;padding:10px;background:#fff;color:var(--ink)}
+.memory-stats{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.memory-stats span{background:#f0f4fa;border-radius:10px;padding:9px 13px;font-size:13px;font-weight:700}.memory-stats .stat-unknown{background:#fee2e2;color:#991b1b;border:1px solid #fecaca}.memory-stats .stat-unsure{background:#fef3c7;color:#92400e;border:1px solid #fde68a}.memory-stats .stat-done{background:#dcfce7;color:#166534;border:1px solid #bbf7d0}.memory-dot{font-size:17px;vertical-align:-1px;margin-right:5px}.memory-actions .selected{border-color:#445b80!important;background:#f0f4fa!important;color:#14243d!important}.memory-utility{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}.memory-reset{font-size:12px;border:1px solid #e1b5b5;background:#fff8f8;color:#9b2323;padding:8px 12px;border-radius:9px;cursor:pointer}.memory-persist{font-size:12px;color:#52647f}
+.memory-card{border:1px solid var(--line);border-radius:18px;padding:22px;background:#fff}.memory-heading{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.memory-hidden{min-height:135px;display:grid;place-items:center;text-align:center;color:var(--muted);background:#f6f8fc;border:1px dashed #c8d4e8;border-radius:14px;padding:20px;margin:16px 0}.memory-answer{min-height:135px;display:grid;place-items:center;gap:10px;background:#f0f5ff;border-radius:14px;padding:18px 10px;margin:16px 0}.memory-answer .math-display{max-width:100%;overflow-x:auto}.memory-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.memory-actions button{flex:1;min-width:100px}.memory-actions .selected{background:#e4edff;border-color:#4777d1;color:#204baf}.memory-counter{color:var(--muted);font-size:13px}.memory-footnote{color:var(--muted);font-size:12px;margin-top:12px}
+@media(max-width:540px){.memory-card{padding:14px}.memory-controls{display:grid;grid-template-columns:1fr 1fr}.memory-controls label select{width:100%}}
+</style><style id="v29-memory-polish">
+/* Progress cards: around 75% of the previous visual footprint. */
+.memory-stats{gap:7px;margin:12px 0}
+.memory-stats span{font-size:12px;padding:7px 10px;border-radius:8px;line-height:1.25}
+/* Answer assessment buttons have a consistent soft-gray surface. */
+.memory-card .memory-actions button{background:#eef1f5;border:1px solid #d6dce5;color:#25364f}
+.memory-card .memory-actions button:hover{background:#e1e7ef}
+.memory-card .memory-actions button.selected{background:#e1e7ef!important;border-color:#778ba8!important;color:#14243d!important}
+/* Keep the study-detail action visually aligned with formula boxes. */
+.memory-card .memory-actions button.memory-detail-link{background:#f0f5ff;border-color:#c6d8fa;color:#204b89;font-weight:750}
+.memory-card .memory-actions button.memory-detail-link:hover{background:#e3edff;border-color:#96b5ed}
+</style><style id="v291-memory-buttons-fix">
+/* Keep assessment controls gray, without affecting navigation controls. */
+.memory-card .memory-assess button{background:#eef1f5;border:1px solid #d6dce5;color:#25364f}
+.memory-card .memory-assess button:hover{background:#e1e7ef}
+.memory-card .memory-assess button.selected{background:#e1e7ef!important;border-color:#778ba8!important;color:#14243d!important}
+/* Navigation: previous/next pure white; study details light sky blue. */
+.memory-card .memory-nav-actions button:not(.memory-detail-link){background:#fff!important;border:1px solid #d6dce5!important;color:#25364f!important}
+.memory-card .memory-nav-actions button:not(.memory-detail-link):hover{background:#f8fafc!important}
+.memory-card .memory-nav-actions button.memory-detail-link{background:#f0f5ff!important;border:1px solid #c6d8fa!important;color:#204b89!important;font-weight:750}
+.memory-card .memory-nav-actions button.memory-detail-link:hover{background:#e3edff!important;border-color:#96b5ed!important}
+</style><style id="v30-memory-answer-enhance">
+/* Scoped to the revealed memory answer; leave all other formula/detail UI untouched. */
+.memory-card .memory-answer {padding:26px 20px;min-height:165px;}
+.memory-card .memory-answer .math-expression {font-size:clamp(16px,1.62vw,22.5px);font-weight:800;color:#14243d;line-height:1.8;}
+.memory-card .memory-answer .frac {font-size:1em;font-weight:800;}
+.memory-card .memory-answer .num,.memory-card .memory-answer .den {font-weight:800;}
+.memory-card .memory-answer .math-op {font-weight:800;}
+@media(max-width:650px){.memory-card .memory-answer{padding:18px 9px}.memory-card .memory-answer .math-expression{font-size:16px}}
+</style><style id="v315-backup">
+.memory-backup{border:1px solid #cbd9ef;background:#f8fbff;border-radius:13px;margin-top:15px;padding:15px;display:grid;gap:9px}
+.memory-backup strong{font-size:15px}.memory-backup p{font-size:13px;color:#536780;line-height:1.6;margin:3px 0}
+.memory-backup-actions{display:flex;gap:8px;flex-wrap:wrap}
+.memory-backup-actions .btn{background:white}
+.memory-backup small{font-size:12px;color:#64748b;line-height:1.6}
+</style>
+<style id="v316-learning-ux">
+/* Progressive UX enhancement: original navigation, formulas, and storage IDs remain intact. */
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #79a9fa;outline-offset:3px}
+.learning-home-head{display:grid;gap:7px;margin:0 0 18px}
+.learning-home-head h1{margin:0;font-size:clamp(24px,3vw,30px);line-height:1.3;letter-spacing:-.8px}
+.learning-home-head p{margin:0;color:#5b6b83;max-width:680px}
+.learning-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-bottom:20px}
+.learning-path{display:flex;flex-direction:column;gap:9px;text-align:left;border:1px solid #d1def2;background:#fff;border-radius:16px;padding:21px;min-width:0;box-shadow:var(--shadow)}
+.learning-path:hover{border-color:#7ea5ed;background:#f9fbff}
+.learning-path-label{font-size:12px;color:#28539c;font-weight:800}
+.learning-path strong{font-size:19px;line-height:1.4}
+.learning-path span:not(.learning-path-label){font-size:13px;color:#61718a}
+.learning-path .learning-path-link{margin-top:auto;font-weight:800;color:#2458d1}
+.learning-section-label{margin:22px 0 12px;font-size:17px}
+.memory-progress{display:grid;gap:9px;margin:0 0 18px}
+.memory-progress-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px;font-weight:750}
+.memory-progress-track{height:12px;border-radius:50px;overflow:hidden;background:#edf1f6}
+.memory-progress-value{height:100%;background:#3978d6;border-radius:50px;transition:width .2s}
+.memory-quick-title{font-size:13px;font-weight:750;color:#43536b;margin:10px 0 6px}
+.memory-quick{display:flex;flex-wrap:wrap;gap:7px}
+.memory-quick button{background:white;color:#264165;border:1px solid #d3deef;padding:8px 12px;border-radius:10px;font-weight:750;font-size:13px}
+.memory-quick button:hover,.memory-quick button.active{background:#eaf1ff;border-color:#85a8e5;color:#184aa6}
+@media(max-width:680px){.learning-paths{grid-template-columns:1fr}.learning-path{padding:17px}.memory-progress-track{height:10px}}
+</style><style id="v317-smart-learning-map">
+/* Section 2 pilot only */
+.smart-map{--sm-blue:#2459c3;--sm-ink:#152746;--sm-muted:#53657c;--sm-line:#dce5f1;--sm-pale:#edf3ff;color:var(--sm-ink);display:grid;gap:20px}
+.smart-map *{min-width:0}
+.smart-map .sm-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.smart-map .sm-kicker{color:var(--sm-blue);font-size:12px;font-weight:750;letter-spacing:.035em;margin:0 0 6px}
+.smart-map h1{font-size:clamp(25px,3vw,34px);line-height:1.25;letter-spacing:-.045em;margin:0 0 8px}
+.smart-map .sm-intro{font-size:15px;color:var(--sm-muted);margin:0;max-width:52ch}
+.smart-map .sm-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.smart-map .sm-topic{display:grid;gap:8px;align-content:start;text-align:left;background:white;border:1px solid var(--sm-line);border-radius:12px;padding:16px;color:var(--sm-ink);min-height:132px}
+.smart-map .sm-topic:hover,.smart-map .sm-topic[aria-pressed=true]{border-color:var(--sm-blue);background:var(--sm-pale)}
+.smart-map .sm-topic[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--sm-blue)}
+.smart-map .sm-meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--sm-muted);font-weight:650}
+.smart-map .sm-topic strong{font-size:16px;line-height:1.4;letter-spacing:-.025em}
+.smart-map .sm-topic small{font-size:13px;color:var(--sm-muted);line-height:1.5}
+.smart-map .sm-content{display:grid;gap:12px}
+.smart-map .sm-detail{border:1px solid var(--sm-line);border-radius:14px;background:white;padding:clamp(16px,2.5vw,30px);display:grid;gap:20px}
+.smart-map .sm-detail h2{font-size:clamp(19px,2.2vw,25px);line-height:1.4;margin:0 0 8px;letter-spacing:-.035em}
+.smart-map .sm-detail p{margin:0;line-height:1.7;overflow-wrap:anywhere}
+.smart-map .sm-purpose{font-size:15px;color:var(--sm-muted);max-width:66ch}
+.smart-map .sm-label{font-size:13px;font-weight:750;color:var(--sm-ink);margin:0 0 10px}
+.smart-map .sm-formulas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.smart-map .sm-formula{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;color:#17489e;background:#f6f9ff;border:1px solid #d6e3f9;border-radius:9px;min-height:46px;padding:11px 12px;font-size:14px;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+.smart-map .sm-formula:hover{background:#e8f0ff;border-color:var(--sm-blue)}
+.smart-map .sm-formula span[aria-hidden]{flex:none}
+.smart-map .sm-interpret{border-left:3px solid var(--sm-blue);padding:0 0 0 14px}
+.smart-map .sm-interpret p{font-size:15px}
+.smart-map .sm-prereq{display:flex;flex-wrap:wrap;gap:6px}
+.smart-map .sm-prereq span{font-size:13px;line-height:1.5;background:#f1f4f8;border-radius:6px;padding:6px 9px;overflow-wrap:anywhere}
+.smart-map .sm-source{border-top:1px solid var(--sm-line);padding-top:12px;color:var(--sm-muted);font-size:12px}
+.smart-map .sm-source summary{cursor:pointer;min-height:32px}
+.smart-map .sm-source a{color:var(--sm-blue);display:inline-block;padding:6px 12px 6px 0}
+.smart-map .sm-source small{display:block;font-size:12px;margin-top:5px}
+.smart-map .sm-note{font-size:13px;color:var(--sm-muted);margin:0;line-height:1.7}
+@media(max-width:680px){.smart-map{gap:15px}.smart-map .sm-overview{grid-template-columns:1fr;gap:7px}.smart-map .sm-topic{min-height:0;padding:12px;gap:4px;grid-template-columns:1fr auto}.smart-map .sm-meta{grid-column:2;grid-row:1;gap:7px}.smart-map .sm-topic strong{grid-column:1;grid-row:1;font-size:15px}.smart-map .sm-topic small{grid-column:1/-1}.smart-map .sm-formulas{grid-template-columns:1fr}.smart-map .sm-detail{gap:17px}}
+</style><style id="smart-map-formula-dialog">
+.map-formula-dialog{width:min(600px,calc(100% - 28px));max-height:calc(100% - 28px);padding:0;border:1px solid #dce5f1;border-radius:18px;background:#fff;color:#152746;box-shadow:0 24px 80px #14274633;overflow:auto;overscroll-behavior:contain}
+.map-formula-dialog::backdrop{background:#13233b88}
+body:has(.map-formula-dialog[open]){overflow:hidden}
+.map-formula-inner{padding:clamp(18px,4vw,30px);display:grid;gap:20px}
+.map-formula-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.map-formula-head>div{min-width:0}
+.map-formula-head p{font-size:12px;color:#53657c;margin:0 0 6px}
+.map-formula-head h2{font-size:clamp(20px,3vw,26px);line-height:1.4;letter-spacing:-.035em;margin:0;overflow-wrap:anywhere}
+.map-formula-close{flex:none;width:44px;height:44px;border:1px solid #dce5f1;border-radius:10px;background:white;color:#53657c;font-size:25px;line-height:1}
+.map-formula-close:hover{background:#edf3ff;color:#2459c3}
+.map-formula-body{min-width:0}
+.map-formula-body .formula{background:#edf3ff;color:#152746;padding:22px 12px;min-height:100px;font-size:clamp(16px,2.4vw,23px);overflow-wrap:anywhere}
+.map-formula-body .math-expression{overflow-wrap:anywhere}
+.map-formula-label{margin:0 0 8px;font-size:13px;font-weight:750;color:#2459c3}
+.map-formula-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.map-formula-actions button{min-height:44px}
+.map-formula-hint{font-size:13px;color:#53657c;margin:0;line-height:1.65}
+@media(max-width:540px){.map-formula-inner{gap:16px}.map-formula-actions button{flex:1}.map-formula-body .formula{padding:18px 8px}}
+</style><style id="smart-map-chapter-buttons">
+.step-navigation.map-step-navigation{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.map-step-navigation .step-nav-center{grid-column:1/-1;grid-row:2;display:block;min-width:0}
+.map-step-navigation .step-nav-left{grid-column:1;grid-row:1}
+.map-step-navigation .step-nav-right{grid-column:2;grid-row:1}
+.map-chapter-buttons{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.map-chapter-button{min-height:44px;padding:8px 5px;font-weight:750;font-size:14px;color:#152746;background:#fff;border:1px solid #dce5f1;border-radius:10px;white-space:nowrap}
+.map-chapter-button[aria-current="true"]{background:#2459c3;color:white;border-color:#2459c3}
+.map-chapter-button:not([aria-current="true"]):hover{background:#edf3ff;border-color:#2459c3}
+@media(max-width:540px){.map-chapter-buttons{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.map-step-navigation .btn{font-size:12px;white-space:normal}}
+</style><style id="smart-formula-dictionary">
+.formula-dictionary{--fd-blue:#2459c3;--fd-ink:#152746;--fd-muted:#53657c;--fd-line:#dce5f1;display:grid;gap:16px;color:var(--fd-ink);min-width:0}
+.fd-head h1{font-size:clamp(25px,3vw,34px);line-height:1.3;letter-spacing:-.045em;margin:0 0 6px}
+.fd-head p{margin:0;color:var(--fd-muted);font-size:15px}
+.fd-searchbar{background:white;border:1px solid var(--fd-line);border-radius:14px;padding:16px;display:grid;gap:12px;min-width:0}
+.fd-inputrow{display:flex;gap:8px;align-items:center;min-width:0}
+.fd-inputrow input{min-width:0;flex:1;min-height:48px;border:1px solid #b9c9e0;border-radius:10px;padding:10px 12px;background:white;color:var(--fd-ink)}
+.fd-inputrow button,.fd-tools button{min-height:44px}
+.fd-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--fd-muted)}
+.fd-tools select{font:inherit;color:var(--fd-ink);min-height:44px;max-width:100%;padding:8px;border:1px solid var(--fd-line);border-radius:9px;background:white}
+.fd-list{display:grid;gap:8px;min-width:0}
+.fd-card{border:1px solid var(--fd-line);background:white;border-radius:12px;min-width:0;overflow:hidden}
+.fd-toggle{border:0;background:white;color:var(--fd-ink);text-align:left;display:flex;align-items:center;justify-content:space-between;width:100%;gap:10px;padding:15px 17px;min-height:64px}
+.fd-toggle:hover{background:#f6f9ff}.fd-toggle[aria-expanded=true]{background:#f7faff}
+.fd-toggle>span:first-child{display:grid;gap:3px;min-width:0}.fd-toggle strong{font-size:16px;line-height:1.45;overflow-wrap:anywhere}.fd-meta{font-size:12px;color:var(--fd-muted);line-height:1.45}.fd-meaning{font-size:13px;color:var(--fd-muted);line-height:1.55}.fd-chevron{font-size:17px;color:var(--fd-blue);flex:none}
+.fd-body{padding:4px 17px 17px;display:grid;gap:13px;min-width:0}.fd-body .formula{font-size:clamp(16px,2vw,22px);min-height:76px;background:#edf3ff;color:var(--fd-ink);padding:17px 8px;overflow-wrap:anywhere}.fd-body .math-expression,.fd-body .math-paren{overflow-wrap:anywhere;flex-wrap:wrap;min-width:0;max-width:100%}
+.fd-footer{display:flex;justify-content:flex-end}.fd-footer button{min-height:44px}
+.fd-card mark{background:#dbe9ff;color:#17489e;border-radius:2px;padding:0 1px}
+.fd-empty{text-align:center;color:var(--fd-muted);padding:34px 12px}
+@media(max-width:540px){.fd-searchbar{padding:12px}.fd-toggle{padding:13px 12px}.fd-body{padding:3px 12px 13px}.fd-toggle strong{font-size:15px}.fd-tools{gap:5px}}
+</style><style id="smart-map-unified">
+.smart-map .sm-overview.sm-count-2,.smart-map .sm-overview.sm-count-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.smart-map .sm-topic{min-height:112px}
+.smart-map .sm-intro{max-width:72ch}
+.smart-map .sm-topic small{overflow-wrap:anywhere}
+.smart-map .sm-context{background:#fff;border:1px solid var(--sm-line);border-radius:12px;padding:12px 16px;color:var(--sm-ink)}
+.smart-map .sm-context>summary{cursor:pointer;font-size:14px;font-weight:750;min-height:36px;padding:8px 0}
+.smart-map .sm-context-inner{display:grid;gap:10px;min-width:0}
+.smart-map .sm-context-inner>*{max-width:100%;margin:0}
+.smart-map .forest-source{background:white;border:1px solid var(--sm-line);border-radius:12px;padding:12px 16px}
+.smart-map .forest4-flow{flex-wrap:wrap}
+.smart-map .forest4-flow span{overflow-wrap:anywhere}
+@media(max-width:680px){.smart-map .sm-overview.sm-count-2,.smart-map .sm-overview.sm-count-4{grid-template-columns:1fr}.smart-map .sm-topic{min-height:0}.smart-map .sm-topic .sm-meta{white-space:nowrap}.smart-map .forest4-compare,.smart-map .forest67-compare{grid-template-columns:1fr}.smart-map .sm-context{padding:10px 12px}}
+</style><style id="smart-home-and-contents">
+.brand-home{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}.brand-home:focus-visible{outline:2px solid #b3c7e9;outline-offset:5px;border-radius:4px}
+.smart-home,.smart-toc{--home-ink:#152746;--home-blue:#2459c3;--home-muted:#53657c;--home-line:#dce5f1;color:var(--home-ink);display:grid;gap:20px;min-width:0}
+.smart-home .home-hero{background:#fff;border:1px solid var(--home-line);border-radius:16px;padding:clamp(22px,4vw,38px);display:grid;gap:14px}
+.home-eyebrow{font-size:12px;font-weight:800;color:var(--home-blue);letter-spacing:.045em;margin:0}
+.smart-home h1,.smart-toc h1{font-size:clamp(26px,3.4vw,36px);line-height:1.3;letter-spacing:-.045em;margin:0;overflow-wrap:anywhere}
+.smart-home p,.smart-toc p{margin:0;color:var(--home-muted);line-height:1.7;overflow-wrap:anywhere}
+.home-hero p:not(.home-eyebrow){max-width:62ch}.home-stats{display:flex;gap:9px;flex-wrap:wrap;margin-top:5px}.home-stats span{border:1px solid var(--home-line);border-radius:8px;padding:6px 10px;font-size:13px;color:var(--home-muted)}.home-stats b{color:var(--home-ink)}
+.smart-home .learning-paths{margin:0;gap:12px}.smart-home .learning-path{box-shadow:none;min-height:152px;padding:20px;border-color:var(--home-line);border-radius:13px;color:var(--home-ink)}.smart-home .learning-path:first-child{background:#edf3ff;border-color:#bcd1f7}.smart-home .learning-path:hover{border-color:var(--home-blue)}.smart-home .learning-path strong{font-size:20px;letter-spacing:-.025em}.smart-home .learning-path .learning-path-link{color:var(--home-blue);font-size:14px;padding-top:8px}
+.home-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.home-quick button{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;background:white;border:1px solid var(--home-line);border-radius:12px;min-height:64px;padding:14px 16px;color:var(--home-ink)}.home-quick button:hover{border-color:var(--home-blue);background:#f9fbff}.home-quick button span:first-child{display:grid;gap:2px;min-width:0}.home-quick small{font-size:12px;color:var(--home-muted)}.home-quick button>span:last-child{color:var(--home-blue);flex:none}
+.home-section-title{font-size:15px;margin:0 0 10px;letter-spacing:-.02em}
+.smart-toc .toc-head{display:grid;gap:7px}.smart-toc .toc-book{font-size:13px;color:var(--home-muted)}.smart-toc .toc-sheet{border:1px solid var(--home-line);border-radius:14px;background:#fff;overflow:hidden}.smart-toc .toc-chapter{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 22px;border-bottom:1px solid var(--home-line);background:#f8faff}.smart-toc .toc-chapter h2{font-size:18px;letter-spacing:-.025em;margin:0}.smart-toc .toc-chapter span{font-size:12px;color:var(--home-muted);flex:none}
+.smart-toc .toc-list{display:grid;grid-template-columns:1fr;gap:0}.smart-toc .toc-item{display:grid;grid-template-columns:55px minmax(0,1fr) auto;align-items:center;gap:12px;text-align:left;width:100%;background:white;border:0;border-radius:0;border-bottom:1px solid #e9eef6;box-shadow:none;padding:18px 22px;color:var(--home-ink);min-height:62px}.smart-toc .toc-item:last-child{border-bottom:0}.smart-toc .toc-item:hover{background:#f4f8ff}.smart-toc .toc-no{color:var(--home-muted);font-size:13px;font-weight:650;background:none;padding:0;border-radius:0}.smart-toc .toc-item strong{font-size:16px;font-weight:650;overflow-wrap:anywhere}.smart-toc .toc-arrow{color:var(--home-blue);font-size:18px;background:none;padding:0}.smart-toc .toc-note{font-size:12px}
+@media(max-width:680px){.smart-home,.smart-toc{gap:16px}.smart-home .learning-paths,.home-quick{grid-template-columns:1fr}.smart-home .learning-path{min-height:0;padding:17px}.smart-toc .toc-item{grid-template-columns:42px minmax(0,1fr) 20px;gap:8px;padding:15px 13px}.smart-toc .toc-item strong{font-size:14px}.smart-toc .toc-chapter{padding:15px 13px}.smart-toc .toc-chapter h2{font-size:16px}}
+</style><style id="smart-detail-pilot">
+.smart-detail{--sd-blue:#2459c3;--sd-ink:#152746;--sd-muted:#53657c;--sd-line:#dce5f1;display:grid;gap:16px;color:var(--sd-ink);min-width:0}
+.sd-heading{display:grid;gap:7px}.sd-heading h1{font-size:clamp(26px,3.3vw,36px);line-height:1.35;letter-spacing:-.045em;margin:0}.sd-heading p{margin:0;color:var(--sd-muted);line-height:1.7}.sd-kicker{font-size:12px;font-weight:750;color:var(--sd-blue);letter-spacing:.02em}
+.sd-status{font-size:12px;color:var(--sd-muted)}
+.sd-section{background:#fff;border:1px solid var(--sd-line);border-radius:14px;padding:clamp(16px,2.6vw,28px);min-width:0;display:grid;gap:12px}
+.sd-section h2,.sd-section h3{font-size:16px;letter-spacing:-.02em;margin:0}.sd-section p{margin:0;overflow-wrap:anywhere}.sd-section .sd-desc{color:var(--sd-muted);font-size:13px;line-height:1.65}
+.sd-formula .inline-lab{background:#edf3ff;border:0;border-radius:12px;padding:clamp(16px,3vw,30px) 12px;margin:0;min-width:0}
+.sd-formula .inline-math{font-size:clamp(17px,2.3vw,25px);font-weight:750;color:var(--sd-ink);line-height:1.6;overflow-wrap:anywhere;overflow-x:auto;max-width:100%;min-width:0}
+.sd-formula .inline-math+.inline-math{margin-top:16px}.sd-formula .i-frac,.sd-formula .i-num,.sd-formula .i-den{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.sd-formula .i-token{border:1px dashed #82a1df;background:#fff;color:#2459c3;padding:5px 9px;min-height:38px;max-width:100%;overflow-wrap:anywhere}
+.sd-formula .i-token[aria-pressed=true]{background:#fff;border:1px solid #2459c3;box-shadow:inset 0 0 0 1px #c6d8fb}
+.sd-formula .oper-choice{margin:16px 0 0;background:#fff;border:1px solid #d4e0f5;text-align:left;padding:14px}
+.sd-formula .oper-choice-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.sd-formula .oper-choice-btn{min-height:44px;overflow-wrap:anywhere;white-space:normal;font-size:13px}.sd-formula .oper-choice-btn.selected{background:#edf3ff;color:#2459c3;border-color:#2459c3}
+.sd-formula .notice{background:#f6f8fc;border:1px solid #dce5f1;color:#344966;line-height:1.7;font-size:13px;margin:0;padding:12px 14px}
+.sd-related .related{display:flex;gap:8px;flex-wrap:wrap}.sd-related .related button{background:#f6f9ff;border:1px solid #d6e3f9;color:#2459c3;border-radius:8px;min-height:44px;text-align:left;white-space:normal}
+.sd-support{display:grid;gap:12px}.sd-support>.panel{margin:0;border:1px solid var(--sd-line);border-radius:14px;box-shadow:none;padding:clamp(16px,2.6vw,28px)}.sd-support .sectionTitle{font-size:16px;color:var(--sd-ink)}
+.sd-fold{background:white;border:1px solid var(--sd-line);border-radius:12px;min-width:0;overflow:hidden}
+.sd-fold-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:0;padding:16px 20px;min-height:58px;color:var(--sd-ink);font-weight:750;text-align:left}.sd-fold-toggle:hover{background:#f7faff}.sd-fold-toggle span:last-child{color:var(--sd-blue)}
+.sd-fold-body{padding:0 20px 20px;min-width:0}.sd-fold-body[hidden]{display:none}.sd-fold-body .panel{border:0;box-shadow:none;padding:0;margin:0}.sd-fold-body .muted{font-size:13px;line-height:1.6}.sd-fold-body .quizbox{background:#f8faff}.sd-fold-body .memo{min-height:108px;max-width:100%}
+@media(max-width:680px){.smart-detail{gap:12px}.sd-formula .oper-choice-buttons{grid-template-columns:1fr}.sd-fold-toggle{padding:15px}.sd-fold-body{padding:0 15px 15px}.sd-formula .i-token{font-size:inherit;min-height:40px}.sd-formula .inline-lab{padding:16px 7px}}
+</style><style id="smart-detail-all">
+.sd-formula .formula{background:#edf3ff;border:0;border-radius:12px;padding:clamp(16px,3vw,30px) 12px;margin:0;font-size:clamp(17px,2.3vw,25px);min-height:76px;color:var(--sd-ink);overflow-wrap:anywhere;max-width:100%;min-width:0}
+.sd-formula .math-expression,.sd-support .math-expression,.sd-support .formula{max-width:100%;min-width:0;overflow-wrap:anywhere;flex-wrap:wrap}
+.sd-formula .frac,.sd-formula .num,.sd-formula .den,.sd-support .frac,.sd-support .num,.sd-support .den{max-width:100%;min-width:0;overflow-wrap:anywhere}
+.sd-formula .sd-concept{font-size:17px;line-height:1.75;background:#edf3ff;padding:18px;border-radius:12px;overflow-wrap:anywhere}
+.sd-heading .sd-question{font-size:14px;color:var(--sd-muted)}
+.sd-support .panel{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.sd-support .sub-math{max-width:100%;overflow-x:auto}
+.sd-support .related button{white-space:normal}
+.sd-fold-body input{min-width:0;max-width:100%}
+</style><style id="smart-memory-responsive-layout">
+.memory-workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start;min-width:0}
+.memory-workspace .memory-card,.memory-workspace .memory-empty{min-width:0;margin:0}
+.memory-workspace .memory-backup{margin:0;padding:14px;background:#f8fafc;border:1px solid #e0e6ef;border-radius:12px;gap:9px;min-width:0;box-shadow:none}
+.memory-workspace .memory-backup strong{font-size:13px;font-weight:750;color:#43536b}
+.memory-workspace .memory-backup p,.memory-workspace .memory-backup small{font-size:11.5px;line-height:1.6;color:#53657c;overflow-wrap:anywhere}
+.memory-workspace .memory-backup-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.memory-workspace .memory-backup-actions .btn{font-size:12px;min-height:44px;padding:8px;color:#43536b;border:1px solid #dce5f1;border-radius:8px;white-space:normal;text-align:center;line-height:1.4}
+.memory-workspace .memory-backup-actions .btn:hover{color:#2459c3;border-color:#9db9ec;background:#f6f9ff}
+.memory-workspace .memory-card .math-expression,.memory-workspace .memory-card .frac,.memory-workspace .memory-card .num,.memory-workspace .memory-card .den{max-width:100%;min-width:0;overflow-wrap:anywhere}
+.memory-workspace .memory-card .math-expression{flex-wrap:wrap}
+@media(min-width:1100px){.memory-workspace{grid-template-columns:minmax(0,1fr) minmax(180px,21%)}.memory-workspace .memory-backup-actions{grid-template-columns:1fr}}
+@media(max-width:540px){.memory-workspace{gap:12px}.memory-workspace .memory-backup{padding:12px}.memory-workspace .memory-card .memory-nav-actions button{min-width:0;font-size:12px;padding:8px 5px}.memory-workspace .memory-card .memory-assess button{min-width:0;font-size:12px;padding:8px 4px}}
+</style><style id="smart-memory-flashcard">
+.memory-card .memory-flip{display:grid;place-items:center;gap:14px;width:100%;min-height:195px;height:auto;margin:18px 0;padding:24px 16px;border:1px solid #d1dcec;border-radius:14px;background:#f5f7fb;color:#152746;cursor:pointer;text-align:center;white-space:normal;overflow-wrap:anywhere;touch-action:manipulation;backface-visibility:hidden}
+.memory-card .memory-flip.memory-hidden{border-style:dashed}
+.memory-card .memory-flip.memory-answer{background:#edf3ff;border-color:#bdd1f4}
+.memory-card .memory-flip:hover{border-color:#7499de;background:#eef3fd}
+.memory-card .memory-flip:focus-visible{outline:3px solid #82a7ed;outline-offset:3px}
+.memory-flip .mf-face{display:grid;gap:7px;place-items:center;min-width:0;max-width:100%;width:100%}
+.memory-flip .mf-prompt{font-size:17px;font-weight:750;color:#43536b}
+.memory-flip .mf-hint{display:block;font-size:12px;font-weight:600;color:#53657c;line-height:1.5}
+.memory-flip .mf-label{font-size:11px;font-weight:750;color:#2459c3;letter-spacing:.04em}
+.memory-card .memory-flip .math-expression{max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;flex-wrap:wrap}
+.memory-flip.mf-animate{animation:mf-turn-in 220ms ease-out both}
+@keyframes mf-turn-in{from{transform:perspective(900px) rotateY(-64deg);opacity:.65}to{transform:perspective(900px) rotateY(0);opacity:1}}
+@media(max-width:540px){.memory-card .memory-flip{min-height:170px;padding:20px 10px;gap:12px;margin:15px 0}.memory-flip .mf-prompt{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.memory-flip.mf-animate{animation:none}}
+</style><style id="smart-memory-steady-assessment">
+.memory-card .memory-assessment{border-top:1px solid #e5eaf2;padding-top:12px;margin:0 0 15px;display:grid;gap:8px;min-width:0}
+.memory-card .memory-assessment-heading{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:12px;color:#53657c;line-height:1.5}
+.memory-card .memory-assessment-heading strong{font-weight:750;color:#43536b}
+.memory-card .memory-assessment .memory-assess{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+.memory-card .memory-assessment .memory-assess button{min-height:44px;min-width:0;padding:8px 5px;background:#fff;border-color:#dce5f1;white-space:nowrap;font-size:14px;line-height:1.5}
+.memory-card .memory-assessment .memory-assess button:hover:not(:disabled){background:#edf3ff;border-color:#9db9ec}
+.memory-card .memory-assessment .memory-assess button:disabled{background:#f5f7fa!important;border-color:#e2e7ef!important;color:#8491a3!important;cursor:default}
+.memory-card .memory-assessment .memory-assess button:disabled .memory-dot{filter:grayscale(1);opacity:.45}
+.memory-card .memory-assessment .memory-assess button.selected:not(:disabled){background:#edf3ff!important;border-color:#2459c3!important;color:#2459c3!important}
+.memory-card .memory-key-hint{font-size:12px;color:#53657c;text-align:center;margin:5px 0 0;line-height:1.6}
+.memory-key-hint kbd{font:inherit;font-weight:700;border:1px solid #dce5f1;border-radius:4px;padding:1px 4px;background:#f8fafc}
+@media(max-width:540px){.memory-card .memory-assessment .memory-assess{gap:5px}.memory-card .memory-assessment .memory-assess button{font-size:12px;padding:8px 2px}.memory-card .memory-assessment .memory-dot{font-size:12px;margin-right:3px}.memory-card .memory-assessment-heading{font-size:11px}.memory-card .memory-key-hint{display:none}}
+@media(pointer:coarse){.memory-card .memory-key-hint{display:none}}
+</style><style id="memory-color-and-shuffle">
+.memory-card .memory-assessment .memory-assess button[data-rating="unknown"]:not(:disabled){background:#fce3e5!important;border-color:#e8a4ab!important;color:#922437!important}
+.memory-card .memory-assessment .memory-assess button[data-rating="unsure"]:not(:disabled){background:#fff0c4!important;border-color:#dfbd65!important;color:#765208!important}
+.memory-card .memory-assessment .memory-assess button[data-rating="done"]:not(:disabled){background:#d8f3e4!important;border-color:#8fc8a8!important;color:#17633e!important}
+.memory-card .memory-assessment .memory-assess button.selected:not(:disabled){box-shadow:inset 0 0 0 2px currentColor}
+.memory-card .memory-assessment .memory-assess button:not(:disabled):hover{filter:saturate(1.3);box-shadow:inset 0 0 0 1px currentColor}
+.memory-card .memory-assessment .memory-assess button.selected:not(:disabled):hover{box-shadow:inset 0 0 0 2px currentColor}
+.memory-card .memory-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:1px}
+.memory-card .memory-assess button:disabled .memory-dot{opacity:.55;filter:none}
+.memory-card .memory-assess kbd{font:inherit;font-size:11px;opacity:.8;margin-right:5px}
+.memory-card .memory-heading-tools{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.memory-card .memory-shuffle{display:inline-flex;align-items:center;gap:5px;min-height:40px;border:1px solid #dce5f1;border-radius:8px;background:#fff;color:#53657c;padding:6px 10px;font-size:12px;font-weight:700}
+.memory-card .memory-shuffle[aria-pressed="true"]{background:#edf3ff;border-color:#9db9ec;color:#2459c3}
+.memory-card .memory-shuffle:disabled{opacity:.55;cursor:default}
+.memory-card .memory-shuffle svg{width:15px;height:15px;flex:none}
+@media(max-width:540px){.memory-card .memory-heading-tools{gap:5px}.memory-card .memory-shuffle{padding:5px 8px;min-height:40px}.memory-card .memory-dot{width:7px;height:7px;margin-right:3px}.memory-card .memory-assess kbd{display:none}}
+@media(pointer:coarse){.memory-card .memory-assess kbd{display:none}}
+</style><style id="smart-learning-final-polish">
+:root{--bg:#f5f7fb;--card:#fff;--ink:#152746;--muted:#53657c;--line:#dce5f1;--accent:#2459c3;--pale:#edf3ff;--shadow:0 5px 20px rgba(21,39,70,.035)}
+body>header{padding:20px clamp(18px,4vw,56px);background:#152746}
+body>header .top{max-width:1400px;gap:12px}.brand-home{font-weight:800}.sub{font-size:12px;line-height:1.6;color:#c3d0e5}.tag{background:#253b5c;color:#e0eaff;font-weight:650}
+.shell{gap:22px;margin:24px auto;align-items:start}
+.sidebar{border-radius:14px;padding:12px;box-shadow:none;min-width:0}
+.sidebar h3{padding:0 10px;margin:6px 0 10px;color:#53657c;font-size:12px}
+.sidebar .nav{min-height:46px;margin:2px 0;padding:9px 10px;display:flex;align-items:center;gap:9px;color:#43536b;font-size:14px;font-weight:650;border:1px solid transparent;white-space:normal;line-height:1.4}
+.sidebar .nav:hover{background:#f5f8fd;color:#2459c3}.sidebar .nav.active{background:#edf3ff;color:#2459c3;border-color:#d6e3f9;font-weight:750}
+.nav-glyph{width:18px;height:18px;flex:none;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.nav-label{min-width:0;overflow-wrap:anywhere}.sidebar .nav span{float:none;color:inherit;font-size:inherit}
+button:focus-visible,summary:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #769de5;outline-offset:3px}
+.btn,.related button,.memory-quick button,.memory-reset,.memory-shuffle{min-height:44px}
+.pageTitle{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.045em;line-height:1.3;color:var(--ink)}
+.desc{font-size:14px;line-height:1.7;color:var(--muted)}
+.step-navigation{box-shadow:none;border-radius:12px}
+.detail-index{display:grid;gap:12px;min-width:0}.detail-index .panel{margin:0;box-shadow:none;border-radius:14px;padding:18px;min-width:0}
+.detail-index .sectionTitle{font-size:16px;line-height:1.5;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}.detail-index .pill{flex:none;background:#edf3ff;color:#2459c3}
+.detail-index .related{gap:7px}.detail-index .related button{border-radius:9px;text-align:left;white-space:normal;max-width:100%;overflow-wrap:anywhere;font-size:13px}
+.memory-settings{box-shadow:none;border-radius:14px;padding:18px}
+.memory-settings .memory-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.memory-settings .memory-controls label,.memory-settings .memory-controls select{min-width:0;max-width:100%;width:100%;font-size:13px}.memory-settings .memory-controls select{min-height:44px;padding:8px}
+.memory-card .memory-flip.memory-answer,.memory-card .memory-flip.memory-hidden{min-height:210px;margin:18px 0;padding:24px 16px}
+.memory-card .memory-flip .mf-face{grid-area:1/1;align-self:center}
+.memory-card .memory-flip .mf-face[aria-hidden="true"]{visibility:hidden;pointer-events:none}
+.memory-card .memory-flip .mf-answer .math-expression{font-size:clamp(16px,1.62vw,22.5px);font-weight:800;color:#14243d;line-height:1.8}
+.memory-card .memory-flip .mf-answer .frac,.memory-card .memory-flip .mf-answer .num,.memory-card .memory-flip .mf-answer .den{font-weight:800}
+.foot{color:#53657c;line-height:1.7}
+@media(min-width:921px){.detail-index{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:920px){.shell{gap:16px;margin:18px auto}.sidebar{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;overflow:visible;padding:7px}.sidebar .nav{margin:0;justify-content:center;text-align:center;min-height:44px;padding:7px 5px;font-size:13px}.sidebar h3{display:none}.nav-glyph{width:16px;height:16px}}
+@media(max-width:540px){body>header{padding:15px 14px}.brand{font-size:19px}.brand-home span{font-size:12px!important}.sub{font-size:11px}.tag{font-size:10px;padding:3px 8px}.shell{padding:0 12px;margin:12px auto;gap:12px}.sidebar .nav{font-size:12px;min-height:53px;flex-direction:column;gap:3px;padding:5px 2px}.sidebar .nav .nav-glyph{width:15px;height:15px}.sidebar .nav .nav-label{line-height:1.35}.detail-index .panel,.memory-settings{padding:13px}.memory-settings .memory-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.memory-settings .memory-controls label:last-child{grid-column:1/-1}.memory-card .memory-flip.memory-answer,.memory-card .memory-flip.memory-hidden{min-height:190px;margin:15px 0;padding:20px 10px}.memory-card .memory-flip .mf-answer .math-expression{font-size:16px}.memory-card .memory-nav-actions button{min-height:44px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}.memory-progress-value{transition:none}}
+</style><style id="memory-compact-progress">
+.memory-overview{position:sticky;top:8px;z-index:12;background:#fff;border:1px solid #dce5f1;border-radius:12px;padding:12px 16px;margin:0 0 12px;box-shadow:0 3px 12px #1527460b;min-width:0}
+.memory-overview .memory-progress{margin:0;gap:6px}
+.memory-overview .memory-progress-top{font-size:13px;gap:4px}
+.memory-overview .memory-progress-track{height:6px}
+.memory-overview .memory-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:9px 0 0}
+.memory-overview .memory-stats span{text-align:center;font-size:12px;padding:5px 4px;border-radius:6px;line-height:1.4;white-space:normal;overflow-wrap:anywhere}
+.memory-settings{padding:12px 16px;margin-bottom:12px}
+.memory-settings-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;font-size:13px;font-weight:750;color:#43536b}
+.memory-settings-toggle,.memory-records-toggle{display:none}
+.memory-settings .memory-controls{margin:0;gap:8px}
+.memory-settings .memory-quick{margin:10px 0 0}
+.memory-settings .memory-quick button{font-size:12px;min-height:36px;padding:6px 12px}
+.memory-records{min-width:0}
+.memory-records .memory-backup{padding:12px;gap:8px}
+.memory-records .memory-utility{display:grid;gap:6px;margin-top:0;border-top:1px solid #e0e6ef;padding-top:9px}
+.memory-records .memory-persist{font-size:11px;overflow-wrap:anywhere}
+.memory-records .memory-reset{min-height:40px;font-size:12px;width:100%}
+.memory-records .memory-records-scope{font-size:11px;line-height:1.5;margin:5px 0 0}
+.memory-card .memory-flip .mf-answer .math-display{max-width:100%;overflow-x:auto}
+.memory-card .memory-flip .mf-answer .math-op{font-weight:800}
+.memory-card .memory-flip .mf-answer .frac{font-size:1em}
+.memory-card .memory-flip.memory-answer,.memory-card .memory-flip.memory-hidden{color:#152746;line-height:1.65}
+.memory-card .memory-flip .mf-face{width:100%;min-width:0}
+@media(max-width:680px){
+ .memory-overview{top:4px;padding:9px 10px;margin-bottom:9px}
+ .memory-overview .memory-progress-top{font-size:12px}
+ .memory-overview .memory-stats{gap:4px;margin-top:6px}
+ .memory-overview .memory-stats span{font-size:11px;padding:4px 1px}
+ .memory-settings{padding:0 10px;margin-bottom:10px}
+ .memory-settings-heading{display:none}
+ .memory-settings-toggle,.memory-records-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;background:none;border:0;color:#43536b;text-align:left;padding:10px 0;min-height:44px}
+ .memory-settings-toggle strong,.memory-records-toggle strong{font-size:13px}
+ .memory-settings-toggle small{display:block;font-size:11px;color:#53657c;font-weight:400;overflow-wrap:anywhere}
+ .memory-settings-body{padding:0 0 10px}
+ .memory-settings:not(.is-open) .memory-settings-body,.memory-records:not(.is-open) .memory-records-body{display:none}
+ .memory-records{background:#f8fafc;border:1px solid #e0e6ef;border-radius:12px;padding:0 12px}
+ .memory-records .memory-backup{border:0;background:none;padding:0 0 12px}
+ .memory-settings .memory-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .memory-settings .memory-controls label:last-child{grid-column:1/-1}
+}
+@media(max-height:450px){.memory-overview{position:static}}
+@media(prefers-reduced-motion:reduce){.memory-overview .memory-progress-value{transition:none}}
+</style></head><body><header><div class="top"><div><div class="brand"><button class="brand-home" type="button" aria-label="재무분석 마스터 홈" onclick="nav('home')">재무분석 마스터 <span style="font-weight:500;color:#b3c7e9;font-size:15px">/ Formula Lab</span></button></div><div class="sub">신용분석사 제1장 · 개념지도에서 공식의 유도까지</div></div><div class="tag">BETA v3.1.6 · 학습 동선 및 암기 화면 개선</div></div></header><div class="shell"><aside class="sidebar" aria-label="학습 메뉴"><h3>학습 탐색</h3><button type="button" class="nav active" data-nav="home" aria-current="page"><svg class="nav-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10H15v-6H9v6H3z"/></svg><span class="nav-label">홈</span></button><button type="button" class="nav" data-nav="toc"><svg class="nav-glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span class="nav-label">교재 목차</span></button><button type="button" class="nav" data-nav="map"><svg class="nav-glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5H5v5m7-5h7v5"/></svg><span class="nav-label">재무분석 개념지도</span></button><button type="button" class="nav" data-nav="beta"><svg class="nav-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v16M3 4c3-1 6-1 9 1 3-2 6-2 9-1v15c-3-1-6-1-9 2-3-3-6-3-9-2z"/></svg><span class="nav-label">공식 상세학습</span></button><button type="button" class="nav" data-nav="browse"><svg class="nav-glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="nav-label">재무분석 공식 사전</span></button><button type="button" class="nav" data-nav="memory"><svg class="nav-glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M7 21h10M8 8h8M8 12h5"/></svg><span class="nav-label">공식 암기 모드</span></button></aside><main class="main" id="app"></main></div><div class="foot">개인 학습 기록은 현재 브라우저에 저장됩니다. · 교육용 학습 도구</div><script>
+const DB=[{"id": "F001", "chapter": "제1절", "name": "재무상태표 등식", "category": "기초 분석", "formula": "자산 = 부채 + 자본", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F002", "chapter": "제1절", "name": "공통형 재무상태표", "category": "기초 분석", "formula": "개별 계정 / 총자산 × 100", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F003", "chapter": "제1절", "name": "공통형 손익계산서", "category": "기초 분석", "formula": "개별 계정 / 매출액 × 100", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F004", "chapter": "제1절", "name": "전기 대비 증감률", "category": "기초 분석", "formula": "(당기값 - 전기값) / 전기값 × 100", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F005", "chapter": "제1절", "name": "기준연도 지수", "category": "기초 분석", "formula": "비교연도값 / 기준연도값 × 100", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F006", "chapter": "제1절", "name": "평균잔액", "category": "기초 분석", "formula": "(기초잔액 + 기말잔액) / 2", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F007", "chapter": "제1절", "name": "순운전자본", "category": "기초 분석", "formula": "유동자산 - 유동부채", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F008", "chapter": "제2절", "name": "유동비율", "category": "유동성 분석", "formula": "유동자산 / 유동부채 × 100", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F009", "chapter": "제2절", "name": "당좌비율", "category": "유동성 분석", "formula": "당좌자산 / 유동부채 × 100", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F010", "chapter": "제2절", "name": "현금비율", "category": "유동성 분석", "formula": "현금 및 현금성자산 / 유동부채 × 100", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F011", "chapter": "제2절", "name": "순운전자본비율", "category": "유동성 분석", "formula": "순운전자본 / 총자본 × 100", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F012", "chapter": "제2절", "name": "부채비율", "category": "레버리지 분석", "formula": "부채총계 / 자기자본 × 100", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F013", "chapter": "제2절", "name": "자기자본비율", "category": "레버리지 분석", "formula": "자기자본 / 총자산 × 100", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F017", "chapter": "제2절", "name": "이자보상배율", "category": "레버리지 분석", "formula": "영업이익 / 이자비용", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F018", "chapter": "제2절", "name": "차입금의존도", "category": "레버리지 분석", "formula": "(장기차입금 + 단기차입금 + 회사채) / 총자산 × 100", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F019", "chapter": "제2절", "name": "차입금평균이자율", "category": "레버리지 분석", "formula": "이자비용 / 평균(장기차입금 + 단기차입금 + 회사채) × 100", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F020", "chapter": "제2절", "name": "순이자보상배율", "category": "레버리지 분석", "formula": "영업이익 / (이자비용 - 이자수익)", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F021", "chapter": "제2절", "name": "비유동비율", "category": "자본배분 안정성 분석", "formula": "비유동자산 / 자기자본 × 100", "alias": "고정비율", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F022", "chapter": "제2절", "name": "비유동장기적합률", "category": "자본배분 안정성 분석", "formula": "비유동자산 / (자기자본 + 비유동부채) × 100", "alias": "고정장기적합률", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F023", "chapter": "제2절", "name": "EBITDA(이자·세금·감가상각 전 이익)/이자비용비율", "category": "레버리지 분석", "formula": "EBITDA / 이자비용", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F024", "chapter": "제3절", "name": "매출액총이익률", "category": "수익성 분석", "formula": "매출총이익 / 매출액 × 100", "alias": "매출총이익률", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F025", "chapter": "제3절", "name": "매출액영업이익률", "category": "수익성 분석", "formula": "영업이익 / 매출액 × 100", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F026", "chapter": "제3절", "name": "매출액세전이익률", "category": "수익성 분석", "formula": "법인세비용차감전순이익 / 매출액 × 100", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F027", "chapter": "제3절", "name": "매출액순이익률", "category": "수익성 분석", "formula": "당기순이익 / 매출액 × 100", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F028", "chapter": "제3절", "name": "매출원가율", "category": "수익성 분석", "formula": "매출원가 / 매출액 × 100", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F030", "chapter": "제3절", "name": "매출액증가율", "category": "성장성 분석", "formula": "(당기매출액 / 전기매출액 - 1) × 100", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F032", "chapter": "제3절", "name": "순이익증가율", "category": "성장성 분석", "formula": "(당기순이익 / 전기순이익 - 1) × 100", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F033", "chapter": "제3절", "name": "총자산증가율", "category": "성장성 분석", "formula": "(당기총자산 / 전기총자산 - 1) × 100", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F034", "chapter": "제3절", "name": "자기자본증가율", "category": "성장성 분석", "formula": "(당기자기자본 / 전기자기자본 - 1) × 100", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F035", "chapter": "제3절", "name": "총자산회전율", "category": "활동성 분석", "formula": "매출액 / 평균총자산", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F036", "chapter": "제3절", "name": "비유동자산회전율", "category": "활동성 분석", "formula": "매출액 / 평균비유동자산", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F038", "chapter": "제3절", "name": "매출채권회전율", "category": "활동성 분석", "formula": "매출액 / 평균매출채권", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F039", "chapter": "제3절", "name": "매출채권회수기간", "category": "보조 공식", "formula": "365 / 매출채권회전율", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F040", "chapter": "제3절", "name": "재고자산회전율", "category": "활동성 분석", "formula": "매출액 / 재고자산", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F041", "chapter": "제3절", "name": "재고자산회전기간", "category": "보조 공식", "formula": "365 / 재고자산회전율", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F042", "chapter": "제3절", "name": "매입채무지급기간", "category": "보조 공식", "formula": "365 / 매입채무회전율", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F043", "chapter": "제3절", "name": "자기자본회전율", "category": "활동성 분석", "formula": "매출액 / 평균자기자본", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F044", "chapter": "제3절", "name": "노동생산성", "category": "생산성 분석", "formula": "부가가치 / 평균종업원수", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F045", "chapter": "제3절", "name": "부가가치율", "category": "생산성 분석", "formula": "부가가치 / 매출액 × 100", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F046", "chapter": "제3절", "name": "ROA(총자본영업이익률)", "category": "수익성 분석", "formula": "영업이익 / 평균총자산 × 100", "alias": "총자산(총자본)영업이익률", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F047", "chapter": "제3절", "name": "ROI(총자본순이익률)", "category": "수익성 분석", "formula": "당기순이익 / 평균총자산 × 100", "alias": "총자산(총자본)순이익률", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F048", "chapter": "제3절", "name": "ROE(자기자본순이익률)", "category": "수익성 분석", "formula": "당기순이익 / 평균자기자본 × 100", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F049", "chapter": "제3절", "name": "매입채무회전율", "category": "활동성 분석", "formula": "매출액 / 매입채무", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F050", "chapter": "제3절", "name": "영업순환주기", "category": "활동성 분석", "formula": "재고자산회전기간(년) + 매출채권회수기간(년)", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F051", "chapter": "제3절", "name": "1회전 운전기간(년)", "category": "활동성 분석", "formula": "재고자산회전기간 + 매출채권회수기간 - 매입채무지급기간", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F052", "chapter": "제3절", "name": "1회전운전자본(1회전운전자금)", "category": "활동성 분석", "formula": "평균재고자산 + 평균매출채권 - 평균매입채무 또는 (매출액 - 영업이익 - 감가상각비) × 1회전 운전기간(년)", "alias": "1회전운전자금", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F053", "chapter": "제3절", "name": "부가가치(차감법)", "category": "생산성 분석", "formula": "총생산액 - 외부투입액", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F054", "chapter": "제3절", "name": "부가가치(가산법)", "category": "생산성 분석", "formula": "영업잉여 + 인건비 + 금융비용 + 조세공과(법인세 제외) + 감가상각비", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F055", "chapter": "제3절", "name": "영업잉여", "category": "보조 공식", "formula": "영업이익 + 대손상각비 - 금융비용", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F056", "chapter": "제3절", "name": "요소비용 부가가치", "category": "보조 공식", "formula": "영업잉여 + 인건비 + 금융비용", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F057", "chapter": "제3절", "name": "노동소득분배율", "category": "생산성 분석", "formula": "인건비 / 요소비용 부가가치 × 100", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F058", "chapter": "제3절", "name": "자본생산성", "category": "생산성 분석", "formula": "부가가치 / 평균총자본", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F059", "chapter": "제3절", "name": "지속가능성장률", "category": "성장성 분석", "formula": "(1 - 배당성향) × ROE", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F060", "chapter": "제4절", "name": "EPS(주당순이익)", "category": "주당지표", "formula": "보통주 귀속 이익 / 가중평균유통보통주식수", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F061", "chapter": "제4절", "name": "BPS(주당순장부가치)", "category": "주당지표", "formula": "보통주 귀속 순자산 / 유통보통주식수", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F063", "chapter": "제4절", "name": "PSR(주가매출액비율)", "category": "시장가치비율", "formula": "시가총액 / 매출액", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F066", "chapter": "제4절", "name": "EV/EBITDA(기업가치/상각전영업이익 배수)", "category": "시장가치비율", "formula": "EV / EBITDA", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F067", "chapter": "제4절", "name": "PER(주가수익비율)", "category": "시장가치비율", "formula": "실제주가 / EPS = (실제주가 × 주식수) / (EPS × 주식수) = 시가총액 / 당기순이익", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F068", "chapter": "제4절", "name": "PBR(주가순장부가치비율)", "category": "시장가치비율", "formula": "실제주가 / BPS = (실제주가 × 주식수) / (BPS × 주식수) = 시가총액 / 자기자본", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F069", "chapter": "제4절", "name": "고든의 배당평가모형", "category": "배당평가모형", "formula": "P0 = D1 / (Re - g)", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F070", "chapter": "제4절", "name": "정상 PER(주가수익비율)", "category": "적정시장가치비율", "formula": "(1 - b) × (1 + g) / (r - g)", "alias": "CAPM 자기자본비용 연계", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F071", "chapter": "제4절", "name": "정상 PBR(주가순자산비율)", "category": "적정시장가치비율", "formula": "ROE × 정상 PER", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F072", "chapter": "제4절", "name": "정상 PSR(주가매출액비율)", "category": "적정시장가치비율", "formula": "ROS × 정상 PER", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F073", "chapter": "제4절", "name": "PCR(주가현금흐름비율)", "category": "시장가치비율", "formula": "실제주가 / CPS(주당현금흐름비율) = 시가총액 / 영업활동으로 인한 현금흐름", "alias": "주가현금흐름비율", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F075", "chapter": "제4절", "name": "EVA(경제적부가가치)", "category": "시장가치 관련 개념", "formula": "NOPLAT - 투하자본조달비용 = 투하자본 × (ROIC - WACC)", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F076", "chapter": "제4절", "name": "투하자본", "category": "시장가치 관련 개념", "formula": "총자산 - 비영업자산 - 비이자발생부채", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F077", "chapter": "제4절", "name": "WACC(가중평균자본비용)", "category": "시장가치 관련 개념", "formula": "Rd × (1 - t) × D/(D+E) + Re × E/(D+E)", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F078", "chapter": "제4절", "name": "MVA(시장부가가치)", "category": "시장가치 관련 개념", "formula": "미래 EVA의 WACC 할인 현재가치 합계", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F079", "chapter": "제5절", "name": "ROI 분석", "category": "종합분석", "formula": "당기순이익 / 총자산 = (당기순이익 / 매출액) × (매출액 / 총자산)", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F080", "chapter": "제5절", "name": "ROE 분석", "category": "종합분석", "formula": "당기순이익 / 자기자본 = 매출액순이익률 × 총자산회전율 × (1 + 부채비율)", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F081", "chapter": "제5절", "name": "월(Wall)의 지수법", "category": "지수법 분석", "formula": "세부 지수 구성·가중치 미확정", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F082", "chapter": "제5절", "name": "트랜트(Trant)의 지수법", "category": "지수법 분석", "formula": "세부 지수 구성·가중치 미확정", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F083", "chapter": "제5절", "name": "브리체트(Brichett)의 지수법", "category": "지수법 분석", "formula": "세부 지수 구성·가중치 미확정", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F084", "chapter": "제5절", "name": "기업부실의 정의", "category": "기업부실예측", "formula": "경제적 실패·지급불능·법원 파산선고 등을 포괄", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F085", "chapter": "제5절", "name": "알트만 Z 모형(고전형)", "category": "기업부실예측", "formula": "Z = 1.2X1 + 1.4X2 + 3.3X3 + 0.6X4 + 1.0X5", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F086", "chapter": "제5절", "name": "한국은행 K-Score", "category": "기업부실예측", "formula": "세부 판별식·계수 미확정", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F087", "chapter": "제6절", "name": "DOL(영업레버리지도)", "category": "레버리지 분석", "formula": "영업이익 변화율 / 매출액 변화율", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F089", "chapter": "제6절", "name": "DFL(재무레버리지도)", "category": "레버리지 분석", "formula": "EPS 변화율 / 영업이익 변화율", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F091", "chapter": "제6절", "name": "DCL(결합레버리지도)", "category": "레버리지 분석", "formula": "DOL × DFL", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F094", "chapter": "제7절", "name": "FBEP(자본조달분기점)", "category": "자본조달분기", "formula": "(N1 × I2 - N2 × I1) / (N1 - N2)", "alias": "EPS 무차별점", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F097", "chapter": "제7절", "name": "단위당 공헌이익", "category": "CVP·손익분기", "formula": "단위당 판매가격 - 단위당 변동비", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F098", "chapter": "제7절", "name": "공헌이익률", "category": "CVP·손익분기", "formula": "공헌이익 / 매출액 × 100", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F099", "chapter": "제7절", "name": "변동비율", "category": "CVP·손익분기", "formula": "변동비 / 매출액 × 100", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F100", "chapter": "제7절", "name": "BEP 매출액", "category": "CVP·손익분기", "formula": "고정비 / 공헌이익률(소수)", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F101", "chapter": "제7절", "name": "목표이익 판매량", "category": "CVP·손익분기", "formula": "(고정비 + 목표영업이익) / 단위당 공헌이익", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F102", "chapter": "제7절", "name": "목표이익 매출액", "category": "CVP·손익분기", "formula": "(고정비 + 목표영업이익) / 공헌이익률(소수)", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F103", "chapter": "제7절", "name": "안전한계액", "category": "CVP·손익분기", "formula": "실제매출액 - BEP 매출액", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F104", "chapter": "제7절", "name": "손익분기점률", "category": "CVP·손익분기", "formula": "BEP 매출액 / 실제매출액 × 100", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F106", "chapter": "제7절", "name": "BEP 판매량", "category": "손익분기", "formula": "고정비 / (단위당 판매가격 - 단위당 변동비)", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F107", "chapter": "제7절", "name": "안전한계(MS)비율", "category": "손익분기", "formula": "1 - 손익분기점률(소수)", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F108", "chapter": "제7절", "name": "현금흐름분기점(CBEP) 판매량", "category": "현금흐름분기", "formula": "(고정비 - 감가상각비) / 단위당 공헌이익", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F109", "chapter": "제7절", "name": "현금흐름분기점(CBEP) 매출액", "category": "현금흐름분기", "formula": "(고정비 - 감가상각비) / 공헌이익률(소수)", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F110", "chapter": "제3절", "name": "생산성", "category": "생산성 분석", "formula": "산출량 / 투입량 (일반적 정의 · 교재 공식 확인 필요)", "alias": "", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F111", "chapter": "제3절", "name": "주당순이익증가율", "category": "성장성 분석", "formula": "(당기 EPS − 전기 EPS) / 전기 EPS × 100", "alias": "EPS 증가율", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F112", "chapter": "제7절", "name": "자본조달분기점의 활용", "category": "자본조달분기", "formula": "예상영업이익과 FBEP 비교 → 유리한 자본조달 방식 판단 (개념)", "alias": "FBEP 활용 판단", "status": "사용자 교재 대조 완료 (2026-10-25)"}, {"id": "F113", "chapter": "제4절", "name": "CPS(주당현금흐름비율)", "category": "주당지표", "formula": "영업활동으로 인한 현금흐름 / 총유통보통주식수", "alias": "주당현금흐름", "status": "사용자 교재 대조 완료 (2026-10-25)"}];
+
+// 교재 대조 분류 · 제7절. 보조 공식은 본래 항목으로 남기고 핵심 공식과 연결한다.
+const SECTION7_CATEGORIES = {"F100": "손익분기(BEP)", "F101": "손익분기(BEP)", "F102": "손익분기(BEP)", "F104": "손익분기(BEP)", "F106": "손익분기(BEP)", "F107": "안전한계(MS)", "F108": "현금흐름분기(CBEP)", "F109": "현금흐름분기(CBEP)", "F094": "자본조달분기(FBEP)", "F112": "자본조달분기(FBEP)"};
+DB.forEach(d=>{if(d.chapter==='제7절') d.category=SECTION7_CATEGORIES[d.id]||'보조 공식';});
+const SUPPORT7={
+ 'F100':['F097','F098','F099'],
+ 'F101':['F097','F098'],
+ 'F102':['F098'],
+ 'F104':['F100'],
+ 'F106':['F097','F099'],
+ 'F107':['F103','F104'],
+ 'F108':['F097','F099'],
+ 'F109':['F098','F099'],
+ 'F094':['F106','F100'], 'F112':['F094','F106','F100']
+};
+const GROUP_DESCRIPTIONS={
+ '유동성 분석':'단기채무 지급능력을 측정하는 데 유용한 분석입니다.',
+ '레버리지 분석':'타인자본에 의한 손익 확대효과를 분석합니다.',
+ '자본배분 안정성 분석':'조달된 자본이 기업의 자산에 얼마나 적절하게 배분되었는지 측정합니다.',
+ '수익성 분석':'매출·자산·자본을 활용해 얼마나 이익을 창출하는지 분석합니다.',
+ '활동성 분석':'자산과 운전자본이 매출 창출 과정에서 얼마나 효율적으로 회전하는지 분석합니다.',
+ '생산성 분석':'투입한 노동·자본이 얼마만큼의 부가가치를 창출하는지 분석합니다.',
+ '성장성 분석':'매출액·자산·이익 등의 기간별 증가 정도와 성장 여력을 살펴봅니다.',
+ '손익분기(BEP)':'손익분기점 분석은 CVP 분석이라고도 합니다. 영업이익이 0이 되어 이익도 손해도 생기지 않는 매출액 또는 판매량을 구합니다.',
+ '안전한계(MS)':'실제 매출이 손익분기점 매출을 얼마나 초과하는지 나타내며, 매출 감소를 감내할 수 있는 여유를 살펴봅니다.',
+ '현금흐름분기(CBEP)':'현금흐름분기점은 현금지출을 모두 회수할 수 있는 최소 매출수준을 의미합니다.',
+ '자본조달분기(FBEP)':'자본구성비와 관계없이 주당순이익이 같아지는 영업이익 수준을 분석합니다. 예상영업이익과 비교해 자금조달 대안을 판단합니다.',
+ '배당평가모형':'이론적인 주식가치를 평가하는 모형입니다.',
+ '시장가치 관련 개념':'EVA(경제적부가가치)를 중심으로 주주 중심의 경영성과를 평가합니다. 회계이익뿐 아니라 자본조달비용도 고려합니다.',
+ '보조 공식':'변동비율·공헌이익률 등 BEP·MS·CBEP 계산의 구성요소가 되는 공식입니다. 관련 핵심 공식 상세화면에도 연결합니다.',
+ '보조 공식':'핵심 비율을 이해하고 계산할 때 함께 활용하는 보조 공식입니다.'
+};
+
+const CHAPTERS=['재무분석 및 재무제표의 이해','재무상태표분석','손익계산서분석','시장가치분석','종합분석','레버리지분석','BEP분석'];
+const BETA={
+ F008:{subtitle:'단기 채무를 유동자산으로 얼마나 충당할 수 있을까?',base:'유동비율(%) = 유동자산 ÷ 유동부채 × 100',steps:[{label:'기본 관계',expr:'유동비율 = 유동자산 ÷ 유동부채 × 100',why:'유동부채를 기준으로 유동자산의 크기를 비교한다.'}],related:['F009','F011','F007'],quiz:[['유동자산 240억, 유동부채 120억 → 유동비율(%)?',200,'240 ÷ 120 × 100 = 200%'],['유동비율 150%, 유동부채 80억 → 유동자산(억)?',120,'80 × 150 ÷ 100 = 120억']]},
+ F009:{subtitle:'유동자산 중 더 빨리 현금화할 수 있는 자산은?',base:'당좌비율(%) = 당좌자산 ÷ 유동부채 × 100',steps:[{label:'당좌자산을 치환',expr:'당좌비율 = (유동자산 − 재고자산 등 비당좌항목) ÷ 유동부채 × 100',why:'당좌자산의 구성은 교재 정의에 따라 확인해야 한다. 이는 개념적 전개식으로, 정확한 제외 항목은 교재 대조 대상이다.',caution:true}],related:['F008','F011'],quiz:[['당좌자산 90억, 유동부채 60억 → 당좌비율(%)?',150,'90 ÷ 60 × 100 = 150%']]},
+ F011:{subtitle:'순운전자본은 무엇으로 구성될까?',base:'순운전자본비율(%) = 순운전자본 ÷ 총자본 × 100',steps:[{label:'순운전자본의 정의',expr:'순운전자본 = 유동자산 − 유동부채',why:'순운전자본을 계산 가능한 항목으로 치환한다.',expand:'순운전자본비율(%) = (유동자산 − 유동부채) ÷ 총자본 × 100'}],related:['F007','F008','F009'],quiz:[['총자본 500억, 순운전자본 75억 → 순운전자본비율(%)?',15,'75 ÷ 500 × 100 = 15%'],['유동자산 280억, 유동부채 160억 → 순운전자본(억)?',120,'280 − 160 = 120억']]},
+ F079:{subtitle:'순이익률과 자산회전율을 곱하면 왜 ROI가 될까?',base:'ROI = 당기순이익 ÷ 총자산',steps:[{label:'매출액을 곱하고 나누기',expr:'ROI = (당기순이익 ÷ 매출액) × (매출액 ÷ 총자산)',why:'매출액을 곱하고 나누면 서로 약분되어 원래 ROI가 된다.',expand:'ROI = 매출액순이익률 × 총자산회전율'},{label:'두 요소 연결',expr:'ROI = 순이익률(소수) × 총자산회전율(회)',why:'순이익률이 10%(0.10), 회전율이 2회면 ROI는 0.20=20%다.'}],related:['F027','F035','F080','F047'],quiz:[['순이익률 8%, 총자산회전율 2회 → ROI(%)?',16,'0.08 × 2 × 100 = 16%'],['당기순이익 40억, 총자산 400억 → ROI(%)?',10,'40 ÷ 400 × 100 = 10%']]},
+ F080:{subtitle:'ROI가 같아도 자본구조에 따라 ROE는 달라질까?',base:'ROE = 당기순이익 ÷ 자기자본',steps:[{label:'총자산을 곱하고 나누기',expr:'ROE = (당기순이익 ÷ 총자산) × (총자산 ÷ 자기자본)',why:'앞항은 ROI, 뒷항은 자기자본승수다.',expand:'ROE = ROI × 자기자본승수'},{label:'자기자본승수 치환',expr:'총자산 ÷ 자기자본 = (부채 + 자기자본) ÷ 자기자본',why:'재무상태표 등식 총자산 = 부채 + 자기자본을 사용한다.',expand:'자기자본승수 = 1 + 부채 ÷ 자기자본'},{label:'최종 확장식',expr:'ROE = 매출액순이익률 × 총자산회전율 × (1 + 부채비율)',why:'부채비율은 150%가 아니라 1.5배처럼 소수/배수로 넣어야 한다.'}],related:['F079','F012','F027','F035','F048'],quiz:[['ROI 10%, 부채비율 100% → ROE(%)?',20,'10% × (1 + 1.00) = 20%'],['ROE 30%, ROI 12% → 부채비율(%)?',150,'(30 ÷ 12 − 1) × 100 = 150%']]}
+};
+const app=document.getElementById('app');let state={view:'home',chapter:0,id:'F011',stepExpanded:{},mode:0,q:0,feedback:null,search:''};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function nav(view){if(view!=='memory')memoryReturnId='';state.view=view;state.search='';if(view==='map' && !state.chapter)state.chapter=1;render()};let mapDetailOrigin='beta',mapDetailReturn={chapter:0,search:''};function mapDetailBack(){if(mapDetailOrigin==='browse'){state.chapter=mapDetailReturn.chapter;state.search=mapDetailReturn.search;state.view='browse';render();window.scrollTo(0,0)}else nav(mapDetailOrigin)};function detail(id){if(state.view!=='detail'){mapDetailOrigin=['map','browse','beta'].includes(state.view)?state.view:'beta';mapDetailReturn={chapter:state.chapter,search:state.search};}if(memoryReturnId && memoryReturnId!==id)memoryReturnId='';state.id=id;const selected=DB.find(d=>d.id===id);if(selected)state.chapter=Number(selected.chapter.match(/\d+/)?.[0]||state.chapter||1);state.view='detail';state.stepExpanded={};state.mode=0;state.q=0;state.feedback=null;render();scrollTo({top:0,behavior:'smooth'})};
+// 수식 표시는 텍스트 자체를 바꾸지 않고, 나눗셈을 위아래 분수로 표시한다.
+function renderFormula(source){
+ const raw=String(source??'');
+ function splitOutside(t,sep){let depth=0,parts=[],start=0;for(let i=0;i<t.length;i++){let c=t[i];if(c==='('||c==='（')depth++;else if(c===')'||c==='）')depth=Math.max(0,depth-1);else if(depth===0&&sep(c,i,t)){parts.push(t.slice(start,i));start=i+1}}parts.push(t.slice(start));return parts}
+ function atomic(t){t=t.trim();if(t[0]==='('&&t[t.length-1]===')'){let dep=0,wrap=true;for(let i=0;i<t.length;i++){if(t[i]==='(')dep++;if(t[i]===')')dep--;if(dep===0&&i<t.length-1){wrap=false;break}}if(wrap)return '<span class="math-paren">('+expression(t.slice(1,-1))+')</span>'}return esc(t)}
+ function division(t){let arr=splitOutside(t,(c,i,text)=>c==='÷'||c==='/'&&( (i>0&&/\s/.test(text[i-1]))||(i+1<text.length&&/\s/.test(text[i+1])) ));if(arr.length===2&&arr.every(x=>x.trim()))return '<span class="frac"><span class="num">'+expression(arr[0])+'</span><span class="den">'+expression(arr[1])+'</span></span>';return atomic(t)}
+ function expression(t){t=t.trim();let chunks=splitOutside(t,c=>c==='×');if(chunks.length>1)return chunks.map(division).join('<span class="math-op">×</span>');return division(t)}
+ // 등호 우변과 좌변은 각각 독립 렌더링. 긴 다중 등식에도 대응
+ return '<span class="math-expression">'+raw.split(/\s*=\s*/).map(part=>expression(part)).join('<span class="math-op">=</span>')+'</span>';
+}
+function head(where,title,sub){return `<div class="breadcrumb">${esc(where)}</div><h1 class="pageTitle">${esc(title)}</h1><p class="desc">${esc(sub)}</p>`};
+const FOREST2=[
+ {title:'유동성 분석',question:'가까운 시일 내 지급해야 할 채무를 감당할 수 있는가?',purpose:'단기채무 지급능력을 유동자산의 규모와 현금화 가능성으로 살펴봅니다.',prereq:['유동자산·유동부채','당좌자산과 재고자산의 차이','순운전자본 = 유동자산 − 유동부채'],formulas:['유동비율','당좌비율','현금비율','순운전자본비율'],interpret:'비율이 높아도 회수 지연 매출채권이나 판매가 어려운 재고가 많다면 실제 지급능력은 약할 수 있습니다.',source:'CFA Institute · Financial Analysis Techniques / Working Capital and Liquidity',urls:['https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/financial-analysis-techniques','https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/working-capital-and-liquidity']},
+ {title:'레버리지 분석',question:'차입 부담과 이자 지급능력은 감당할 수 있는 수준인가?',purpose:'부채에 대한 의존도, 차입금의 비용과 영업이익의 이자비용 부담능력을 함께 살펴봅니다.',prereq:['부채·자기자본·총자산','차입금 = 장·단기차입금 + 회사채','영업이익·이자비용·EBITDA'],formulas:['부채비율','자기자본비율','차입금의존도','차입금평균이자율','이자보상배율','순이자보상배율','EBITDA(이자·세금·감가상각 전 이익)/이자비용비율'],interpret:'차입 의존도가 높거나 이자보상능력이 약하면 이익 감소 시 채무 부담이 커질 수 있습니다. 두 지표를 함께 읽어야 합니다.',source:'CFA Institute · Financial Analysis Techniques / Introduction to Financial Statement Analysis',urls:['https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/financial-analysis-techniques','https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/introduction-financial-statement-analysis']},
+ {title:'자본배분 안정성 분석',question:'장기간 사용될 자산을 적합한 만기의 자금으로 조달했는가?',purpose:'비유동자산에 투자된 자금이 자기자본과 장기성 부채로 얼마나 뒷받침되는지 살펴봅니다.',prereq:['유동·비유동자산의 구분','자기자본과 비유동부채','자산의 회수기간과 자금 만기의 대응'],formulas:['비유동비율','비유동장기적합률'],interpret:'비유동자산을 단기부채에 과도하게 의존해 조달하면 만기 불일치에 따른 유동성 압박이 생길 수 있습니다. 업종의 자산구조도 고려합니다.',source:'CFA Institute · Analyzing Balance Sheets / Working Capital and Liquidity',urls:['https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/analyzing-balance-sheets','https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/working-capital-and-liquidity']}
+];
+function forestFormulaButton(word){let t=DB.find(d=>d.chapter==='제2절'&&(d.name.includes(word)||d.alias?.includes(word)));return t?`<button class="forest-formula" onclick="detail('${t.id}')">${esc(t.name)} <span aria-hidden="true">↗</span></button>`:`<span class="forest-pending">${esc(word)} · 명칭 확인 필요</span>`}
+// Smart Learning pilot: view state only, not stored in localStorage.
+// Shared renderer: original chapter content and formula IDs, independent selection per chapter.
+const smartMapSelections={};
+const smartMapMeta={"1":{"title":"재무분석 및 재무제표의 이해","intro":"재무제표의 숫자를 비교하고 해석하기 위한 기본 원리를 익힙니다."},"2":{"title":"재무상태표 분석","intro":"기업의 지급능력과 재무적 안정성을 세 가지 관점으로 살펴봅니다."},"3":{"title":"손익계산서분석: 네 가지 질문","intro":"무엇을 평가하는지 이해한 뒤, 해당 공식으로 바로 이동하세요."},"4":{"title":"시장가치분석: 주식가치를 판단하는 다섯 관점","intro":"시장에서 거래되는 주식가치와 이론적 적정가치를 이해하고, 고평가·저평가 판단에 필요한 지표를 익힙니다."},"5":{"title":"종합분석: 이익률·회전율·재무구조를 함께 읽기","intro":"종합분석의 핵심인 ROI·ROE를 우선 학습하고, 나머지 분석법은 간단히 익힙니다."},"6":{"title":"레버리지분석: 이익 변동의 증폭효과","intro":"매출 변동이 영업이익과 EPS에 전달되는 구조를 살펴봅니다."},"7":{"title":"BEP분석: 네 가지 분기점과 판단 기준","intro":"이익 0점, 매출 감소 여유, 현금 회수 기준, 자본조달 대안을 구분합니다."}};
+const smartMapLinks={"1":[[],["F001","F002","F003","F004","F005","F006","F007"]],"2":[["F008","F009","F010","F011"],["F012","F013","F018","F019","F017","F020","F023"],["F021","F022"]],"3":[["F024","F025","F026","F027","F028","F046","F047","F048"],["F035","F043","F036","F040","F038","F049","F050","F051","F052"],["F110","F053","F054","F045","F044","F058","F057"],["F030","F033","F034","F032","F111","F059"]],"4":[["F060","F061","F113"],["F069"],["F067","F068","F063","F073","F066"],["F070","F071","F072"],["F075","F078","F076","F077"]],"5":[["F079","F080"],["F081","F082","F083"],["F084","F085","F086"]],"6":[["F087"],["F089"],["F091"]],"7":[["F106","F100","F104","F101","F102"],["F107"],["F108","F109"],["F094","F112"]]};
+const smartMapExtras={"2":{"before":"","after":"<p class=\"sm-note\">이 화면은 분석 목적별 학습 안내입니다. 한 비율만으로 기업의 신용위험을 판정할 수 없으며, 산업·기간별 비교와 현금흐름 등 추가 정보를 함께 검토해야 합니다.</p>"},"3":{"before":"","after":"<p class=\"muted\" style=\"margin-top:15px\">단일 지표가 기업의 신용도를 결정하지는 않습니다. 같은 기업의 기간별 변화와 동종업계 비교를 함께 검토하세요.</p>"},"4":{"before":"<div class=\"forest4-flow\"><span>주당 성과 확인</span><b>→</b><span>시장배수·배당평가</span><b>→</b><span>적정 수준 비교</span><b>→</b><span>가치 창출 검토</span></div><p class=\"muted forest4-caveat\">이 순서는 학습을 위한 관점의 연결입니다. 실제 가치평가에서는 기업 특성과 자료에 맞춰 평가방법을 선택하거나 함께 사용합니다.</p>","after":"<div class=\"forest4-compare\"><div><strong>시장에서 관찰하는 가격</strong><p>현재 주가·시가총액·시장가치비율</p></div><div class=\"forest4-vs\">↔</div><div><strong>모형으로 추정한 적정가치</strong><p>예상 배당·성장·위험·자본비용 등을 반영한 추정치</p></div></div><div class=\"forest4-note\"><strong>해석의 출발점</strong><p>시장가격이 추정 적정가치보다 낮다면 저평가 가능성, 높다면 고평가 가능성을 검토합니다. 단, 추정 가치는 가정에 따라 달라지므로 확정적인 정답이 아닙니다.</p><small>참고: CFA Institute, Equity Valuation: Concepts and Basic Tools</small></div>"},"6":{"before":"<div class=\"forest67-distinction\"><b>제2절과 제6절의 레버리지 분석은 어떻게 다른가?</b><div class=\"forest67-compare\"><div><strong>제2절 · 부채 부담과 상환능력</strong><p>부채비율·차입금의존도·이자보상배율 등으로 차입 구조와 이자 부담을 측정합니다.</p></div><div><strong>제6절 · 이익 변동의 민감도</strong><p>DOL·DFL·DCL로 매출액이나 EBIT의 변화가 영업이익·EPS에 미치는 증폭효과를 측정합니다.</p></div></div><small>두 절은 서로 보완적인 분석이며, 같은 명칭이더라도 사용하는 지표와 질문이 다릅니다.</small></div>","after":"<details class=\"forest-source\"><summary>분석 설명의 참고 근거</summary><a href=\"https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/financial-analysis-techniques\" target=\"_blank\" rel=\"noopener noreferrer\">CFA Institute · Financial Analysis Techniques ↗</a><a href=\"https://openstax.org/books/principles-managerial-accounting/pages/3-5-calculate-and-interpret-a-companys-margin-of-safety-and-operating-leverage\" target=\"_blank\" rel=\"noopener noreferrer\">OpenStax · Operating Leverage ↗</a><small>교재에 맞춘 DOL·DFL·DCL 계산 공식은 기존 상세화면을 따릅니다.</small></details>"},"7":{"before":"","after":"<details class=\"forest-source\"><summary>분석 설명의 참고 근거</summary><a href=\"https://openstax.org/books/principles-managerial-accounting/pages/3-key-terms\" target=\"_blank\" rel=\"noopener noreferrer\">OpenStax · CVP 핵심 용어 ↗</a><a href=\"https://openstax.org/books/principles-managerial-accounting/pages/3-5-calculate-and-interpret-a-companys-margin-of-safety-and-operating-leverage\" target=\"_blank\" rel=\"noopener noreferrer\">OpenStax · 안전한계 ↗</a><small>FBEP와 CBEP의 세부 계산식·적용조건은 사용자 교재 대조 기준을 유지합니다.</small></details>"}};
+const smartMapFirst=[{"title":"무엇을 확인하는가?","question":"재무제표를 이용해 기업의 재무상태와 경영성과를 어떻게 파악할까?","purpose":"재무상태표는 일정 시점의 자산·부채·자본, 손익계산서는 일정 기간의 수익·비용·이익을 보여줍니다.","prereq":["자산 = 부채 + 자본","재무상태표 vs 손익계산서","기간과 시점의 차이"],"interpret":"비율 분석에서는 서로 다른 기간의 금액이나 기말잔액과 평균잔액을 혼용하지 않도록 기준을 확인합니다."},{"title":"어떻게 비교하는가?","purpose":"구성비 분석은 전체에서 차지하는 비중을, 추세 분석은 시간에 따른 변화를 살펴봅니다."}];
+const smartMapMarketReading="<div class=\"multiple-reading\"><div><b>PER</b><span>높은 PER은 높은 이익 성장 기대를 반영할 수 있습니다. 실제 PER이 정상 PER보다 높으면 고평가 가능성을 검토하지만, 성장 기대·위험 차이를 함께 봅니다.</span></div><div><b>PBR</b><span>실제 PBR이 정상 PBR보다 높으면 고평가 가능성을 검토합니다. 높은 ROE와 미래 수익성이 높은 배수를 뒷받침할 수도 있습니다.</span></div><div><b>PSR</b><span>실제 PSR이 정상 PSR보다 높으면 고평가 가능성을 검토합니다. 매출 성장뿐 아니라 순이익률과 비용구조도 함께 봅니다.</span></div><div><b>PCR</b><span>동종기업·과거 수준 대비 PCR이 높으면 현금흐름에 비해 주가가 높게 평가된 것일 수 있습니다. 현금흐름의 질·지속성을 함께 확인합니다.</span></div></div>";
+const smartMapShortQuestions=['단기채무를 제때 갚을 수 있는가?','차입과 이자 부담을 감당할 수 있는가?','자산과 조달자금의 만기가 적절한가?'];
+function smartMapTopics(n){return ({1:smartMapFirst,2:FOREST2,3:FOREST3,4:FOREST4,5:FOREST5,6:FOREST6,7:FOREST7})[n]}
+function smartMapSet(topic,focusId){
+ const n=state.chapter||1,items=smartMapTopics(n);
+ if(!Number.isInteger(topic)||topic<0||topic>=items.length)return;
+ smartMapSelections[n]=topic;render();document.getElementById(focusId)?.focus({preventScroll:true});
+}
+function smartMapDetail(n,x,i){
+ const ids=smartMapLinks[n][i],formulas=ids.map(id=>{const d=DB.find(y=>y.id===id);return d?`<button type="button" class="sm-formula" onclick="detail('${id}')"><span>${esc(d.name)}</span><span aria-hidden="true">↗</span></button>`:''}).join('');
+ const reading=n===4&&i===2?smartMapMarketReading:'';
+ const note=n===2?'공개 자료를 종합·요약한 설명이며, 교재 원문을 직접 옮긴 문장이 아닙니다.':n===3?'분석 설명은 공개 참고자료를 바탕으로 요약했으며, 공식 계산 기준은 기존 교재 대조 결과를 유지합니다.':n===4?'공개 참고자료를 요약한 분석 안내입니다. 공식은 기존 교재 대조 기준을 유지합니다.':'교재의 제5절 ROI·ROE 정의 및 잔액 기준은 기존 공식 상세화면을 따릅니다.';
+ return `<section class="sm-detail" aria-labelledby="sm-title-${i}">
+ <div><p class="sm-kicker">0${i+1} · ${esc(x.title)}${n===5?(i===0?' · 핵심 분석':' · 개요 학습'):x.overline?' · '+esc(x.overline):''}</p><h2 id="sm-title-${i}">${esc(x.question||x.title)}</h2><p class="sm-purpose">${esc(x.purpose||x.summary||'')}</p></div>
+ ${ids.length?`<div><h3 class="sm-label">${n===1?'기초 공식':'연결 공식'} · ${ids.length}개</h3><div class="sm-formulas">${formulas}</div></div>`:''}
+ ${x.interpret?`<div class="sm-interpret"><h3 class="sm-label">해석의 핵심</h3><p>${esc(x.interpret)}</p>${reading}</div>`:''}
+ ${x.prereq?.length?`<div><h3 class="sm-label">먼저 알아야 할 것</h3><div class="sm-prereq">${x.prereq.map(z=>`<span>${esc(z)}</span>`).join('')}</div></div>`:''}
+ ${x.source?`<details class="sm-source"><summary>설명 근거 확인</summary><span>${esc(x.source)}</span><div>${x.urls.map((u,j)=>`<a href="${u}" target="_blank" rel="noopener noreferrer">참고자료 ${j+1} ↗</a>`).join('')}</div><small>${note}</small></details>`:''}
+ </section>`;
+}
+function smartMapAllView(n){
+ const items=smartMapTopics(n),i=smartMapSelections[n]||0,meta=smartMapMeta[n],extra=smartMapExtras[n]||{};
+ const supplemental=n===4||n===6?`<details class="sm-context"><summary>${n===4?'시장가격과 적정가치의 관계':'제2절과 제6절 레버리지 분석 비교'}</summary><div class="sm-context-inner">${extra.before||''}${n===4?extra.after:''}</div></details>`:'';
+ return `<div class="smart-map">
+ <div class="sm-heading"><div><p class="sm-kicker">개념지도 / SECTION 0${n}</p><h1>${esc(meta.title)}</h1><p class="sm-intro">${esc(meta.intro)}</p></div></div>
+ <div class="sm-overview sm-count-${items.length}" role="group" aria-label="분석 관점 선택">${items.map((x,j)=>`<button id="sm-topic-${j}" type="button" class="sm-topic" aria-pressed="${i===j}" onclick="smartMapSet(${j},'sm-topic-${j}')"><span class="sm-meta"><span>0${j+1}</span><span>${n===5?(j===0?'핵심 · ':'개요 · '):''}${smartMapLinks[n][j].length?smartMapLinks[n][j].length+'개 공식':'기초 개념'}</span></span><strong>${esc(x.title)}</strong><small>${esc(n===2?smartMapShortQuestions[j]:x.question||x.summary||x.purpose||'')}</small></button>`).join('')}</div>
+ <div class="sm-content">${smartMapDetail(n,items[i],i)}</div>
+ ${supplemental}${n!==4?extra.after||'':''}
+ </div>`;
+}
+function forest2View(){return smartMapAllView(2)}
+const FOREST3=[
+ {title:'수익성 분석',question:'기업이 매출과 투입 자본을 통해 충분한 이익을 창출하는가?',purpose:'매출 단계별 이익률과 자산·자기자본 대비 수익을 구분해 이익 창출력을 살펴봅니다.',prereq:['매출액 − 매출원가 = 매출총이익','영업이익 = 매출총이익 − 판관비','세전순이익과 당기순이익','총자산·자기자본과 평균잔액'],formulas:['매출액총이익률','매출액영업이익률','매출액세전이익률','매출액순이익률','매출원가율','ROA(','ROI(','ROE('],interpret:'이익률이 높아도 일회성 손익이나 과도한 부채의 영향이 있을 수 있습니다. 영업이익·순이익 및 자본 기준을 구분해 해석합니다.',source:'CFA Institute · Financial Analysis Techniques / Analyzing Income Statements',urls:['https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/financial-analysis-techniques','https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/analyzing-income-statements']},
+ {title:'활동성 분석',question:'투입한 자산과 운전자본을 얼마나 효율적으로 활용하는가?',purpose:'자산이 매출을 만들어내는 속도와 재고·채권·채무의 회전 및 운전기간을 살펴봅니다.',prereq:['매출액과 자산·채권·재고 잔액','회전율과 회전기간의 차이','재고보유·채권회수·채무지급기간','운전기간의 연 단위 환산'],formulas:['총자산회전율','자기자본회전율','비유동자산회전율','재고자산회전율','매출채권회전율','매입채무회전율','영업순환주기','1회전 운전기간(년)','1회전운전자본'],interpret:'회전율의 높고 낮음만으로 우열을 판단하기 어렵습니다. 업종·영업방식과 회수·지급기간을 함께 비교해야 합니다.',source:'CFA Institute · Financial Analysis Techniques',urls:['https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/financial-analysis-techniques']},
+ {title:'생산성 분석',question:'인력과 자본 등 생산요소가 얼마나 많은 부가가치를 창출하는가?',purpose:'매출 자체보다 기업 내부에서 새롭게 창출한 부가가치를 중심으로 생산요소의 활용 성과를 살펴봅니다.',prereq:['부가가치 = 총생산액 − 외부투입액','부가가치의 가산법 구성','인건비·종업원수·평균총자본','요소비용 부가가치'],formulas:['생산성','부가가치(차감법)','부가가치(가산법)','부가가치율','노동생산성','자본생산성','노동소득분배율'],interpret:'노동생산성은 노동만의 기여를 분리한 값이 아닙니다. 자본집약도, 기술, 산업구조와 산출 기준이 함께 영향을 줍니다.',source:'OECD · Labour Productivity and Utilisation / CFA Institute · Financial Analysis Techniques',urls:['https://www.oecd.org/en/data/indicators/labour-productivity-and-utilisation.html','https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/financial-analysis-techniques']},
+ {title:'성장성 분석',question:'기업의 매출·자산·자본·이익은 어떤 속도로 변화하고 있는가?',purpose:'기간별 매출·이익·자산·주당순이익의 변화를 측정하고 이익유보와 수익성이 뒷받침하는 성장을 살펴봅니다.',prereq:['당기·전기 수치와 증감률','매출과 이익의 차이','EPS(주당순이익)','유보율과 ROE'],formulas:['매출액증가율','총자산증가율','자기자본증가율','순이익증가율','주당순이익증가율','지속가능성장률'],interpret:'높은 성장률이 곧 좋은 수익성이나 채무상환 능력을 의미하지는 않습니다. 기저효과·일회성 이익과 성장에 필요한 자금을 구분해 봅니다.',source:'CFA Institute · Financial Analysis Techniques / Analyzing Income Statements',urls:['https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/financial-analysis-techniques','https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/analyzing-income-statements']}
+];
+function forest3FormulaButton(word){let t=DB.find(d=>d.chapter==='제3절'&&(d.name===word||d.name.startsWith(word)||d.alias?.includes(word)));return t?`<button class="forest-formula" onclick="detail('${t.id}')">${esc(t.name)} <span aria-hidden="true">↗</span></button>`:`<span class="forest-pending">${esc(word)} · 명칭 확인 필요</span>`}
+function forest3View(){return `<div class="panel"><div class="forest-heading"><div><span class="tiny">제3절 · 숲 학습</span><h2 class="sectionTitle" style="font-size:23px;margin:4px 0">손익계산서분석: 네 가지 질문</h2><p class="muted" style="margin:0">무엇을 평가하는지 이해한 뒤, 해당 공식으로 바로 이동하세요.</p></div></div><div class="forest-grid">${FOREST3.map(x=>`<section class="forest-card"><div class="forest-overline">분석 목적</div><h3>${esc(x.title)}</h3><p class="forest-question">${esc(x.question)}</p><p class="forest-purpose">${esc(x.purpose)}</p><div class="forest-label">먼저 알아야 할 것</div><div class="forest-prereq">${x.prereq.map(z=>`<span>${esc(z)}</span>`).join('')}</div><div class="forest-label">사용하는 공식</div><div class="forest-formulas">${x.formulas.map(forest3FormulaButton).join('')}</div><div class="forest-interpret"><strong>해석의 핵심</strong><p>${esc(x.interpret)}</p>${x.title==='c. 시장가치비율'?`<div class="multiple-reading"><div><b>PER</b><span>높은 PER은 높은 이익 성장 기대를 반영할 수 있습니다. 실제 PER이 정상 PER보다 높으면 고평가 가능성을 검토하지만, 성장 기대·위험 차이를 함께 봅니다.</span></div><div><b>PBR</b><span>실제 PBR이 정상 PBR보다 높으면 고평가 가능성을 검토합니다. 높은 ROE와 미래 수익성이 높은 배수를 뒷받침할 수도 있습니다.</span></div><div><b>PSR</b><span>실제 PSR이 정상 PSR보다 높으면 고평가 가능성을 검토합니다. 매출 성장뿐 아니라 순이익률과 비용구조도 함께 봅니다.</span></div><div><b>PCR</b><span>동종기업·과거 수준 대비 PCR이 높으면 현금흐름에 비해 주가가 높게 평가된 것일 수 있습니다. 현금흐름의 질·지속성을 함께 확인합니다.</span></div></div>`:''}</div><details class="forest-source"><summary>설명 근거 확인</summary><span>${esc(x.source)}</span><div>${x.urls.map((u,i)=>`<a href="${u}" target="_blank" rel="noopener noreferrer">참고자료 ${i+1} ↗</a>`).join('')}</div><small>분석 설명은 공개 참고자료를 바탕으로 요약했으며, 공식 계산 기준은 기존 교재 대조 결과를 유지합니다.</small></details></section>`).join('')}</div><p class="muted" style="margin-top:15px">단일 지표가 기업의 신용도를 결정하지는 않습니다. 같은 기업의 기간별 변화와 동종업계 비교를 함께 검토하세요.</p></div>`}
+const FOREST4=[
+ {title:'a. 주당지표',overline:'가치평가의 기초',question:'주식 1주가 나타내는 이익·순자산·현금흐름은 얼마인가?',purpose:'시장가격과 비교할 수 있도록 기업 실적과 재무상태를 주당 기준으로 환산합니다.',prereq:['유통보통주식수','당기순이익','자기자본','영업활동현금흐름'],ids:['F060','F061','F113'],interpret:'주당지표만으로 고평가·저평가를 단정할 수 없습니다. 주식수 기준과 계산 기간이 일치해야 합니다.',source:'CFA Institute · Equity Valuation: Concepts and Basic Tools',urls:['https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/equity-valuation-concepts-basic-tools']},
+ {title:'b. 배당평가모형',overline:'이론적 가치 추정',question:'앞으로 받을 배당금으로 주식의 이론적 가치를 추정할 수 있는가?',purpose:'예상 배당을 자기자본비용으로 할인해 적정가치를 추정합니다.',prereq:['다음 기 예상배당(D₁)','영구성장률(g)','자기자본비용(r)','r > g 조건'],ids:['F069'],interpret:'성장률과 할인율 가정에 민감합니다. 안정적인 배당·성장을 가정할 수 있는 기업에 적합합니다.',source:'CFA Institute · Discounted Dividend Valuation / Equity Valuation: Concepts and Basic Tools',urls:['https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/discounted-dividend-valuation','https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/equity-valuation-concepts-basic-tools']},
+ {title:'c. 시장가치비율',overline:'시장에서 평가하는 수준',question:'실적·자산·현금흐름에 비해 시장가격은 어느 수준인가?',purpose:'주가와 기업가치를 실적 또는 자산·현금흐름 지표와 비교합니다.',prereq:['현재주가·시가총액','EPS·BPS·CPS','매출액','EV·EBITDA'],ids:['F067','F068','F063','F073','F066'],interpret:'실제 배수가 정상 배수나 비교기업보다 높다면 상대적으로 고평가되었을 가능성을 검토합니다. 다만 높은 배수는 성장 기대나 우수한 수익성을 반영할 수도 있으므로 단독으로 단정하지 않습니다.',source:'CFA Institute · Market-Based Valuation: Price and Enterprise Value Multiples',urls:['https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/market-based-valuation-price-enterprise-value-multiples']},
+ {title:'d. 적정시장가치비율',overline:'적정 배수 추정',question:'성장률·수익성·자본비용을 반영하면 적정 배수는 얼마인가?',purpose:'이익유보와 예상 성장, 요구수익률 등 기초 여건으로 정상 배수를 추정합니다.',prereq:['유보율·배당성향','ROE·ROS','성장률(g)','자기자본비용·CAPM'],ids:['F070','F071','F072'],interpret:'실제 PER·PBR·PSR이 해당 정상 배수보다 높으면 고평가 가능성을, 낮으면 저평가 가능성을 검토합니다. 다만 정상 배수는 성장률·수익성·자본비용의 추정에 따라 달라집니다.',source:'CFA Institute · Market-Based Valuation / Equity Valuation: Concepts and Basic Tools',urls:['https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/market-based-valuation-price-enterprise-value-multiples','https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/equity-valuation-concepts-basic-tools']},
+ {title:'e. 시장가치 관련 개념',overline:'경제적 가치 창출',question:'회계적 이익을 넘어서 자본비용을 충당하고 가치를 창출했는가?',purpose:'핵심 지표인 EVA(경제적부가가치)는 주주 중심의 경영성과지표로, 투하자본의 수익에서 자본조달비용을 고려하여 경제적 성과를 평가합니다.',prereq:['영업이익·세후순영업이익','투하자본','ROIC','WACC'],ids:['F075','F078','F076','F077'],interpret:'EVA가 양수이면 자본비용을 초과하는 경제적 이익을 창출한 것입니다. 회계이익이 양수여도 자본비용에 미달하면 EVA는 음수일 수 있습니다.',source:'CFA Institute · Equity Valuation: Applications and Processes / Financial Statement Analysis',urls:['https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/equity-valuation-applications-and-processes']}
+];
+function forest4View(){return `<div class="panel forest4-panel"><div class="forest-heading"><div><span class="tiny">제4절 · 숲 학습</span><h2 class="sectionTitle" style="font-size:23px;margin:4px 0">시장가치분석: 주식가치를 판단하는 다섯 관점</h2><p class="muted" style="margin:0">시장에서 거래되는 주식가치와 이론적 적정가치를 이해하고, 고평가·저평가 판단에 필요한 지표를 익힙니다.</p></div></div><div class="forest4-flow"><span>주당 성과 확인</span><b>→</b><span>시장배수·배당평가</span><b>→</b><span>적정 수준 비교</span><b>→</b><span>가치 창출 검토</span></div><p class="muted forest4-caveat">이 순서는 학습을 위한 관점의 연결입니다. 실제 가치평가에서는 기업 특성과 자료에 맞춰 평가방법을 선택하거나 함께 사용합니다.</p><div class="forest-grid">${FOREST4.map(x=>`<section class="forest-card"><div class="forest-overline">${esc(x.overline)}</div><h3>${esc(x.title)}</h3><p class="forest-question">${esc(x.question)}</p><p class="forest-purpose">${esc(x.purpose)}</p><div class="forest-label">먼저 알아야 할 것</div><div class="forest-prereq">${x.prereq.map(z=>`<span>${esc(z)}</span>`).join('')}</div><div class="forest-label">사용하는 공식</div><div class="forest-formulas">${x.ids.map(id=>{const d=DB.find(y=>y.id===id);return d?`<button class="forest-formula" onclick="detail('${d.id}')">${esc(d.name)} ↗</button>`:''}).join('')}</div><div class="forest-interpret"><strong>해석의 핵심</strong><p>${esc(x.interpret)}</p>${x.title==='c. 시장가치비율'?`<div class="multiple-reading"><div><b>PER</b><span>높은 PER은 높은 이익 성장 기대를 반영할 수 있습니다. 실제 PER이 정상 PER보다 높으면 고평가 가능성을 검토하지만, 성장 기대·위험 차이를 함께 봅니다.</span></div><div><b>PBR</b><span>실제 PBR이 정상 PBR보다 높으면 고평가 가능성을 검토합니다. 높은 ROE와 미래 수익성이 높은 배수를 뒷받침할 수도 있습니다.</span></div><div><b>PSR</b><span>실제 PSR이 정상 PSR보다 높으면 고평가 가능성을 검토합니다. 매출 성장뿐 아니라 순이익률과 비용구조도 함께 봅니다.</span></div><div><b>PCR</b><span>동종기업·과거 수준 대비 PCR이 높으면 현금흐름에 비해 주가가 높게 평가된 것일 수 있습니다. 현금흐름의 질·지속성을 함께 확인합니다.</span></div></div>`:''}</div><details class="forest-source"><summary>설명 근거 확인</summary><span>${esc(x.source)}</span><div>${x.urls.map((u,i)=>`<a href="${u}" target="_blank" rel="noopener noreferrer">참고자료 ${i+1} ↗</a>`).join('')}</div><small>공개 참고자료를 요약한 분석 안내입니다. 공식은 기존 교재 대조 기준을 유지합니다.</small></details></section>`).join('')}</div><div class="forest4-compare"><div><strong>시장에서 관찰하는 가격</strong><p>현재 주가·시가총액·시장가치비율</p></div><div class="forest4-vs">↔</div><div><strong>모형으로 추정한 적정가치</strong><p>예상 배당·성장·위험·자본비용 등을 반영한 추정치</p></div></div><div class="forest4-note"><strong>해석의 출발점</strong><p>시장가격이 추정 적정가치보다 낮다면 저평가 가능성, 높다면 고평가 가능성을 검토합니다. 단, 추정 가치는 가정에 따라 달라지므로 확정적인 정답이 아닙니다.</p><small>참고: CFA Institute, Equity Valuation: Concepts and Basic Tools</small></div></div>`}
+const FOREST5=[
+ {title:'종합분석 · ROI·ROE',question:'기업의 수익성은 어디에서 발생하며, 자본구조는 그 성과에 어떤 영향을 미치는가?',purpose:'ROI를 순이익률과 총자산회전율로 나누고, ROE에 부채비율을 연결해 수익성과 자산 운용 효율·재무레버리지의 영향을 함께 살핍니다.',prereq:['당기순이익·매출액','총자산·자기자본','총자산회전율','부채비율'],ids:['F079','F080'],interpret:'ROI·ROE가 높아진 원인이 이익률 개선인지, 자산 활용 효율인지, 부채 확대인지 구분합니다. 특히 높은 ROE가 곧 재무건전성 향상을 뜻하지는 않습니다.',source:'CFA Institute · Financial Analysis Techniques',urls:['https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/financial-analysis-techniques']},
+ {title:'지수법분석',summary:'여러 재무비율을 선정하고 가중치를 적용해 재무상태를 종합적으로 평가하는 접근입니다.',ids:['F081','F082','F083']},
+ {title:'기업부실예측',summary:'재무정보를 이용해 기업의 부실 가능성을 판별하는 분석입니다. 알트만 Z 모형과 한국은행 K-Score 등이 있습니다.',ids:['F084','F085','F086']}
+];
+function forest5View(){const [main,...extras]=FOREST5;const buttons=ids=>ids.map(id=>{const d=DB.find(x=>x.id===id);return d?`<button class="forest-formula" onclick="detail('${id}')">${esc(d.name)} ↗</button>`:''}).join('');return `<div class="panel"><div class="forest-heading"><div><span class="tiny">제5절 · 숲 학습</span><h2 class="sectionTitle" style="font-size:23px;margin:4px 0">종합분석: 이익률·회전율·재무구조를 함께 읽기</h2><p class="muted" style="margin:0">종합분석의 핵심인 ROI·ROE를 우선 학습하고, 나머지 분석법은 간단히 익힙니다.</p></div></div><section class="forest-card forest5-primary"><div class="forest-overline">핵심 분석</div><h3>${esc(main.title)}</h3><p class="forest-question">${esc(main.question)}</p><p class="forest-purpose">${esc(main.purpose)}</p><div class="forest-label">먼저 알아야 할 것</div><div class="forest-prereq">${main.prereq.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="forest-label">사용하는 공식</div><div class="forest-formulas">${buttons(main.ids)}</div><div class="forest-interpret"><strong>해석의 핵심</strong><p>${esc(main.interpret)}</p></div><details class="forest-source"><summary>설명 근거 확인</summary><span>${esc(main.source)}</span><div>${main.urls.map((u,i)=>`<a href="${u}" target="_blank" rel="noopener noreferrer">참고자료 ${i+1} ↗</a>`).join('')}</div><small>교재의 제5절 ROI·ROE 정의 및 잔액 기준은 기존 공식 상세화면을 따릅니다.</small></details></section><div class="forest5-minor">${extras.map(x=>`<section class="forest-card"><h3>${esc(x.title)}</h3><p class="forest-purpose">${esc(x.summary)}</p><div class="forest-formulas">${buttons(x.ids)}</div></section>`).join('')}</div></div>`}
+const FOREST6=[
+ {title:'DOL(영업레버리지도)',question:'매출액이 변하면 영업이익은 얼마나 크게 변하는가?',purpose:'고정비 중심의 영업비용 구조가 영업이익의 변동성을 얼마나 증폭하는지 파악합니다.',prereq:['매출액·변동비·고정비','공헌이익','영업이익(EBIT)'],ids:['F087'],interpret:'DOL이 클수록 주어진 매출 변동에 영업이익이 더 민감합니다. 매출 증가에는 유리할 수 있지만 매출 감소 시에도 손실 위험이 확대됩니다.'},
+ {title:'DFL(재무레버리지도)',question:'영업이익이 변하면 주당순이익은 얼마나 크게 변하는가?',purpose:'부채 조달에 따른 이자비용 부담이 주주 귀속 이익의 변동성을 얼마나 증폭하는지 봅니다.',prereq:['영업이익(EBIT)','이자비용','세전순이익(EBT)','주당순이익(EPS)'],ids:['F089'],interpret:'DFL이 클수록 영업이익 변화에 대한 EPS의 민감도가 큽니다. 부채 사용은 이익 확대 가능성과 재무위험을 함께 높일 수 있습니다.'},
+ {title:'DCL(결합레버리지도)',question:'매출액의 변화가 최종적으로 EPS에 얼마나 영향을 주는가?',purpose:'영업레버리지와 재무레버리지가 결합해 나타나는 이익 변동 효과를 파악합니다.',prereq:['DOL·DFL','매출액변화율','EPS변화율'],ids:['F091'],interpret:'DCL은 영업·재무 두 단계의 변동 민감도를 함께 반영합니다. 값의 크기는 분석 시점의 비용·이익 조건에 영향을 받습니다.'}
+];
+const FOREST7=[
+ {title:'손익분기(BEP)',question:'영업이익이 0이 되는 최소 판매량·매출액은 얼마인가?',purpose:'CVP(원가·조업도·이익) 관계를 이용해 손익분기점과 목표이익 달성에 필요한 매출을 계산합니다.',prereq:['고정비·변동비','단위당 공헌이익','공헌이익률'],ids:['F106','F100','F104','F101','F102'],interpret:'현재 매출이 BEP보다 높으면 영업이익이 발생하는 단순 모형입니다. 판매가격·단위 변동비·고정비가 일정하다는 가정을 확인해야 합니다.'},
+ {title:'안전한계(MS)',question:'매출이 얼마나 줄어도 영업손실을 피할 수 있는가?',purpose:'실제 매출과 손익분기점 매출의 차이로 영업손실까지의 여유를 가늠합니다.',prereq:['실제매출액','BEP 매출액','손익분기점률'],ids:['F107'],interpret:'안전한계율이 높을수록 다른 조건이 같다면 매출 감소를 감내할 여유가 큽니다.'},
+ {title:'현금흐름분기(CBEP)',question:'현금 지출을 회수하기 위한 최소 매출수준은?',purpose:'감가상각비와 같은 비현금비용을 구분해 현금 기준 분기점을 파악합니다.',prereq:['고정비·감가상각비','단위당 공헌이익','공헌이익률'],ids:['F108','F109'],interpret:'감가상각비를 고정비에서 차감한 단순 모형의 현금 분기점입니다. 실제 기업의 운전자본 변동이나 설비투자 등 모든 현금흐름을 포괄하는 수치는 아닙니다.'},
+ {title:'자본조달분기(FBEP)',question:'부채 조달과 자기자본 조달 중 어느 쪽이 EPS에 유리한가?',purpose:'자금조달 대안별 EPS가 같아지는 EBIT를 구하고 예상 EBIT와 비교합니다.',prereq:['영업이익(EBIT)','이자비용','보통주식수','BEP를 활용한 예상영업이익'],ids:['F094','F112'],interpret:'단순 모형에서 예상 EBIT가 FBEP보다 높으면 부채 조달이, 낮으면 비부채 조달이 상대적으로 유리할 수 있습니다. 위험과 조달 조건도 함께 고려해야 합니다.'}
+];
+function forest67Button(id){const d=DB.find(x=>x.id===id);return d?`<button class="forest-formula" onclick="detail('${d.id}')">${esc(d.name)} ↗</button>`:''}
+function forest6View(){return `<div class="panel"><div class="forest-heading"><div><span class="tiny">제6절 · 숲 학습</span><h2 class="sectionTitle" style="font-size:23px;margin:4px 0">레버리지분석: 이익 변동의 증폭효과</h2><p class="muted" style="margin:0">매출 변동이 영업이익과 EPS에 전달되는 구조를 살펴봅니다.</p></div></div><div class="forest67-distinction"><b>제2절과 제6절의 레버리지 분석은 어떻게 다른가?</b><div class="forest67-compare"><div><strong>제2절 · 부채 부담과 상환능력</strong><p>부채비율·차입금의존도·이자보상배율 등으로 차입 구조와 이자 부담을 측정합니다.</p></div><div><strong>제6절 · 이익 변동의 민감도</strong><p>DOL·DFL·DCL로 매출액이나 EBIT의 변화가 영업이익·EPS에 미치는 증폭효과를 측정합니다.</p></div></div><small>두 절은 서로 보완적인 분석이며, 같은 명칭이더라도 사용하는 지표와 질문이 다릅니다.</small></div><div class="forest-grid">${FOREST6.map(x=>`<section class="forest-card"><h3>${esc(x.title)}</h3><p class="forest-question">${esc(x.question)}</p><p class="forest-purpose">${esc(x.purpose)}</p><div class="forest-label">먼저 알아야 할 것</div><div class="forest-prereq">${x.prereq.map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="forest-label">사용하는 공식</div><div class="forest-formulas">${x.ids.map(forest67Button).join('')}</div><div class="forest-interpret"><strong>해석의 핵심</strong><p>${esc(x.interpret)}</p></div></section>`).join('')}</div><details class="forest-source"><summary>분석 설명의 참고 근거</summary><a href="https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/financial-analysis-techniques" target="_blank" rel="noopener noreferrer">CFA Institute · Financial Analysis Techniques ↗</a><a href="https://openstax.org/books/principles-managerial-accounting/pages/3-5-calculate-and-interpret-a-companys-margin-of-safety-and-operating-leverage" target="_blank" rel="noopener noreferrer">OpenStax · Operating Leverage ↗</a><small>교재에 맞춘 DOL·DFL·DCL 계산 공식은 기존 상세화면을 따릅니다.</small></details></div>`}
+function forest7View(){return `<div class="panel"><div class="forest-heading"><div><span class="tiny">제7절 · 숲 학습</span><h2 class="sectionTitle" style="font-size:23px;margin:4px 0">BEP분석: 네 가지 분기점과 판단 기준</h2><p class="muted" style="margin:0">이익 0점, 매출 감소 여유, 현금 회수 기준, 자본조달 대안을 구분합니다.</p></div></div><div class="forest-grid">${FOREST7.map(x=>`<section class="forest-card"><h3>${esc(x.title)}</h3><p class="forest-question">${esc(x.question)}</p><p class="forest-purpose">${esc(x.purpose)}</p><div class="forest-label">먼저 알아야 할 것</div><div class="forest-prereq">${x.prereq.map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="forest-label">사용하는 공식</div><div class="forest-formulas">${x.ids.map(forest67Button).join('')}</div><div class="forest-interpret"><strong>해석의 핵심</strong><p>${esc(x.interpret)}</p></div></section>`).join('')}</div><details class="forest-source"><summary>분석 설명의 참고 근거</summary><a href="https://openstax.org/books/principles-managerial-accounting/pages/3-key-terms" target="_blank" rel="noopener noreferrer">OpenStax · CVP 핵심 용어 ↗</a><a href="https://openstax.org/books/principles-managerial-accounting/pages/3-5-calculate-and-interpret-a-companys-margin-of-safety-and-operating-leverage" target="_blank" rel="noopener noreferrer">OpenStax · 안전한계 ↗</a><small>FBEP와 CBEP의 세부 계산식·적용조건은 사용자 교재 대조 기준을 유지합니다.</small></details></div>`}
+
+function stepNav(stage,n){
+ const chapterNo=(n && n>=1 && n<=7)?n:(state.chapter||1);
+ const picker=stage==='map'?`<div class="map-chapter-buttons" role="group" aria-label="학습 절 이동">${CHAPTERS.map((c,i)=>`<button type="button" class="map-chapter-button" data-chapter="${i+1}" id="map-chapter-${i+1}" aria-label="제${i+1}절 ${esc(c)}" aria-current="${chapterNo===i+1?'true':'false'}" onclick="chooseForest(${i+1});document.getElementById('map-chapter-${i+1}')?.focus({preventScroll:true})">${i+1}절</button>`).join('')}</div>`:'';
+ const prev=stage==='map'?`<button class="btn" onclick="nav('toc')">← 교재 목차</button>`:stage==='browse'||stage==='beta'?`<button class="btn" onclick="state.chapter=state.chapter||${chapterNo};nav('map')">← 재무분석 개념지도</button>`:stage==='detail'?`<button class="btn" onclick="mapDetailBack()">← ${mapDetailOrigin==='browse'?'재무분석 공식 사전':mapDetailOrigin==='map'?'재무분석 개념지도':'공식 상세학습'}</button>`:'';
+ if(stage==='detail'&&memoryReturnId) return `<div class="step-navigation" aria-label="학습 단계 이동"><div class="step-nav-left">${prev}</div><div class="step-nav-center"></div><div class="step-nav-right"><button class="btn primary" onclick="memoryGoBack()">공식 암기 모드로 돌아가기 →</button></div></div>`;
+ const next=stage==='toc'?`<button class="btn primary" onclick="chooseForest(${chapterNo})">재무분석 개념지도 →</button>`:stage==='map'?`<button class="btn primary" onclick="nav('beta')">공식 상세학습 →</button>`:'';
+ return `<div class="step-navigation${stage==='map'?' map-step-navigation':''}" aria-label="학습 단계 이동"><div class="step-nav-left">${prev}</div><div class="step-nav-center">${picker}</div><div class="step-nav-right">${next}</div></div>`;
+}
+function homeView(){return `<section class="smart-home"><div class="home-hero"><span class="home-eyebrow">CREDIT ANALYSIS · STUDY LAB</span><h1>공식을 이해하고,<br>분석에 활용하기</h1><p>재무분석의 목적부터 공식의 계산 원리까지. 개념을 연결하고, 필요한 공식을 찾고, 스스로 기억을 점검해 보세요.</p><div class="home-stats"><span><b>${CHAPTERS.length}개 절</b> 학습 범위</span><span><b>${DB.length}개</b> 공식·개념</span></div></div><div><h2 class="home-section-title">학습 시작</h2><div class="learning-paths" aria-label="학습 시작 선택"><button class="learning-path" type="button" onclick="chooseForest(1)"><span class="learning-path-label">01 · 개념·공식 학습</span><strong>분석 목적부터 공식까지</strong><span>개념지도에서 분석 관점을 이해하고 공식 상세학습으로 연결합니다.</span><span class="learning-path-link">개념지도 시작 →</span></button><button class="learning-path" type="button" onclick="nav('memory')"><span class="learning-path-label">02 · 공식 암기·복습</span><strong>기억하고, 부족한 공식 다시 보기</strong><span>공식 암기 상태를 점검하고 취약한 공식을 반복 학습합니다.</span><span class="learning-path-link">암기 모드 시작 →</span></button></div></div><div><h2 class="home-section-title">바로가기</h2><div class="home-quick"><button type="button" onclick="nav('toc')"><span><strong>교재 목차</strong><small>절별 학습 범위 확인</small></span><span aria-hidden="true">→</span></button><button type="button" onclick="state.chapter=0;nav('browse')"><span><strong>재무분석 공식 사전</strong><small>필요한 공식 검색·비교</small></span><span aria-hidden="true">→</span></button></div></div></section>`;}
+function tocView(){return `<section class="smart-toc"><div class="toc-head"><span class="home-eyebrow">TEXTBOOK · CONTENTS</span><h1>교재 목차</h1><p>해커스 신용분석사 교재 기준 · 이 사이트에서 다루는 재무분석 학습 범위</p></div><div class="toc-sheet"><div class="toc-chapter"><h2>재무분석</h2><span>${CHAPTERS.length}개 절</span></div><div class="toc-list">${CHAPTERS.map((c,i)=>`<button type="button" class="toc-item" onclick="chooseForest(${i+1})"><span class="toc-no">제${i+1}절</span><strong>${esc(c)}</strong><span class="toc-arrow" aria-hidden="true">→</span></button>`).join('')}</div></div><p class="toc-note">절을 선택하면 해당 재무분석 개념지도로 이동합니다. 교재 전체 목차가 아니라 이 사이트의 학습 범위를 표시합니다.</p></section>`;}
+
+function forest1View(){return `<div class="panel"><div class="forest-heading"><div><span class="tiny">제1절 · 숲 학습</span><h2 class="sectionTitle" style="font-size:23px;margin:4px 0">재무분석 및 재무제표의 이해</h2><p class="muted" style="margin:0">재무제표의 숫자를 비교하고 해석하기 위한 기본 원리를 익힙니다.</p></div></div><div class="forest-grid"><section class="forest-card"><h3>무엇을 확인하는가?</h3><p class="forest-question">재무제표를 이용해 기업의 재무상태와 경영성과를 어떻게 파악할까?</p><p class="forest-purpose">재무상태표는 일정 시점의 자산·부채·자본, 손익계산서는 일정 기간의 수익·비용·이익을 보여줍니다.</p><div class="forest-label">먼저 알아야 할 것</div><div class="forest-prereq"><span>자산 = 부채 + 자본</span><span>재무상태표 vs 손익계산서</span><span>기간과 시점의 차이</span></div><div class="forest-interpret"><strong>해석의 핵심</strong><p>비율 분석에서는 서로 다른 기간의 금액이나 기말잔액과 평균잔액을 혼용하지 않도록 기준을 확인합니다.</p></div></section><section class="forest-card"><h3>어떻게 비교하는가?</h3><p class="forest-purpose">구성비 분석은 전체에서 차지하는 비중을, 추세 분석은 시간에 따른 변화를 살펴봅니다.</p><div class="forest-label">기초 공식</div><div class="forest-formulas">${DB.filter(d=>d.chapter==='제1절').map(d=>`<button class="forest-formula" onclick="detail('${d.id}')">${esc(d.name)} ↗</button>`).join('')}</div></section></div></div>`}
+function chooseForest(n){state.chapter=n;state.view='map';state.search='';render();window.scrollTo(0,0)}
+function mapFormulaDialog(){return '<dialog id="mapFormulaDialog" class="map-formula-dialog" aria-labelledby="mapFormulaTitle" onclick="mapFormulaBackdrop(event)"></dialog>'}
+function mapFormulaOpen(id,trigger){
+ const d=DB.find(x=>x.id===id),dialog=document.getElementById('mapFormulaDialog');
+ if(!d||!dialog||state.view!=='map')return;
+ dialog.innerHTML=`<div class="map-formula-inner"><div class="map-formula-head"><div><p>${esc(d.chapter)} · ${esc(d.category)}</p><h2 id="mapFormulaTitle">${esc(d.name)}</h2></div><button type="button" class="map-formula-close" aria-label="공식 창 닫기" autofocus onclick="mapFormulaClose()">×</button></div><div class="map-formula-body"><p class="map-formula-label">기본 공식 · 개념</p><div class="formula">${renderFormula(d.formula)}</div></div><p class="map-formula-hint">공식의 구성요소, 계산 경로와 퀴즈는 상세학습에서 확인할 수 있습니다.</p><div class="map-formula-actions"><button type="button" class="btn primary" onclick="mapFormulaStudy('${id}')">상세학습 →</button></div></div>`;
+ dialog.onclose=()=>{if(trigger?.isConnected)trigger.focus({preventScroll:true})};
+ if(!dialog.open)dialog.showModal();
+}
+function mapFormulaClose(){const dialog=document.getElementById('mapFormulaDialog');if(dialog?.open)dialog.close()}
+function mapFormulaBackdrop(e){const d=e.currentTarget;if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)mapFormulaClose()}
+function mapFormulaStudy(id){mapFormulaClose();detail(id)}
+function mapView(){const n=state.chapter||1;return stepNav('map',n)+smartMapAllView(n).replace(/onclick="detail\('(F\d+)'\)"/g,(_,id)=>'onclick="mapFormulaOpen(\''+id+'\',this)" aria-haspopup="dialog"')+mapFormulaDialog()}
+function cards(){return CHAPTERS.map((title,i)=>{const ds=DB.filter(d=>d.chapter==='제'+(i+1)+'절');return `<section class="panel"><h2 class="sectionTitle">제${i+1}절 · ${esc(title)} <span class="pill">${ds.length}개</span></h2><div class="related">${ds.map(d=>`<button onclick="detail('${d.id}')">${esc(d.name)} ↗</button>`).join('')}</div></section>`}).join('')}
+function chapter(n){state.chapter=n;nav('browse');window.scrollTo(0,0)};
+
+const DICT_MEANINGS={"F001":"자산의 조달 원천을 부채와 자본으로 구분","F002":"총자산 대비 개별 재무상태표 계정의 비중","F003":"매출액 대비 개별 손익계산서 계정의 비중","F004":"전기 대비 당기 수치의 변화율","F005":"기준연도에 대한 비교연도 수치의 상대적 크기","F006":"기초와 기말 잔액의 단순 평균","F007":"유동자산에서 유동부채를 차감한 금액","F008":"유동자산을 통한 단기채무 지급 여력","F009":"당좌자산을 통한 단기채무 지급 여력","F010":"현금성 자산을 통한 단기채무 지급 여력","F011":"총자본 대비 순운전자본의 비중","F012":"자기자본 대비 부채 부담","F013":"총자산 중 자기자본이 차지하는 비중","F017":"영업이익을 통한 이자비용 지급 여력","F018":"총자산 대비 차입금 의존 정도","F019":"평균차입금 대비 이자비용 부담","F020":"순이자비용 대비 영업이익의 크기","F021":"자기자본 대비 비유동자산 투자 규모","F022":"장기 조달자금 대비 비유동자산 투자 규모","F023":"이자비용 대비 EBITDA의 크기","F024":"매출액 대비 매출총이익의 비중","F025":"매출액 대비 영업이익의 비중","F026":"매출액 대비 법인세비용차감전순이익의 비중","F027":"매출액 대비 당기순이익의 비중","F028":"매출액 대비 매출원가의 비중","F030":"전기 대비 매출액 성장 정도","F032":"전기 대비 순이익 변화 정도","F033":"전기 대비 총자산 증가 정도","F034":"전기 대비 자기자본 증가 정도","F035":"총자산을 활용해 매출을 창출하는 정도","F036":"비유동자산을 활용해 매출을 창출하는 정도","F038":"매출채권의 회전 속도","F039":"매출채권을 회수하는 데 걸리는 평균 기간","F040":"재고자산의 회전 속도","F041":"재고자산의 평균 회전기간","F042":"매입채무의 평균 지급기간","F043":"자기자본을 활용해 매출을 창출하는 정도","F044":"종업원 1인당 창출한 부가가치","F045":"매출액 대비 부가가치의 비중","F046":"총자산 대비 영업이익 창출능력","F047":"총자산 대비 순이익 창출능력","F048":"자기자본 대비 순이익 창출능력","F049":"매입채무의 회전 속도","F050":"재고 보유부터 매출채권 회수까지의 기간","F051":"채무 지급기간을 차감한 순운전기간","F052":"한 차례 영업순환에 필요한 운전자금 규모","F053":"생산액에서 외부투입액을 차감해 구한 부가가치","F054":"부가가치 구성 항목을 합산하는 방법","F055":"교재 기준 영업잉여의 산출","F056":"영업잉여·인건비·금융비용으로 산출하는 부가가치","F057":"요소비용 부가가치 중 인건비의 비중","F058":"투입 자본 대비 부가가치 창출능력","F059":"이익유보와 ROE를 바탕으로 추정하는 성장률","F060":"보통주 1주에 귀속되는 이익","F061":"보통주 1주에 귀속되는 순자산 장부가치","F063":"매출액 대비 시가총액의 배수","F066":"EBITDA 대비 기업가치의 배수","F067":"주당순이익 대비 주가의 배수","F068":"주당순장부가치 대비 주가의 배수","F069":"일정 성장률을 가정한 배당의 현재가치","F070":"성장률·배당·요구수익률을 반영한 적정 PER","F071":"ROE와 정상 PER을 활용한 적정 PBR","F072":"ROS와 정상 PER을 활용한 적정 PSR","F073":"주당현금흐름 대비 주가의 배수","F075":"투하자본 비용을 차감한 경제적 이익","F076":"영업활동에 투입된 자본 규모","F077":"자기자본과 타인자본의 가중평균 조달비용","F078":"미래 EVA를 할인한 가치의 합계","F079":"순이익률과 자산회전율을 통한 ROI 분해","F080":"이익률·회전율·재무레버리지를 통한 ROE 분해","F081":"가중치를 이용하는 재무비율 종합평가 방법","F082":"가중치를 이용하는 재무비율 종합평가 방법","F083":"가중치를 이용하는 재무비율 종합평가 방법","F084":"기업부실에 포함되는 실패·지급불능 등의 개념","F085":"복수 재무지표를 이용한 기업부실 판별 모형","F086":"기업부실을 판별하기 위한 모형","F087":"매출액 변화에 대한 영업이익의 민감도","F089":"영업이익 변화에 대한 EPS의 민감도","F091":"매출액 변화에 대한 EPS의 결합 민감도","F094":"자금조달 대안별 EPS가 같아지는 영업이익","F097":"제품 1단위 판매로 얻는 공헌이익","F098":"매출액 중 공헌이익의 비중","F099":"매출액 중 변동비의 비중","F100":"영업이익이 0이 되는 매출액","F101":"목표영업이익을 달성하는 판매량","F102":"목표영업이익을 달성하는 매출액","F103":"실제 매출이 손익분기점 매출을 초과하는 금액","F104":"실제 매출액 대비 손익분기점 매출의 비중","F106":"영업이익이 0이 되는 판매량","F107":"실제 매출 대비 손익분기점 초과 여유의 비율","F108":"단순 현금비용 모형의 현금흐름분기 판매량","F109":"단순 현금비용 모형의 현금흐름분기 매출액","F110":"투입 대비 산출의 일반적 개념","F111":"전기 대비 주당순이익의 변화율","F112":"예상 영업이익을 기준으로 자금조달 대안을 비교","F113":"보통주 1주당 영업활동 현금흐름"};
+const dictExpanded=new Set();
+function dictNormalize(v){return String(v??'').toLowerCase().replace(/\s+/g,'')}
+function dictResults(){
+ const words=state.search.trim().toLowerCase().split(/\s+/).filter(Boolean);
+ const q=dictNormalize(state.search);
+ const scoped=DB.filter(d=>!state.chapter||d.chapter==='제'+state.chapter+'절');
+ return scoped.filter(d=>{const fields=dictNormalize([d.name,d.alias,d.category,d.formula,d.id,DICT_MEANINGS[d.id]].join(' '));return !q||fields.includes(q)||words.every(w=>fields.includes(dictNormalize(w)))}).sort((a,b)=>{
+  if(!q)return 0;
+  const rank=d=>dictNormalize(d.name)===q?0:dictNormalize(d.name).startsWith(q)?1:dictNormalize(d.name+' '+d.alias).includes(q)?2:dictNormalize(d.formula).includes(q)?3:4;
+  return rank(a)-rank(b);
+ });
+}
+function dictHighlight(v){
+ const raw=String(v??''),q=state.search.trim();if(!q)return esc(raw);
+ const lower=raw.toLowerCase(),needle=q.toLowerCase();let pos=0,out='',at;
+ while((at=lower.indexOf(needle,pos))!==-1){out+=esc(raw.slice(pos,at))+'<mark>'+esc(raw.slice(at,at+needle.length))+'</mark>';pos=at+needle.length}
+ return out+esc(raw.slice(pos));
+}
+function dictFormula(d){return renderFormula(d.formula).split(/(<[^>]+>)/).map(t=>t.startsWith('<')?t:dictHighlight(t.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'"))).join('')}
+function dictList(found){
+ if(!found.length)return '<div class="fd-empty">검색 결과가 없습니다. 다른 공식명이나 계정과목을 입력해 보세요.</div>';
+ return found.map(d=>{const open=dictExpanded.has(d.id);return `<article class="fd-card" data-formula-id="${d.id}"><button type="button" class="fd-toggle" id="fd-toggle-${d.id}" aria-expanded="${open}" aria-controls="fd-body-${d.id}" onclick="dictToggle('${d.id}')"><span><span class="fd-meta">${esc(d.chapter)} · ${dictHighlight(d.category)}</span><strong>${dictHighlight(d.name)}</strong><span class="fd-meaning">${dictHighlight(DICT_MEANINGS[d.id]||'')}</span></span><span class="fd-chevron" aria-hidden="true">${open?'⌃':'⌄'}</span></button><div id="fd-body-${d.id}" ${open?'class="fd-body"':'hidden'}>${open?`<div class="formula">${dictFormula(d)}</div><div class="fd-footer"><button class="btn primary" type="button" onclick="detail('${d.id}')">상세학습 →</button></div>`:''}</div></article>`}).join('');
+}
+function dictToggle(id){
+ if(dictExpanded.has(id))dictExpanded.delete(id);else dictExpanded.add(id);
+ const card=document.querySelector('[data-formula-id="'+id+'"]'),d=DB.find(x=>x.id===id);
+ if(card&&d){card.outerHTML=dictList([d]);document.getElementById('fd-toggle-'+id)?.focus({preventScroll:true})}else updateItems();
+}
+function dictSetChapter(v){state.chapter=Number(v)||0;updateItems()}
+function dictClear(){state.search='';const input=document.getElementById('fd-query');if(input){input.value='';input.focus()}updateItems()}
+function browseView(){const found=dictResults();return `<section class="formula-dictionary"><div class="fd-head"><h1>재무분석 공식 사전</h1><p>공식명이나 계정과목으로 검색하고, 필요한 공식만 펼쳐 비교하세요.</p></div><div class="fd-searchbar"><div class="fd-inputrow"><input id="fd-query" type="search" value="${esc(state.search)}" oninput="state.search=this.value;updateItems()" placeholder="공식명 · 계정과목 · 계산식 검색" aria-label="공식 검색"><button class="btn" type="button" onclick="dictClear()">지우기</button></div><div class="fd-tools"><span id="resultCount" role="status" aria-live="polite">${found.length}개 항목</span><select aria-label="검색 범위" onchange="dictSetChapter(this.value)"><option value="0" ${!state.chapter?'selected':''}>전체 범위</option>${CHAPTERS.map((c,i)=>`<option value="${i+1}" ${state.chapter===i+1?'selected':''}>${i+1}절 · ${esc(c)}</option>`).join('')}</select></div></div><div id="results" class="fd-list">${dictList(found)}</div></section>`};
+function updateItems(){const found=dictResults(),count=document.querySelector('#resultCount'),results=document.querySelector('#results');if(count)count.textContent=found.length+'개 항목';if(results)results.innerHTML=dictList(found)}
+
+// v0.9 — 직접 검토한 학습용 치환. 시험 기준의 잔액·기간을 서로 혼합하지 않는다.
+const SUBSTITUTIONS={
+ F011:{intro:'순운전자본의 정의를 원래 비율식에 대입해 보세요.',base:'순운전자본비율(%) = 순운전자본 ÷ 총자본 × 100',parts:[
+ ['순운전자본','순운전자본 = 유동자산 − 유동부채','순운전자본비율(%) = (유동자산 − 유동부채) ÷ 총자본 × 100','분자에 들어가는 순운전자본을 구성 항목으로 치환합니다.']]},
+ F008:{intro:'유동자산은 구체적인 자산 그룹으로 나누어 볼 수 있습니다.',base:'유동비율(%) = 유동자산 ÷ 유동부채 × 100',parts:[
+ ['유동자산','유동자산 = 당좌자산 + 재고자산 등 기타 유동자산','유동비율(%) = (당좌자산 + 재고자산 등 기타 유동자산) ÷ 유동부채 × 100','당좌자산에 포함되지 않는 유동자산 항목은 교재의 정의에 따라 분류합니다.']]},
+ F009:{intro:'당좌자산의 정의를 대입해 분자를 이해해 보세요.',base:'당좌비율(%) = 당좌자산 ÷ 유동부채 × 100',parts:[
+ ['당좌자산','당좌자산 = 유동자산 − 재고자산 등 비당좌 유동자산','당좌비율(%) = (유동자산 − 재고자산 등 비당좌 유동자산) ÷ 유동부채 × 100','당좌자산의 구체적인 포함·제외 항목은 교재 기준을 적용합니다.']]},
+ F079:{intro:'매출액을 곱하고 나누어 수익성과 활동성의 곱으로 펼칩니다.',base:'ROI = 당기순이익 ÷ 총자산',parts:[
+ ['매출액순이익률','매출액순이익률 = 당기순이익 ÷ 매출액','ROI = (당기순이익 ÷ 매출액) × (매출액 ÷ 총자산)','분자·분모에 매출액을 동일하게 곱하고 나누어 등식을 유지합니다.'],
+ ['총자산회전율','제5절 연결 기준: 총자산회전율 = 매출액 ÷ 총자산','ROI = 매출액순이익률 × 총자산회전율','제3절의 평균총자산 기준 회전율과 혼합하지 마세요.']]},
+ F080:{intro:'자기자본승수를 ROI와 연결하고, 다시 부채비율로 치환해 보세요.',base:'ROE = 당기순이익 ÷ 자기자본',parts:[
+ ['ROI','ROI = 당기순이익 ÷ 총자산','ROE = ROI × (총자산 ÷ 자기자본)','총자산을 곱하고 나누어 ROI와 자기자본승수를 분리합니다.'],
+ ['자기자본승수','총자산 ÷ 자기자본 = (부채 + 자기자본) ÷ 자기자본 = 1 + 부채비율(소수)','ROE = ROI × (1 + 부채비율(소수))','부채비율 150%는 1.5로 변환한 뒤 계산합니다.'],
+ ['ROI 확장','ROI = 매출액순이익률 × 총자산회전율','ROE = 매출액순이익률 × 총자산회전율 × (1 + 부채비율(소수))','모든 항은 동일 시점 잔액 기준이어야 합니다.']]},
+ F106:{intro:'BEP 분모의 단위당 공헌이익을 펼쳐 보세요.',base:'BEP 판매량 = 고정비 ÷ 단위당 공헌이익',parts:[
+ ['단위당 공헌이익','단위당 공헌이익 = 단위당 판매가격 − 단위당 변동비','BEP 판매량 = 고정비 ÷ (단위당 판매가격 − 단위당 변동비)','영업이익이 0이 되는 판매량을 구합니다.']]},
+ F100:{intro:'공헌이익률의 정의를 매출액 공식에 치환합니다.',base:'BEP 매출액 = 고정비 ÷ 공헌이익률(소수)',parts:[
+ ['공헌이익률','공헌이익률(소수) = (매출액 − 변동비) ÷ 매출액','BEP 매출액 = 고정비 ÷ ((매출액 − 변동비) ÷ 매출액)','백분율 40%는 소수 0.4로 적용합니다.']]},
+ F108:{intro:'현금흐름분기점에서는 고정비의 비현금비용을 제외합니다.',base:'CBEP 판매량 = (고정비 − 감가상각비) ÷ 단위당 공헌이익',parts:[
+ ['단위당 공헌이익','단위당 공헌이익 = 단위당 판매가격 − 단위당 변동비','CBEP 판매량 = (고정비 − 감가상각비) ÷ (단위당 판매가격 − 단위당 변동비)','감가상각비가 고정비에 포함되어 있다고 가정합니다.']]},
+ F109:{intro:'현금 기준 고정비와 공헌이익률을 함께 연결합니다.',base:'CBEP 매출액 = (고정비 − 감가상각비) ÷ 공헌이익률(소수)',parts:[
+ ['공헌이익률','공헌이익률(소수) = 1 − 변동비율(소수)','CBEP 매출액 = (고정비 − 감가상각비) ÷ (1 − 변동비율(소수))','변동비율을 백분율이 아닌 소수로 적용합니다.']]},
+ F066:{intro:'EV의 정의를 평가배수 식에 치환합니다.',base:'EV/EBITDA = EV ÷ EBITDA',parts:[
+ ['EV(기업가치)','EV = 시가총액 + 순차입금','EV/EBITDA = (시가총액 + 순차입금) ÷ EBITDA','EV는 시장가치 기반의 기업가치입니다.'],
+ ['순차입금','순차입금 = 총차입금 − 현금예금','EV/EBITDA = (시가총액 + 총차입금 − 현금예금) ÷ EBITDA','교재상 현금예금의 범위를 확인합니다.']]},
+ F087:{intro:'영업레버리지도의 공헌이익을 변동비와 연결합니다.',base:'DOL = 공헌이익 ÷ 영업이익',parts:[
+ ['공헌이익','공헌이익 = 매출액 − 변동비','DOL = (매출액 − 변동비) ÷ 영업이익','동일한 영업범위에서 비용구조가 일정한 단순 CVP 모형입니다.'],
+ ['영업이익','영업이익 = 매출액 − 변동비 − 고정비','DOL = (매출액 − 변동비) ÷ (매출액 − 변동비 − 고정비)','영업이익 0인 지점에서는 DOL이 정의되지 않습니다.']]},
+ F089:{intro:'영업이익에 대한 이자비용의 부담을 분모로 펼칩니다.',base:'DFL = 영업이익 ÷ (영업이익 − 이자비용)',parts:[
+ ['분모의 이익','영업이익 − 이자비용 = 단순 모형의 이자 차감 후 이익','DFL = 영업이익 ÷ (영업이익 − 이자비용)','우선주 배당 등 추가 조정이 없는 단순 모형입니다.']]},
+ F091:{intro:'결합레버리지도는 두 레버리지도의 곱입니다.',base:'DCL = DOL × DFL',parts:[
+ ['DOL·DFL','DOL = 공헌이익 ÷ 영업이익; DFL = 영업이익 ÷ (영업이익 − 이자비용)','DCL = (공헌이익 ÷ 영업이익) × (영업이익 ÷ (영업이익 − 이자비용))','가운데 영업이익을 약분하면 단순식이 도출됩니다.'],
+ ['약분 결과','공통의 영업이익 인자를 약분','DCL = 공헌이익 ÷ (영업이익 − 이자비용)','위 단순 모형의 적용 조건을 동일하게 사용합니다.']]}
+};
+const subSelections={};
+// v1.1: manually reviewed clickable components; no automatic algebra inference.
+// 제2절은 단일 인라인 수식 뷰를 사용한다. 검증된 치환만 버튼으로 제공한다.
+const INLINE_DEFS={
+ F008:{left:'유동비율(%)',num:'유동자산',den:'유동부채',tail:' × 100'},
+ F009:{left:'당좌비율(%)',num:'당좌자산',den:'유동부채',tail:' × 100'},
+ F010:{left:'현금비율(%)',num:'현금 및 현금성자산',den:'유동부채',tail:' × 100'},
+ F012:{left:'부채비율(%)',num:'부채총계',den:'자기자본',tail:' × 100'},
+ F013:{left:'자기자본비율(%)',num:'자기자본',den:'총자산',tail:' × 100'},
+ F017:{left:'이자보상배율',num:[['oper','영업이익','매출총이익 − 판매비와관리비']],den:'이자비용'},
+ F021:{left:'비유동비율(고정비율, %)',num:'비유동자산',den:'자기자본',tail:' × 100'},
+ F022:{left:'비유동장기적합률(고정장기적합률, %)',num:'비유동자산',den:'자기자본 + 비유동부채',tail:' × 100'},
+ F011:{left:'순운전자본비율(%)',num:[['net','순운전자본','유동자산 − 유동부채']],den:'총자본',tail:' × 100'},
+ F018:{left:'차입금의존도(%)',num:[['borrow','총차입금','장기차입금 + 단기차입금 + 회사채']],den:'총자산',tail:' × 100'},
+ F019:{left:'차입금평균이자율(%)',num:'이자비용',den:[['avg','평균 차입금·회사채 잔액','(기초 차입금·회사채 합계 + 기말 차입금·회사채 합계) ÷ 2']],tail:' × 100'},
+ F020:{left:'순이자보상배율',num:[['oper','영업이익','매출총이익 − 판매비와관리비']],den:[['netinterest','순이자비용','이자비용 − 이자수익']]},
+ F023:{left:'EBITDA(이자·세금·감가상각 전 이익)/이자비용비율',num:[['ebitda','EBITDA','영업이익 + 감가상각비·무형자산상각비 (단순 모형)']],den:'이자비용',notice:'EBITDA 조정 항목은 기업·교재의 정의에 따라 확인이 필요합니다.'},
+ F024:{left:'매출액총이익률(%)',num:[['gross','매출총이익','매출액 − 매출원가']],den:'매출액',tail:' × 100'},
+ F025:{left:'매출액영업이익률(%)',num:[['oper','영업이익','매출총이익 − 판매비와관리비']],den:'매출액',tail:' × 100'},
+ F026:{left:'매출액세전이익률(%)',num:[['pretax','세전순이익','영업이익 + 영업외수익 − 영업외비용']],den:'매출액',tail:' × 100'},
+ F027:{left:'매출액순이익률(%)',num:[['ni','당기순이익','세전순이익 − 법인세비용']],den:'매출액',tail:' × 100'},
+ F039:{left:'매출채권회수기간(일)',num:'365일',den:[['turn','매출채권회전율', ['매출액','평균매출채권']]]},
+ F041:{left:'재고자산회전기간(일)',num:'365일',den:[['turn','재고자산회전율',['매출액','재고자산']]]},
+ F042:{left:'매입채무지급기간(일)',num:'365일',den:[['turn','매입채무회전율',['매출액','매입채무']]],notice:'매입채무회전율 분모는 사용자 대조 교재식이며 평균잔액 여부를 추가 확인합니다.'},
+ F044:{left:'노동생산성',num:[['value','부가가치','총생산액 − 외부투입액']],den:'평균종업원수'},
+ F045:{left:'부가가치율(%)',num:[['value','부가가치','총생산액 − 외부투입액']],den:'매출액',tail:' × 100'},
+ F046:{left:'ROA(총자본영업이익률)',num:[['oper','영업이익','매출총이익 − 판매비와관리비']],den:[['avg','평균총자산',['기초총자산 + 기말총자산','2']]],tail:' × 100'},
+ F047:{left:'ROI(총자본순이익률)',num:[['ni','당기순이익','세전순이익 − 법인세비용']],den:[['avg','평균총자산',['기초총자산 + 기말총자산','2']]],tail:' × 100'},
+ F048:{left:'ROE(자기자본순이익률)',num:[['ni','당기순이익','세전순이익 − 법인세비용']],den:[['avg','평균자기자본',['기초자기자본 + 기말자기자본','2']]],tail:' × 100'},
+ F050:{left:'영업순환주기(년)',sum:[[['inv','재고자산회전기간(년)',['1','재고자산회전율']],'+'],[['ar','매출채권회수기간(년)',['1','매출채권회전율']],null]],notice:'회전기간을 연 단위로 계산합니다. 회전기간(일)을 이용하는 경우 365로 나누어 환산합니다.'},
+ F051:{left:'1회전 운전기간(년)',sum:[[['inv','재고자산회전기간(일)',['365일','재고자산회전율']],'+'],[['ar','매출채권회수기간(일)',['365일','매출채권회전율']], '−'],[['ap','매입채무지급기간(일)',['365일','매입채무회전율']],null]],divide:'365',notice:'각 회전기간이 일수인 경우 365로 나누어 연 단위로 환산합니다.'},
+ F052:{left:'1회전운전자본',product:[[['expense','영업비용 − 감가상각비','매출액 − 영업이익 − 감가상각비']], [['period','1회전 운전기간(년)',['재고자산회전기간(일) + 매출채권회수기간(일) − 매입채무지급기간(일)','365']]]]},
+ F054:{left:'부가가치(가산법)',sum:[[['surplus','영업잉여','영업이익 + 대손상각비 − 금융비용'],'+'],['인건비','+'],['금융비용','+'],['조세공과(법인세 제외)','+'],['감가상각비',null]]},
+ F056:{left:'요소비용 부가가치',sum:[[['surplus','영업잉여','영업이익 + 대손상각비 − 금융비용'],'+'],['인건비','+'],['금융비용',null]]},
+ F057:{left:'노동소득분배율(%)',num:'인건비',den:[['factor','요소비용 부가가치','영업잉여 + 인건비 + 금융비용']],tail:' × 100'},
+ F058:{left:'자본생산성',num:[['value','부가가치','총생산액 − 외부투입액']],den:'평균총자본'},
+ F059:{left:'지속가능성장률',product:[[['ret','유보율','1 − 배당성향']], [['roe','ROE',['당기순이익','평균자기자본']]]],notice:'유보율과 ROE는 같은 기간·기준으로 적용합니다.'},
+ F111:{left:'주당순이익증가율(%)',num:[['diff','EPS 증가액','당기 EPS − 전기 EPS']],den:'전기 EPS',tail:' × 100'}
+};
+
+// v1.3 — 제4절의 교재 대조 공식을 이용한 인라인 치환
+Object.assign(INLINE_DEFS,{
+ F060:{left:'EPS(주당순이익)',num:'보통주 귀속 이익',den:'가중평균유통보통주식수'},
+ F061:{left:'BPS(주당순장부가치)',num:'보통주 귀속 순자산',den:'유통보통주식수'},
+ F063:{left:'PSR(주가매출액비율)',num:[['cap','시가총액','실제주가 × 주식수']],den:'매출액'},
+ F066:{left:'EV/EBITDA',num:[['ev','EV(기업가치)','시가총액 + 순차입금']],den:[['ebitda','EBITDA','영업이익 + 감가상각비·무형자산상각비 (단순 모형)']],notice:'순차입금 = 총차입금 − 현금예금. EBITDA 조정 항목은 교재·기업 정의를 확인하세요.'},
+ F069:{left:'고든의 배당평가모형 P₀',num:[['d1','D₁(차기 예상배당)','D₀ × (1 + g)']],den:[['req','자기자본비용(Re) − 성장률(g)','[Rf + β × (Rm − Rf)] − g']],notice:'고든 모형은 Re > g인 영구성장을 가정합니다.'},
+ F071:{left:'정상 PBR',product:[[['roe','ROE',['당기순이익','자기자본']]], [['per','정상 PER',['(1 − b) × (1 + g)','r − g']]]],notice:'ROE와 이익·주식가치 지표의 기준을 일치시킵니다.'},
+ F072:{left:'정상 PSR',product:[[['ros','ROS(매출액순이익률)',['당기순이익','매출액']]], [['per','정상 PER',['(1 − b) × (1 + g)','r − g']]]]},
+ F073:{left:'PCR(주가현금흐름비율)',num:'실제주가',den:[['cps','CPS(주당현금흐름비율)',['영업활동으로 인한 현금흐름','총유통보통주식수']]],notice:'CPS에 사용하는 주식수와 시가총액 계산에 사용하는 주식수의 기준을 일치시키세요.'},
+ F113:{left:'CPS(주당현금흐름비율)',num:'영업활동으로 인한 현금흐름',den:'총유통보통주식수'},
+ F076:{left:'투하자본',sum:[['총자산','−'],[['nonop','비영업자산','금융자산 + 투자자산 + 건설중인자산 (교재 예시)'],'−'],['비이자발생부채',null]],notice:'비영업자산의 세부 조정은 해당 기업과 평가 목적에 따라 확인하세요.'},
+ F077:{left:'WACC(가중평균자본비용)',sum:[[[ 'debt','타인자본비용 기여분','Rd × (1 − t) × D/(D+E)'],'+'],[['equity','자기자본비용 기여분','Re × E/(D+E)'],null]],notice:'D와 E는 장부가치가 아닌 시장가치. Re는 CAPM으로 추가 산정할 수 있습니다.'},
+ F078:{left:'MVA(시장부가가치)',num:[['eva','미래 EVA의 현재가치 합계','Σ [ EVAₜ ÷ (1 + WACC)ᵗ ]']],den:'1',notice:'미래 EVA를 WACC로 할인해 합산한 가치평가 개념입니다.'}
+});
+
+// v1.5 — 제6·7절 교재 기준 클릭형 공식 치환
+Object.assign(INLINE_DEFS,{
+ F097:{left:'단위당 공헌이익',sum:[['단위당 판매가격','−'],['단위당 변동비',null]]},
+ F098:{left:'공헌이익률(%)',num:[['cm','공헌이익','매출액 − 변동비']],den:'매출액',tail:' × 100',notice:'공헌이익률(소수) = 1 − 변동비율(소수). 백분율 기준으로는 공헌이익률(%) = 100% − 변동비율(%).'},
+ F099:{left:'변동비율(%)',num:'변동비',den:'매출액',tail:' × 100'},
+ F100:{left:'BEP 매출액',num:'고정비',den:[['cmr','공헌이익률(소수)',['매출액 − 변동비','매출액']]],notice:'공헌이익률은 100으로 나눈 소수 값을 적용합니다.'},
+ F101:{left:'목표이익 판매량',num:'고정비 + 목표영업이익',den:[['cm','단위당 공헌이익','단위당 판매가격 − 단위당 변동비']]},
+ F102:{left:'목표이익 매출액',num:'고정비 + 목표영업이익',den:[['cmr','공헌이익률(소수)',['공헌이익','매출액']]]},
+ F103:{left:'안전한계액',sum:[['실제매출액','−'],[['bep','BEP 매출액',['고정비','공헌이익률(소수)']],null]]},
+ F104:{left:'손익분기점률(%)',num:[['bep','BEP 매출액',['고정비','공헌이익률(소수)']]],den:'실제매출액',tail:' × 100'},
+ F107:{left:'MS 비율(소수)',sum:[['1','−'],[['bep','손익분기점률(소수)',['BEP 매출액','실제매출액']],null]],notice:'손익분기점률을 백분율이 아닌 소수로 사용할 때 MS = 1 − 손익분기점률입니다.'},
+ F108:{left:'CBEP 판매량',num:[['cashfixed','현금고정비','고정비 − 감가상각비']],den:[['cm','단위당 공헌이익','단위당 판매가격 − 단위당 변동비']],notice:'고정비에 포함된 감가상각비를 제외하는 단순 모형입니다.'},
+ F109:{left:'CBEP 매출액',num:[['cashfixed','현금고정비','고정비 − 감가상각비']],den:[['cmr','공헌이익률(소수)',['공헌이익','매출액']]],notice:'공헌이익률은 소수로 입력하고 감가상각비가 고정비에 포함된다고 가정합니다.'}
+});
+
+const inlineState={F079:{margin:false,turn:false},F080:{roi:false,mult:false,margin:false,turn:false,liab:false},F106:{cm:false}};
+for(const [id,d] of Object.entries(INLINE_DEFS)){inlineState[id]={}; const add=x=>{if(Array.isArray(x)&&Array.isArray(x[0]))inlineState[id][x[0][0]]=false;else if(Array.isArray(x)&&typeof x[0]==='string'&&x.length===3)inlineState[id][x[0]]=false};add(d.num);add(d.den);(d.sum||[]).forEach(y=>add(y[0]));(d.product||[]).forEach(add)}
+for(const id of ['F067','F068','F070','F075']){inlineState[id]={}; for(const key of ({F067:['eps','cap','earn'],F068:['bps','cap','equity'],F070:['rate','retain'],F075:['noplat','cost','capital','roic','wacc']})[id])inlineState[id][key]=false;}
+for(const id of ['F087','F089','F091','F094','F112']) inlineState[id]={};
+Object.assign(inlineState.F087,{cm:false,profit:false});
+Object.assign(inlineState.F089,{interest:false,oper:false});
+Object.assign(inlineState.F091,{dol:false,dfl:false,cm:false,profit:false,profit2:false,interest:false});
+Object.assign(inlineState.F094,{n1:false,n2:false,i1:false,i2:false});
+Object.assign(inlineState.F112,{profit:false,cm:false});
+inlineState.F050.invTurn=false;inlineState.F050.arTurn=false;
+inlineState.F052.oper=false;
+// 영업이익은 클릭 치환된 상태에서만 계산 경로를 전환한다.
+const OPER_PATHS=[
+ ['gross','매출총이익 − 판매비와관리비','기본식'],
+ ['other','세전순이익 − 영업외손익','영업외손익 = 영업외수익 − 영업외비용'],
+ ['interest','세전순이익 + 이자비용','조건부: 이자비용 외 영업외손익이 없고 EBIT = 영업이익인 단순 모형']
+];
+const operChoice={F087:'cvp',F091:'cvp'};
+function operOptions(id){return ['F087','F091'].includes(id)?[...OPER_PATHS,['cvp','공헌이익 − 고정비','단순 CVP 모형: 공헌이익 = 매출액 − 변동비']]:OPER_PATHS}
+function operText(id){const p=operOptions(id);return (p.find(x=>x[0]===(operChoice[id]||'gross'))||p[0])[1]}
+function operMenu(id){const paths=operOptions(id),current=operChoice[id]||'gross';return `<div class="oper-choice" role="group" aria-label="영업이익 계산 경로"><strong>영업이익 계산 경로 선택</strong><div class="oper-choice-buttons">${paths.map(x=>`<button type="button" class="oper-choice-btn ${current===x[0]?'selected':''}" aria-pressed="${current===x[0]}" onclick="setOperPath('${id}','${x[0]}')">${esc(x[1])}${x[0]==='interest'?' (조건부)':''}</button>`).join('')}</div><p class="i-tip">${esc((paths.find(x=>x[0]===current)||paths[0])[2])}</p></div>`}
+function setOperPath(id,path){if(!operOptions(id).some(x=>x[0]===path))return;operChoice[id]=path;const el=document.getElementById('inlineMathArea');if(el)el.innerHTML=inlineFormula(id)}
+function operToken(id,key='oper',plain='영업이익'){return itoken(id,key,plain,esc(operText(id)),plain)}
+function operMenuIfActive(id,keys){return keys.some(key=>inlineState[id]?.[key])?operMenu(id):''}
+function ipart(id,p){if(typeof p==='string')return esc(p);if(Array.isArray(p)&&typeof p[0]==='string'&&p.length===3)p=[p];if(Array.isArray(p)&&Array.isArray(p[0])){const [key,name,replacement]=p[0];const show=Array.isArray(replacement)?ifrac(esc(replacement[0]),esc(replacement[1])):esc(replacement);return key==='oper'&&name==='영업이익'?operToken(id,key):itoken(id,key,esc(name),show,name)}return esc(p)}
+function inlineDefined(id){const d=INLINE_DEFS[id];if(!d)return '';let expr='';if(d.num!==undefined){expr=ifrac(ipart(id,d.num),ipart(id,d.den))+(d.tail?` <span>${esc(d.tail)}</span>`:'')}else if(d.sum){expr=d.sum.map((p,i)=>`${i?'<span>'+esc(d.sum[i-1][1])+'</span>':''}${ipart(id,p[0])}`).join(' ');if(d.divide)expr=ifrac(expr,esc(d.divide))}else if(d.product){expr=d.product.map(p=>ipart(id,p)).join(' <span>×</span> ')}return `<div class="inline-math">${esc(d.left)} = ${expr}</div>${inlineState[id]?.oper?operMenu(id):''}${id==='F098'?`<div class="inline-math">공헌이익률(소수) = 1 − 변동비율(소수)</div><div class="inline-math">공헌이익률(%) = 100% − 변동비율(%)</div>`:''}${d.notice?`<p class="i-tip">${esc(d.notice)}</p>`:''}`}
+function itoken(id,key,plain,expanded,label){const active=!!inlineState[id][key];return `<button type="button" class="i-token" aria-label="${esc(label)} ${active?'접기':'펼치기'}" aria-pressed="${active}" title="클릭하여 ${active?'접기':'펼치기'}" onclick="toggleInline('${id}','${key}')">${active?expanded:plain}</button>`}
+function ifrac(n,d){return `<span class="i-frac"><span class="i-num">${n}</span><span class="i-den">${d}</span></span>`}
+function nestedPeriodToken(id,key,title,ratioKey,ratioTitle,numerator,denominator){
+ const periodOn=!!inlineState[id][key];
+ if(!periodOn)return itoken(id,key,title,'',title);
+ const ratio=itoken(id,ratioKey,ratioTitle,ifrac(esc(numerator),esc(denominator)),ratioTitle);
+ return `<button type="button" class="i-token i-collapse" title="회전기간 접기" aria-label="${title} 접기" onclick="toggleInline('${id}','${key}')">↶</button> ${ifrac('1',ratio)}`;
+}
+function inlineFormula(id){
+ if(id==='F052'){
+  const x=inlineState.F052;
+  // When the first term is expanded, expose its components as siblings—not nested buttons.
+  const expense=x.expense
+   ? `<button type="button" class="i-token i-collapse" aria-label="영업비용 접기" onclick="toggleInline('F052','expense')">↶ 접기</button> (매출액 − ${operToken(id)} − 감가상각비)`
+   : itoken(id,'expense','영업비용 − 감가상각비','', '영업비용 − 감가상각비');
+  const period=ipart(id,INLINE_DEFS.F052.product[1]);
+  return `<div class="inline-math">1회전운전자본(= 1회전운전자금)</div>
+  <div class="i-tip"><strong>방법 ① 평균잔액 이용</strong> · 재고자산·매출채권·매입채무의 평균잔액이 주어진 경우</div>
+  <div class="inline-math">1회전운전자본 = 평균재고자산 + 평균매출채권 − 평균매입채무</div>
+  <div class="i-tip"><strong>방법 ② 운전기간 이용</strong> · 매출액·영업이익·감가상각비·운전기간이 주어진 경우</div>
+  <div class="inline-math">1회전운전자본 = ${expense} <span>×</span> ${period}</div>
+  ${x.expense?operMenuIfActive(id,['oper']):''}
+  <p class="i-tip"><strong>문제의 자료에 따라 두 계산법 중 적절한 방법을 선택하세요.</strong> 1회전 운전기간은 반드시 <strong>년 단위</strong>로 적용합니다. 90일이면 360일 기준은 90/360 = 0.25년, 365일 기준은 90/365년입니다. 문제에서 주어진 연간 일수 기준을 따르세요.</p>
+  <p class="i-tip">두 방법은 동일한 운전자금 소요를 서로 다른 자료로 추정하는 방식이며, 평균잔액·기간·원가 기준 등이 다르면 계산 결과가 일치하지 않을 수 있습니다.</p>`;
+ }
+
+ if(id==='F087'){
+  const cm=itoken(id,'cm','공헌이익','매출액 − 변동비','공헌이익');
+  const op=operToken(id,'profit');
+  return `<div class="inline-math">DOL = ${ifrac('영업이익 변화율','매출액 변화율')}</div><div class="inline-math">= ${ifrac(cm,op)}</div>${operMenuIfActive(id,['profit'])}<p class="i-tip">고정비 및 설비자산 의존도를 분석합니다. 공헌이익식은 단일한 원가구조를 가정한 관련 범위에서 적용합니다.</p>`;
+ }
+ if(id==='F089'){
+  const net=itoken(id,'interest','세전순이익(EBT)','영업이익 − 이자비용','세전순이익(EBT)');
+  const numerator=operToken(id,'oper','영업이익(EBIT)');
+  return `<div class="inline-math">DFL = ${ifrac('EPS 변화율','영업이익 변화율')}</div><div class="inline-math">= ${ifrac(numerator,net)}</div>${operMenuIfActive(id,['oper'])}<p class="i-tip">영업이익(EBIT)을 동일하게 취급하는 단순 모형에서만 위 영업이익 대체 경로를 사용합니다. 이자비용이 일정하고 우선주 배당 등 별도 조정이 없을 때의 단순식입니다.</p>`;
+ }
+ if(id==='F091'){
+  const x=inlineState.F091;
+  const dol=x.dol ? ifrac(itoken(id,'cm','공헌이익','매출액 − 변동비','공헌이익'),operToken(id,'profit')) : itoken(id,'dol','DOL','DOL','DOL');
+  const dfl=x.dfl ? ifrac(operToken(id,'profit2','영업이익(EBIT)'),'영업이익 − 이자비용') : itoken(id,'dfl','DFL','DFL','DFL');
+  const dolToggle=x.dol?`<button type="button" class="i-token i-collapse" onclick="toggleInline('F091','dol')" aria-label="DOL 접기">↶ DOL 접기</button>`:'';
+  const dflToggle=x.dfl?`<button type="button" class="i-token i-collapse" onclick="toggleInline('F091','dfl')" aria-label="DFL 접기">↶ DFL 접기</button>`:'';
+  return `<div class="inline-math">DCL = ${dolToggle} ${dol} × ${dflToggle} ${dfl}</div>${operMenuIfActive(id,['profit','profit2'])}<div class="inline-math">= ${ifrac('EPS 변화율','매출액 변화율')}</div><div class="inline-math">= ${ifrac('공헌이익','영업이익 − 이자비용')}</div><p class="i-tip">DOL과 DFL을 먼저 펼친 뒤 영업이익을 클릭해 계산 경로를 선택하세요. 변화율의 ‘영업이익’은 치환하지 않습니다. ↶ 버튼으로 각 비율을 접을 수 있습니다. 동일한 단순 모형의 적용 조건을 사용합니다.</p>`;
+ }
+ if(id==='F094'){
+  return `<div class="inline-math">FBEP = ${ifrac('N₁ × I₂ − N₂ × I₁','N₁ − N₂')}</div><div class="inline-math">${ifrac('(EBIT − I₁)(1−t)','N₁')} = ${ifrac('(EBIT − I₂)(1−t)','N₂')}</div><p class="i-tip">N: 각 대안의 주식수, I: 이자비용. 동일 세율·우선주 배당 없음·N₁≠N₂인 비교에서 도출됩니다.</p><p class="notice">FBEP 수준에서 총자본 대비 영업이익률(ROA)는 이자율과 일치한다</p>`;
+ }
+ if(id==='F112'){
+  const op=itoken(id,'profit','예상영업이익',`${itoken(id,'cm','총공헌이익','(단위당 판매가격 − 단위당 변동비) × 예상판매량','총공헌이익')} − 고정비`,'예상영업이익');
+  return `<div class="inline-math">${op} ≷ FBEP</div><p class="i-tip">예상영업이익이 FBEP보다 크면 부채 사용 유리, 작으면 부채 미사용 유리(동일 투자 규모·금리의 단순 모형).</p><p class="notice">FBEP 수준에서 총자본 대비 영업이익률(ROA)는 이자율과 일치한다</p>`;
+ }
+
+ if(id==='F073'){
+  const cps=itoken(id,'cps','CPS(주당현금흐름비율)',ifrac('영업활동으로 인한 현금흐름','총유통보통주식수'),'CPS');
+  return `<div class="inline-math">PCR = ${ifrac('실제주가',cps)}</div><div class="inline-math">= ${ifrac('시가총액','영업활동으로 인한 현금흐름')}</div><p class="i-tip">CPS = 영업활동으로 인한 현금흐름 ÷ 총유통보통주식수. 등식은 주식수 기준이 동일할 때 성립합니다.</p>`;
+ }
+ if(id==='F067'){
+  const eps=itoken(id,'eps','EPS(주당순이익)',ifrac('당기순이익','주식수'),'EPS');
+  const shares=itoken(id,'cap','시가총액','실제주가 × 주식수','시가총액');
+  const earnings=itoken(id,'earn','당기순이익','EPS × 주식수','당기순이익');
+  return `<div class="inline-math">PER = ${ifrac('실제주가',eps)}</div><div class="inline-math">= ${ifrac(shares,earnings)}</div><p class="i-tip">보통주 귀속 이익 및 주식수의 기준이 서로 일치한다는 단순화 조건에서 계산합니다.</p>`;
+ }
+ if(id==='F068'){
+  const bps=itoken(id,'bps','BPS(주당순장부가치)',ifrac('자기자본','주식수'),'BPS');
+  const cap=itoken(id,'cap','시가총액','실제주가 × 주식수','시가총액');
+  const equity=itoken(id,'equity','자기자본','BPS × 주식수','자기자본');
+  return `<div class="inline-math">PBR = ${ifrac('실제주가',bps)}</div><div class="inline-math">= ${ifrac(cap,equity)}</div><p class="i-tip">보통주 귀속 순자산과 주식수의 기준 일치 여부를 확인하세요.</p>`;
+ }
+ if(id==='F070'){
+  const r=itoken(id,'rate','r(자기자본비용)','Rf + β × (Rm − Rf)','자기자본비용');
+  const b=itoken(id,'retain','1 − b','배당성향','1 − 유보율');
+  return `<div class="inline-math">정상 PER = ${ifrac(`(${b}) × (1 + g)`,`${r} − g`)}</div><p class="i-tip">r = 무위험수익률 + β × 시장위험프리미엄(CAPM). 분자의 1−b는 배당성향이고 r &gt; g입니다.</p>`;
+ }
+ if(id==='F075'){
+  const n=itoken(id,'noplat','NOPLAT','영업이익 − 조정된 법인세','NOPLAT');
+  const cost=itoken(id,'cost','투하자본조달비용','투하자본 × WACC','투하자본조달비용');
+  const capital=itoken(id,'capital','투하자본','총자산 − 비영업자산 − 비이자발생부채','투하자본');
+  const roic=itoken(id,'roic','ROIC',ifrac('NOPLAT','투하자본'),'ROIC');
+  const wacc=itoken(id,'wacc','WACC','Rd(1−t) × D/(D+E) + Re × E/(D+E)','WACC');
+  return `<div class="inline-math">EVA = ${n} − ${cost}</div><div class="inline-math">= ${capital} × (${roic} − ${wacc})</div><p class="i-tip">ROIC와 WACC를 비교할 때 투하자본·기간·시장가치 가중치의 기준을 맞추세요.</p>`;
+ }
+
+ if(id==='F050'){const a=nestedPeriodToken(id,'inv','재고자산회전기간(년)','invTurn','재고자산회전율','매출액','재고자산');const b=nestedPeriodToken(id,'ar','매출채권회수기간(년)','arTurn','매출채권회전율','매출액','평균매출채권');return `<div class="inline-math">영업순환주기(년) = ${a} <span>+</span> ${b}</div><p class="i-tip">회전기간을 먼저 클릭하고, 나타난 회전율을 다시 클릭하면 매출액/자산으로 펼쳐집니다. ↶ 버튼으로 회전기간을 접을 수 있습니다.</p>`;}
+ if(id==='F079'){
+  let a=itoken(id,'margin','매출액순이익률',ifrac('당기순이익','매출액'),'매출액순이익률');
+  let b=itoken(id,'turn','총자산회전율',ifrac('매출액','총자산'),'총자산회전율');
+  return `<div class="inline-math">ROI = ${ifrac('당기순이익','총자산')}</div><div class="inline-math">= ${a} <span>×</span> ${b}</div>`;
+ }
+ if(id==='F106'){
+  let cm=itoken(id,'cm','단위당 공헌이익','단위당 판매가격 − 단위당 변동비','단위당 공헌이익');
+  return `<div class="inline-math">BEP 판매량 = ${ifrac('고정비',cm)}</div>`;
+ }
+ if(id==='F080'){
+  const x=inlineState.F080;
+  const a=itoken(id,'margin','매출액순이익률',ifrac('당기순이익','매출액'),'매출액순이익률');
+  const b=itoken(id,'turn','총자산회전율',ifrac('매출액','총자산'),'총자산회전율');
+  const r=itoken(id,'roi','ROI',`${a} × ${b}`,'ROI');
+  const li=itoken(id,'liab','부채비율',ifrac('부채총계','자기자본'),'부채비율');
+  const mult=itoken(id,'mult','자기자본승수',`(1 + ${li})`,'자기자본승수');
+  return `<div class="inline-math">ROE = ${ifrac('당기순이익','자기자본')}</div><div class="inline-math">= ${r} × ${mult}</div>`;
+ }
+ return inlineDefined(id);
+}
+function inlinePanel(d){return `<div class="panel" id="inlineFormulaLab"><h2 class="sectionTitle">공식 안에서 바로 펼치기 <span class="pill">인라인 치환</span></h2><p class="muted">파란 점선으로 표시된 항목을 직접 눌러 계산식으로 펼쳐 보세요. 다시 누르면 원래 이름으로 돌아옵니다.</p><div class="inline-lab" id="inlineMathArea">${inlineFormula(d.id)}</div><p class="i-tip">항목별로 독립적으로 펼칠 수 있으며 수식의 값은 변하지 않습니다.</p>${['F079','F080'].includes(d.id)?'<p class="notice">제5절의 자산·자본과 회전율은 동일한 잔액 기준입니다. 제3절의 평균잔액 기준과 혼합하지 마세요. 부채비율은 소수(배수)로 사용합니다.</p>':''}</div>`}
+function toggleInline(id,key){if(!inlineState[id]||!(key in inlineState[id]))return;inlineState[id][key]=!inlineState[id][key];if(id==='F052'&&key==='expense'&&!inlineState[id].expense)inlineState[id].oper=false;if(id==='F091'&&key==='dol'&&!inlineState[id].dol)inlineState[id].profit=false;if(id==='F091'&&key==='dfl'&&!inlineState[id].dfl)inlineState[id].profit2=false;const el=document.getElementById('inlineMathArea');if(el)el.innerHTML=inlineFormula(id)}
+function substitutionPanel(d){
+ if(['F079','F080','F106','F067','F068','F070','F075','F087','F089','F091','F094','F112'].includes(d.id)||INLINE_DEFS[d.id])return inlinePanel(d);
+ const data=SUBSTITUTIONS[d.id];if(!data)return '';
+ return `<div class="panel" id="substitutionLab"><h2 class="sectionTitle">공식 클릭 치환 · 확장 실험실 <span class="pill">검토 필요</span></h2><p class="muted">${esc(data.intro)} 아래 구성요소를 클릭하면 정의와 치환 결과식이 펼쳐집니다. 역산은 표시하지 않습니다.</p><div class="sub-panel"><div class="sub-caption">원래 공식</div><div class="sub-math">${renderFormula(data.base)}</div><div class="sub-buttons">${data.parts.map((p,i)=>`<button type="button" class="sub-token ${subSelections[d.id]===i?'active':''}" onclick="chooseSubstitution('${d.id}',${i})" aria-pressed="${subSelections[d.id]===i}">${esc(p[0])} <span aria-hidden="true">↗</span></button>`).join('')}</div><div id="substitutionResult">${substitutionResult(d.id)}</div></div></div>`
+}
+function substitutionResult(id){const d=SUBSTITUTIONS[id];if(!d)return '';const n=subSelections[id];if(n===undefined)return `<p class="sub-note">구성요소를 선택하면 정의 및 확장식이 여기에 나타납니다.</p>`;const p=d.parts[n];return `<div class="sub-result"><div class="sub-label">① 선택한 구성요소의 정의</div><div class="sub-math">${renderFormula(p[1])}</div><hr style="border:0;border-top:1px solid #e1e9f5;margin:16px 0"><div class="sub-label">② 원래 식에 대입한 결과</div><div class="sub-math">${renderFormula(p[2])}</div><p class="sub-note">${esc(p[3])}</p></div>`}
+function chooseSubstitution(id,i){subSelections[id]=subSelections[id]===i?undefined:i;const d=DB.find(x=>x.id===id);const panel=document.querySelector('#substitutionLab');if(panel)panel.outerHTML=substitutionPanel(d)}
+
+// Shared Smart Learning detail layout; existing formula and calculation data remain unchanged.
+const smartDetailFoldState={};
+function smartDetailFold(id,key,title,body){
+ const opened=!!smartDetailFoldState[id+'-'+key];
+ return `<section class="sd-fold"><button type="button" class="sd-fold-toggle" id="sd-toggle-${key}" aria-expanded="${opened}" aria-controls="sd-body-${key}" onclick="smartDetailToggle('${id}','${key}')"><span>${esc(title)}</span><span aria-hidden="true">${opened?'−':'+'}</span></button><div class="sd-fold-body" id="sd-body-${key}" ${opened?'':'hidden'}>${body}</div></section>`;
+}
+function smartDetailToggle(id,key){
+ const k=id+'-'+key,open=!(smartDetailFoldState[k]);smartDetailFoldState[k]=open;
+ const body=document.getElementById('sd-body-'+key),toggle=document.getElementById('sd-toggle-'+key);
+ if(body)body.hidden=!open;if(toggle){toggle.setAttribute('aria-expanded',String(open));const icon=toggle.lastElementChild;if(icon)icon.textContent=open?'−':'+'}
+}
+function smartDetailView(d,b){
+ const links=(b?.related||[]).map(id=>DB.find(x=>x.id===id)).filter(Boolean);
+ const sectionTwo=d.chapter==='제2절';
+ const legacySub=sectionTwo||b?'':substitutionPanel(d);
+ const hasInline=sectionTwo||!!b||legacySub.includes('id="inlineMathArea"');
+ const math=hasInline?inlineFormula(d.id):'';
+ const hasTokens=math.includes('class="i-token');
+ const concept=/미확정|일반적 정의|포괄|\(개념\)/.test(d.formula);
+ const help=hasTokens?'파란 점선 항목을 누르면 계산식으로 펼쳐집니다. 다시 누르면 원래 이름으로 돌아옵니다.':'계산 기준과 구성요소를 확인해 보세요.';
+ const note=['F079','F080'].includes(d.id)?'<p class="notice">제5절의 자산·자본과 회전율은 동일한 잔액 기준입니다. 제3절의 평균잔액 기준과 혼합하지 마세요. 부채비율은 소수(배수)로 사용합니다.</p>':'';
+ const support=sectionTwo?'':(hasInline?'':legacySub)+curatedDetail(d)+extraFormulaPanel(d)+supportingFormulaPanel(d);
+ const related=links.length?`<section class="sd-section sd-related"><h2>관련 공식</h2><div class="related">${links.map(x=>`<button type="button" onclick="detail('${x.id}')">${esc(x.name)} ↗</button>`).join('')}</div></section>`:'';
+ const quiz=(VERIFIED_QUIZZES[d.id]||b?.quiz||(!sectionTwo&&b))?smartDetailFold(d.id,'quiz','계산 퀴즈',quizPanel(b)):'';
+ const memo=smartDetailFold(d.id,'memo','나의 학습 메모',memoPanel(d.id).replace('<h2 class="sectionTitle">나의 학습 메모</h2>',''));
+ return stepNav('detail',Number(d.chapter.match(/\d+/)?.[0]||state.chapter||1))+`<article class="smart-detail" data-pilot-formula="${d.id}" data-detail-type="${hasInline?(hasTokens?'interactive':'inline-static'):(concept?'concept':'static')}">
+ <header class="sd-heading" style="background:none;padding:0;color:inherit"><span class="sd-kicker">${esc(d.chapter)} · ${esc(d.category)} · ${esc(d.id)}</span><h1>${esc(d.name)}</h1><p>${esc(DICT_MEANINGS[d.id]||b?.subtitle||'')}</p>${b?.subtitle?`<p class="sd-question">${esc(b.subtitle)}</p>`:''}<span class="sd-status">공식 검증 상태: ${esc(d.status)}</span></header>
+ <section class="sd-section sd-formula" ${hasInline?'id="inlineFormulaLab"':''}><div><span class="sd-kicker">${concept?'핵심 개념':'핵심 공식'}</span><h2>${hasTokens?'공식과 계산 경로':concept?'개념 · 확인 사항':'기본 공식'}</h2></div>${hasInline?`<div class="inline-lab" id="inlineMathArea">${math}</div>`:concept?`<div class="sd-concept">${esc(d.formula)}</div>`:`<div class="formula">${renderFormula(d.formula)}</div>`}${concept?'':`<p class="sd-desc">${help}</p>`}${hasTokens?'<p class="sd-desc">항목별로 독립적으로 펼칠 수 있으며 수식의 값은 변하지 않습니다.</p>':''}${note}</section>
+ ${support?`<div class="sd-support">${support}</div>`:''}${related}${quiz}${memo}</article>`;
+}
+function detailView(){const d=DB.find(x=>x.id===state.id);return d?smartDetailView(d,BETA[d.id]):''}
+
+function curatedDetail(d){
+ const f={
+ F066:{title:'EV(기업가치)의 구성',items:[['EV(기업가치)','EV = 시가총액 + 순차입금'],['순차입금 치환','EV = 시가총액 + (총차입금 − 현금예금)'],['평가배수와 연결','EV/EBITDA = EV ÷ EBITDA']]},
+ F087:{title:'DOL(영업레버리지도)의 개념과 변형식',concept:'영업비용에서 **고정비**가 차지하는 정도와 **설비자산**에 대한 의존도를 나타냄',items:[['변화율 기준','DOL = 영업이익 변화율 ÷ 매출액 변화율'],['공헌이익으로 치환','DOL = 공헌이익 ÷ 영업이익'],['공헌이익의 구성','공헌이익 = 매출액 − 변동비']]},
+ F089:{title:'DFL(재무레버리지도)의 개념과 변형식',concept:'**이자비용**이라는 재무고정비의 부담 정도와 **부채**에 대한 의존도를 나타냄',items:[['변화율 기준','DFL = EPS 변화율 ÷ 영업이익 변화율'],['단순 모형','DFL = 영업이익 ÷ (영업이익 − 이자비용)']]},
+ F091:{title:'DCL(결합레버리지도)의 변형식',items:[['기본식','DCL = DOL × DFL'],['변화율 기준','DCL = EPS 변화율 ÷ 매출액 변화율'],['단순 모형','DCL = 공헌이익 ÷ (영업이익 − 이자비용)']]},
+ F094:{title:'FBEP의 의미와 비교',concept:'자본구성비가 다른 두 조달 대안에서 EPS가 같아지는 영업이익 수준입니다.',items:[['EPS 일치','(EBIT − I₁) ÷ N₁ = (EBIT − I₂) ÷ N₂'],['자본조달분기점','FBEP = (N₁ × I₂ − N₂ × I₁) ÷ (N₁ − N₂)']]},
+ F112:{title:'자본조달분기점의 활용',concept:'자본조달분기점의 영업이익과 예상영업이익을 비교합니다. 동일 차입이자율, 동일 총자산 등의 단순 모형에서 ROA와 이자율을 비교하는 해석이 성립합니다.',items:[['예상영업이익 > FBEP','부채 조달이 상대적으로 유리\nROA > 이자율 (단순 모형)'],['예상영업이익 < FBEP','부채 미사용이 상대적으로 유리\nROA < 이자율 (단순 모형)'],['BEP와 연결','예상영업이익 = 예상매출액 − 예상변동비 − 고정비 = (판매가격 − 단위변동비) × 예상판매량 − 고정비']]}
+ };
+ if(['F094','F112'].includes(d.id)) f[d.id].examStatement='FBEP 수준에서 총자본 대비 영업이익률(ROA)는 이자율과 일치한다';
+ const x=f[d.id];if(!x)return '';
+ return `<div class="panel"><h2 class="sectionTitle">${esc(x.title)}</h2>${x.concept?(['F087','F089'].includes(d.id)?`<div class="concept-focus"><span class="concept-eyebrow">핵심 개념</span><p>개념: ${esc(x.concept).replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')}</p></div>`:`<p class="muted">${esc(x.concept)}</p>`):''}${x.examStatement?`<div class="notice"><strong>시험 핵심 문장</strong><p>${esc(x.examStatement)}</p><small>동일 자산·동일 차입이자율 등을 전제로 하는 단순 모형에서 해석하세요.</small></div>`:''}${x.items.map(z=>`<div class="step"><strong>${esc(z[0])}</strong><div class="equation">${d.id==='F112'&&z[1].includes('\n')?`<div class="fbep-two-lines">${z[1].split('\n').map(line=>`<strong>${esc(line)}</strong>`).join('')}</div>`:renderFormula(z[1])}</div></div>`).join('')}${['F087','F089','F091','F094','F112'].includes(d.id)?'<p class="muted">단순식은 일정한 가격·비용구조, 세율, 우선주 조정 여부 등의 적용 조건을 확인해야 합니다.</p>':''}</div>`;
+}
+function extraFormulaPanel(d){
+ const extra={
+ F025:{label:'영업이익 연결',base:'영업이익 = 매출총이익 − 판매비와관리비',detail:'매출총이익 = 매출액 − 매출원가. 판관비율은 별도 탐색 항목에서 제외했지만 비용 자체는 공식의 연결 요소로 유지합니다.'},
+ F026:{label:'세전순이익 연결',base:'세전순이익 = 영업이익 ± 영업외손익',detail:'법인세비용차감전순이익을 구할 때 영업외손익을 더하거나 뺍니다.'},
+ F027:{label:'세후순이익 연결',base:'세후순이익 = 세전순이익 − 법인세비용',detail:'순이익률의 분자인 당기순이익과 연결됩니다.'},
+ F070:{label:'CAPM으로 할인율 계산',base:'정상 PER = (1 − b)(1 + g) / (r − g)',detail:'r = Rf + β × (Rm − Rf) = 무위험자산수익률 + β × 시장위험프리미엄. r은 할인율·자기자본비용·주주 요구수익률을 뜻합니다. b는 유보율이며 r > g라는 조건이 필요합니다.'}
+ };const x=extra[d.id];if(!x)return '';
+ return `<div class="panel"><h2 class="sectionTitle">추가 공식 연결 · ${esc(x.label)}</h2><div class="formula small">${renderFormula(x.base)}</div><p class="muted">${esc(x.detail)}</p>${d.id==='F070'?'<div class="step"><strong>할인율 계산 예시</strong><div class="equation">무위험수익률 3% + 베타 1.2 × 시장위험프리미엄 5% = 자기자본비용 9%</div></div>':''}</div>`;
+}
+
+function supportingFormulaPanel(d){
+ const ids=SUPPORT7[d.id]||[];
+ if(!ids.length)return '';
+ return `<div class="panel"><h2 class="sectionTitle">연관 보조 공식</h2><p class="muted">이 공식의 계산·해석에 필요한 보조식입니다. 공식 이름을 누르면 별도의 상세화면으로 이동합니다.</p>${ids.map(id=>{let x=DB.find(t=>t.id===id);return x?`<div class="step"><div class="stephead"><button class="btn" onclick="detail('${id}')">${esc(x.name)} ↗</button></div><div class="equation">${renderFormula(x.formula)}</div></div>`:''}).join('')}</div>`;
+}
+const VERIFIED_QUIZZES={"F008":[["기본식","유동자산 180억, 유동부채 90억일 때 유동비율(%)은?",200,"180 ÷ 90 × 100 = 200%"],["확장식","유동자산 240억, 유동부채 160억일 때 유동비율(%)은?",150,"240 ÷ 160 × 100 = 150%"]],"F011":[["기본식","순운전자본 60억, 총자본 400억일 때 순운전자본비율(%)은?",15,"60 ÷ 400 × 100 = 15%"],["확장식","유동자산 190억, 유동부채 110억, 총자본 400억이면 순운전자본비율(%)은?",20,"순운전자본 = 190 − 110 = 80억; 80 ÷ 400 × 100 = 20%"]],"F012":[["기본식","부채 150억, 자기자본 100억인 기업의 부채비율(%)은?",150,"150 ÷ 100 × 100 = 150%"]],"F025":[["기본식","영업이익 30억, 매출액 300억일 때 매출액영업이익률(%)은?",10,"30 ÷ 300 × 100 = 10%"],["확장식","매출총이익 80억, 판매비와관리비 20억, 매출액 300억이면 매출액영업이익률(%)은?",20,"영업이익 = 80 − 20 = 60억; 60 ÷ 300 × 100 = 20%"]],"F027":[["기본식","당기순이익 24억, 매출액 300억일 때 매출액순이익률(%)은?",8,"24 ÷ 300 × 100 = 8%"],["확장식","세전순이익 50억, 법인세비용 10억, 매출액 400억일 때 매출액순이익률(%)은?",10,"당기순이익 = 50 − 10 = 40억; 40 ÷ 400 × 100 = 10%"]],"F030":[["기본식","전기 매출액 200억, 당기 매출액 240억이면 매출액증가율(%)은?",20,"(240 ÷ 200 − 1) × 100 = 20%"]],"F035":[["기본식","매출액 600억, 평균총자산 300억일 때 총자산회전율(회)은?",2,"600 ÷ 300 = 2회"],["확장식","매출액 600억, 기초총자산 200억, 기말총자산 400억이면 총자산회전율(회)은?",2,"평균총자산 = (200 + 400) ÷ 2 = 300억; 600 ÷ 300 = 2회"]],"F040":[["기본식","매출액 480억, 재고자산 120억일 때 재고자산회전율(회)은?",4,"교재 기준: 480 ÷ 120 = 4회"]],"F047":[["기본식","당기순이익 40억, 평균총자산 400억이면 제3절 ROI(%)는?",10,"40 ÷ 400 × 100 = 10%"]],"F067":[["기본식","주가 30,000원, EPS 3,000원인 기업의 PER(배)은?",10,"30,000 ÷ 3,000 = 10배"],["확장식","시가총액 800억, 당기순이익 40억일 때 PER(배)은?",20,"800 ÷ 40 = 20배"]],"F068":[["기본식","주가 20,000원, BPS 10,000원일 때 PBR(배)은?",2,"20,000 ÷ 10,000 = 2배"],["확장식","시가총액 600억, 자기자본 300억이면 PBR(배)은?",2,"600 ÷ 300 = 2배"]],"F079":[["기본식","당기순이익 30억, 총자산 300억이면 제5절 ROI(%)는?",10,"30 ÷ 300 × 100 = 10%"],["확장식","매출액순이익률 5%, 총자산회전율 2회이면 ROI(%)는?",10,"0.05 × 2 × 100 = 10%"]],"F080":[["기본식","당기순이익 30억, 자기자본 150억이면 제5절 ROE(%)는?",20,"30 ÷ 150 × 100 = 20%"],["확장식","매출액순이익률 5%, 총자산회전율 2회, 부채비율 100%이면 ROE(%)는?",20,"0.05 × 2 × (1 + 1.00) × 100 = 20%"]],"F087":[["기본식","매출액변화율 10%, 영업이익변화율 20%일 때 DOL은?",2,"20% ÷ 10% = 2"],["확장식","공헌이익 80억, 영업이익 40억일 때 DOL은?",2,"80 ÷ 40 = 2"]],"F089":[["기본식","영업이익변화율 10%, EPS변화율 15%일 때 DFL은?",1.5,"15% ÷ 10% = 1.5"],["확장식","영업이익 90억, 세전순이익 60억일 때 단순모형 DFL은?",1.5,"90 ÷ 60 = 1.5"]],"F091":[["기본식","DOL 2, DFL 1.5일 때 DCL은?",3,"2 × 1.5 = 3"]],"F098":[["기본식","공헌이익 120억, 매출액 400억일 때 공헌이익률(%)은?",30,"120 ÷ 400 × 100 = 30%"],["확장식","변동비율이 65%일 때 공헌이익률(%)은?",35,"100% − 65% = 35%"]],"F100":[["기본식","고정비 60억, 공헌이익률 30%일 때 BEP 매출액(억 원)은?",200,"60 ÷ 0.30 = 200억 원"]],"F106":[["기본식","고정비 120만원, 단위당 공헌이익 4만원일 때 BEP 판매량(개)은?",30,"120 ÷ 4 = 30개"],["확장식","고정비 150만원, 단위당 판매가격 10만원, 단위당 변동비 5만원이면 BEP 판매량(개)은?",30,"150 ÷ (10 − 5) = 30개"]]};
+function quizPanel(b){
+ const items=VERIFIED_QUIZZES[state.id] || (b?.quiz||[]).map(row=>['기본식',...row]);
+ if(!items.length)return '<p class="muted">이 항목은 아직 검증된 간단한 계산 문제가 없습니다.</p>';
+ const q=Math.min(state.q,items.length-1);state.q=q;
+ const [kind,txt,ans,explanation]=items[q];
+ return `<p class="muted">공식을 기억하고 숫자를 대입해 보세요. 복잡한 응용 없이 기본식과 확인된 확장식만 출제합니다.</p><div class="tabs">${items.map((it,i)=>`<button class="${i===q?'active':''}" onclick="state.q=${i};state.feedback=null;render()">문제 ${i+1}</button>`).join('')}</div><div class="quizbox"><strong>${esc(txt)}</strong><div style="margin-top:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input id="quizAnswer" type="number" step="any" placeholder="정답 숫자" onkeydown="if(event.key==='Enter')checkQuiz()"><button class="btn primary" onclick="checkQuiz()">정답 확인</button></div>${state.feedback!==null?`<div class="notice" style="margin-top:12px">${state.feedback?'✓ 정답입니다!':'다시 계산해 보세요.'} <strong>풀이: ${esc(explanation)}</strong></div>`:''}</div>`
+}
+function checkQuiz(){let el=document.querySelector('#quizAnswer');if(!el||!el.value.trim())return;let b=BETA[state.id];const items=VERIFIED_QUIZZES[state.id]||(b?.quiz||[]).map(row=>['기본식',...row]);if(!items.length)return;let a=Number(el.value);state.feedback=Math.abs(a-items[state.q][2])<.0001;render()}
+function memoPanel(id){let value='';try{value=localStorage.getItem('memo_'+id)||''}catch(e){}return `<div class="panel"><h2 class="sectionTitle">나의 학습 메모</h2><p class="muted">공식별로 자유롭게 기록해 보세요. 입력한 내용은 이 기기의 현재 브라우저에 자동 저장됩니다.</p><textarea class="memo" id="memo" placeholder="예: 이 공식은 평균총자산이 아니라 총자산! / 분모에 100을 곱하지 않기..." oninput="saveMemo('${id}',this.value)">${esc(value)}</textarea><div class="tiny" id="saveStatus" style="margin-top:7px">이 브라우저에서만 보관 · 파일을 다른 기기로 옮기면 메모가 함께 이동하지 않습니다.</div></div>`}
+function saveMemo(id,value){try{localStorage.setItem('memo_'+id,value);document.getElementById('saveStatus').textContent='✓ 자동 저장됨 · 이 브라우저에서만 보관'}catch(e){document.getElementById('saveStatus').textContent='⚠ 이 환경에서 로컬 저장이 차단되었습니다. 메모를 별도 보관해 주세요.'}}
+
+// v2.7: 제2·3절 대표 공식만 선택하여 암기. 자동 생성 변형식은 퀴즈 정답으로 사용하지 않는다.
+const MEMORY_IDS=['F008','F009','F010','F011','F012','F013','F015','F017','F018','F019','F020','F021','F027','F028','F029','F030','F031','F035','F036','F037','F038','F039','F040','F041','F042','F043','F044','F045','F046','F047','F048','F049','F050','F051','F052','F053','F054','F055','F056'];
+// Keep the original memorization order and storage IDs. Add genuine calculation formulas
+// from the remaining chapters, excluding concept-only or unconfirmed model entries.
+const memoryEligible = d => d && typeof d.formula==='string' &&
+ !/(미확정|확인 필요|개념|정의|포괄|판별식|가중치|판단|일반적 정의)/.test(d.formula) &&
+ /[=+−+×/÷-]|\d/.test(d.formula) &&
+ !/(지수법|기업부실의 정의|자본조달분기점의 활용)/.test(d.name) && d.name!=='생산성';
+const MEMORY_DB=[...MEMORY_IDS.map(id=>DB.find(d=>d.id===id)).filter(memoryEligible),
+ ...DB.filter(d=>!MEMORY_IDS.includes(d.id)&&memoryEligible(d))];
+const memoryState={chapter:'2',category:'all',filter:'all',index:0,reveal:false,shuffle:false};
+// 개별 공식 상태는 localStorage에 즉시 저장하며, 읽기/쓰기 성공을 검증한다.
+const MEMORY_PREFIX='formula_master_memory_v27_'; // 기존 베타 저장값과 호환
+let memoryStorageAvailable=false;
+function memoryStorageTest(){try{const k=MEMORY_PREFIX+'__probe__';localStorage.setItem(k,'ok');const ok=localStorage.getItem(k)==='ok';localStorage.removeItem(k);return ok}catch(e){return false}}
+memoryStorageAvailable=memoryStorageTest();
+function memoryKey(id){return MEMORY_PREFIX+id}
+function memoryRead(id){try{return localStorage.getItem(memoryKey(id))||''}catch(e){return ''}}
+function memoryStore(id,val){
+ try{localStorage.setItem(memoryKey(id),val);if(localStorage.getItem(memoryKey(id))!==val)throw Error('save verification failed');memoryStorageAvailable=true}
+ catch(e){memoryStorageAvailable=false;alert('브라우저가 로컬 저장을 차단했습니다. 브라우저에서 파일을 열거나 저장 권한을 확인해 주세요. 상태는 저장되지 않았습니다.')}
+ const remaining=memoryList(),position=remaining.findIndex(d=>d.id===id);memoryState.reveal=position>=0;if(position>=0)memoryState.index=position;else memoryState.index=Math.max(0,Math.min(memoryState.index,remaining.length-1));render();
+}
+function memoryReset(){
+ if(!confirm('공식 암기 상태 전체를 초기화할까요? 모름·헷갈림·암기 완료 기록만 삭제하며 학습 메모는 유지합니다.'))return;
+ try{MEMORY_DB.forEach(d=>localStorage.removeItem(memoryKey(d.id)));memoryState.index=0;memoryState.reveal=false;memoryState.filter='all';memoryShuffledIds=null;render()}
+ catch(e){alert('저장소가 차단되어 초기화할 수 없습니다.')}
+}
+
+// v3.1.5 — 개인 학습 기록은 서버가 아닌 이용자의 브라우저에서만 백업/복원한다.
+const STUDY_BACKUP_FORMAT='credit-analysis-master-study-backup';
+const STUDY_BACKUP_VERSION=1;
+const STUDY_BACKUP_STATUSES=new Set(['unknown','unsure','done']);
+function buildStudyBackup(){
+ const memory={},memos={};
+ DB.forEach(d=>{
+  const status=localStorage.getItem(memoryKey(d.id));
+  const memo=localStorage.getItem('memo_'+d.id);
+  if(STUDY_BACKUP_STATUSES.has(status))memory[d.id]=status;
+  if(memo!==null)memos[d.id]=memo;
+ });
+ return {format:STUDY_BACKUP_FORMAT,version:STUDY_BACKUP_VERSION,exportedAt:new Date().toISOString(),records:{memory,memos}};
+}
+function parseStudyBackup(raw){
+ if(typeof raw!=='string'||raw.length>2000000)throw Error('파일 크기 또는 형식이 올바르지 않습니다.');
+ let data;try{data=JSON.parse(raw)}catch(e){throw Error('JSON 파일을 읽을 수 없습니다.')}
+ if(!data||data.format!==STUDY_BACKUP_FORMAT||data.version!==STUDY_BACKUP_VERSION||!data.records||
+    !data.records.memory||!data.records.memos||
+    typeof data.records.memory!=='object'||Array.isArray(data.records.memory)||
+    typeof data.records.memos!=='object'||Array.isArray(data.records.memos))
+   throw Error('재무분석 마스터 학습 기록 백업 파일이 아닙니다.');
+ const ids=new Set(DB.map(d=>d.id)),entries=[];
+ for(const [id,value] of Object.entries(data.records.memory)){
+  if(!ids.has(id)||!STUDY_BACKUP_STATUSES.has(value))throw Error('암기 기록의 공식 ID 또는 상태가 올바르지 않습니다.');
+  entries.push([memoryKey(id),value]);
+ }
+ for(const [id,value] of Object.entries(data.records.memos)){
+  if(!ids.has(id)||typeof value!=='string'||value.length>100000)throw Error('학습 메모의 형식이 올바르지 않습니다.');
+  entries.push(['memo_'+id,value]);
+ }
+ return {entries,memoryCount:Object.keys(data.records.memory).length,memoCount:Object.keys(data.records.memos).length};
+}
+function applyStudyBackup(parsed){
+ const previous=parsed.entries.map(([key])=>[key,localStorage.getItem(key)]);
+ try{parsed.entries.forEach(([key,value])=>localStorage.setItem(key,value))}
+ catch(e){
+  previous.forEach(([key,value])=>{try{if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value)}catch(_){}});
+  throw Error('브라우저 저장 공간에 기록을 쓸 수 없습니다. 기존 기록을 확인해 주세요.');
+ }
+ memoryStorageAvailable=memoryStorageTest();
+}
+function exportStudyBackup(){
+ try{
+  const data=buildStudyBackup();
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download='재무분석마스터_학습기록_'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+ }catch(e){alert('백업 파일을 만들지 못했습니다. 브라우저 저장 권한을 확인해 주세요.');}
+}
+async function importStudyBackup(input){
+ const file=input.files&&input.files[0];
+ if(!file)return;
+ try{
+  if(file.size>2000000)throw Error('2MB 이하의 백업 파일을 선택해 주세요.');
+  const parsed=parseStudyBackup(await file.text());
+  if(!confirm('암기 기록 '+parsed.memoryCount+'개와 메모 '+parsed.memoCount+'개를 가져올까요?\n백업에 포함된 공식의 현재 기록은 덮어쓰며, 포함되지 않은 공식의 기록은 유지합니다.'))return;
+  applyStudyBackup(parsed);
+  memoryState.index=0;memoryState.reveal=false;memoryShuffledIds=null;render();
+  alert('복원 완료: 암기 상태 '+parsed.memoryCount+'개, 학습 메모 '+parsed.memoCount+'개');
+ }catch(e){alert('학습 기록을 가져오지 못했습니다.\n'+e.message)}
+ finally{input.value='';}
+}
+function backupControls(){
+ return '<div class="memory-backup"><div><strong>내 학습 기록 백업·복원</strong><p>암기 상태와 메모를 이 기기에 파일로 저장하거나 복원합니다. 서버나 GitHub로 전송하지 않습니다.</p></div><div class="memory-backup-actions"><button type="button" class="btn" onclick="exportStudyBackup()">↓ 학습 기록 내보내기</button><button type="button" class="btn" onclick="document.getElementById(\'backupFile\').click()">↑ 백업 파일 가져오기</button><input id="backupFile" type="file" accept=".json,application/json" style="display:none" onchange="importStudyBackup(this)" aria-label="학습 기록 백업 파일 선택"></div><small>현재 브라우저별 저장 방식입니다. 다른 기기에서는 백업 파일을 직접 가져와야 합니다.</small></div>';
+}
+
+let memoryReturnId='';
+function memoryOpenDetail(id){memoryReturnId=id;detail(id)}
+function memoryGoBack(){memoryReturnId='';state.view='memory';render();window.scrollTo(0,0)}
+let memoryShuffledIds=null;
+function memoryBaseList(){return MEMORY_DB.filter(d=>(memoryState.chapter==='all'||d.chapter==='제'+memoryState.chapter+'절')&&(memoryState.category==='all'||d.category===memoryState.category)&&(memoryState.filter==='all'||(memoryState.filter==='weak'&&['unknown','unsure'].includes(memoryRead(d.id)))||memoryRead(d.id)===memoryState.filter))}
+function memoryList(){
+ const list=memoryBaseList();if(!memoryState.shuffle)return list;
+ if(!memoryShuffledIds)memoryShuffleOrder(list);
+ const ranks=new Map(memoryShuffledIds.map((id,i)=>[id,i]));
+ return list.sort((a,b)=>(ranks.get(a.id)??Infinity)-(ranks.get(b.id)??Infinity));
+}
+function memoryShuffleOrder(list){
+ const ids=list.map(d=>d.id);
+ for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
+ if(ids.length>1&&ids.every((id,i)=>id===list[i].id)){ids.push(ids.shift())}
+ memoryShuffledIds=ids;
+}
+function memoryShuffleToggle(){
+ if(memoryBaseList().length<2&&!memoryState.shuffle)return;
+ memoryState.shuffle=!memoryState.shuffle;memoryShuffledIds=null;memoryState.index=0;memoryState.reveal=false;render();
+ document.getElementById('memoryFlip')?.focus?.({preventScroll:true});
+}
+function memoryChoose(field,value){memoryShuffledIds=null;memoryState[field]=value;memoryState.index=0;memoryState.reveal=false;if(field==='chapter')memoryState.category='all';render()}
+function memoryMove(delta){let list=memoryList();if(!list.length)return;memoryState.index=(memoryState.index+delta+list.length)%list.length;memoryState.reveal=false;render()}
+function memoryKeyboard(e){
+ if(state.view!=='memory'||e.defaultPrevented||e.isComposing||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
+ const target=e.target;
+ if(target?.isContentEditable||target?.closest?.('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role="textbox"],[role="combobox"]'))return;
+ const rating={'1':'unknown','2':'unsure','3':'done'}[e.key];
+ if(rating){const d=memoryList()[memoryState.index];if(!memoryState.reveal||!d)return;e.preventDefault();memoryStore(d.id,rating);document.getElementById('memoryFlip')?.focus?.({preventScroll:true});return}
+ const delta=e.key==='>'||e.key==='ArrowRight'?1:e.key==='<'||e.key==='ArrowLeft'?-1:0;
+ if(!delta||!memoryList().length)return;
+ e.preventDefault();memoryMove(delta);document.getElementById('memoryFlip')?.focus?.({preventScroll:true});
+}
+document.addEventListener?.('keydown',memoryKeyboard);
+function memoryToggle(){memoryState.reveal=!memoryState.reveal;render();const card=document.getElementById('memoryFlip');if(card){card.classList?.add('mf-animate');card.focus?.({preventScroll:true})}}
+let memorySettingsOpen=false,memoryRecordsOpen=false;
+function memoryPanelToggle(which){
+ const settings=which==='settings';if(settings)memorySettingsOpen=!memorySettingsOpen;else memoryRecordsOpen=!memoryRecordsOpen;
+ const panel=document.getElementById(settings?'memorySettings':'memoryRecords'),button=document.getElementById(settings?'memorySettingsToggle':'memoryRecordsToggle');
+ const open=settings?memorySettingsOpen:memoryRecordsOpen;
+ if(panel)panel.classList.toggle('is-open',open);
+ if(button){button.setAttribute('aria-expanded',String(open));if(button.lastElementChild)button.lastElementChild.textContent=open?'−':'+'}
+}
+function memoryRecordControls(){
+ const utility=`<div class="memory-utility"><span class="memory-persist">${memoryStorageAvailable?'✓ 저장 가능 · 새로고침 후에도 유지':'⚠ 브라우저 저장이 차단됨 · 새로고침 후 유지 불가'}</span><button type="button" class="memory-reset" onclick="memoryReset()">암기 기록 초기화</button></div><p class="memory-records-scope">계산형 공식 ${MEMORY_DB.length}개 대상 · 개념형·미확정 모형 제외</p>`;
+ const backup=backupControls().replace(/<\/div>$/,utility+'</div>');
+ return `<aside id="memoryRecords" class="memory-records ${memoryRecordsOpen?'is-open':''}"><button type="button" class="memory-records-toggle" id="memoryRecordsToggle" aria-expanded="${memoryRecordsOpen}" aria-controls="memoryRecordsBody" onclick="memoryPanelToggle('records')"><strong>학습 기록 관리</strong><span aria-hidden="true">${memoryRecordsOpen?'−':'+'}</span></button><div id="memoryRecordsBody" class="memory-records-body">${backup}</div></aside>`;
+}
+function memoryView(){let opts=MEMORY_DB.filter(d=>memoryState.chapter==='all'||d.chapter==='제'+memoryState.chapter+'절');let cats=[...new Set(opts.map(d=>d.category))];let list=memoryList();let total={unknown:0,unsure:0,done:0};MEMORY_DB.forEach(d=>{let v=memoryRead(d.id);if(v==='unknown')total.unknown++;else if(v==='unsure')total.unsure++;else if(v==='done')total.done++});
+ let filterNames={all:'전체 상태',weak:'모름·헷갈림',unknown:'모름',unsure:'헷갈림',done:'암기 완료', '':'미평가'};
+ let intro=`<h1 class="pageTitle">공식 암기 모드</h1><p class="desc">공식을 먼저 떠올린 뒤 정답을 확인하고, 스스로 숙지 상태를 기록하세요. 제1~7절의 계산 공식을 선택해 암기할 수 있습니다.</p>`;
+ const assessed=total.unknown+total.unsure+total.done;const progress=MEMORY_DB.length?Math.round(assessed/MEMORY_DB.length*100):0;
+ let controls=`<section class="memory-overview" aria-label="전체 암기 점검 현황"><div class="memory-progress"><div class="memory-progress-top"><span>전체 암기 점검</span><span>${assessed} / ${MEMORY_DB.length}개 · ${progress}%</span></div><div class="memory-progress-track" role="progressbar" aria-label="전체 암기 점검" aria-valuenow="${assessed}" aria-valuemin="0" aria-valuemax="${MEMORY_DB.length}"><div class="memory-progress-value" style="width:${progress}%"></div></div></div><div class="memory-stats"><span class="stat-unknown">모름 ${total.unknown}</span><span class="stat-unsure">헷갈림 ${total.unsure}</span><span class="stat-done">암기 완료 ${total.done}</span><span>미평가 ${MEMORY_DB.length-total.unknown-total.unsure-total.done}</span></div></section><section id="memorySettings" class="panel memory-settings ${memorySettingsOpen?'is-open':''}"><div class="memory-settings-heading">학습 범위 설정</div><button type="button" class="memory-settings-toggle" id="memorySettingsToggle" aria-expanded="${memorySettingsOpen}" aria-controls="memorySettingsBody" onclick="memoryPanelToggle('settings')"><span><strong>학습 범위 설정</strong><small>${memoryState.chapter==='all'?'전체 절':'제'+memoryState.chapter+'절'} · ${esc(memoryState.category==='all'?'전체 분류':memoryState.category)} · ${esc(filterNames[memoryState.filter])}</small></span><span aria-hidden="true">${memorySettingsOpen?'−':'+'}</span></button><div id="memorySettingsBody" class="memory-settings-body"><div class="memory-controls"><label>학습 절<select onchange="memoryChoose('chapter',this.value)">${[['1','제1절'],['2','제2절'],['3','제3절'],['4','제4절'],['5','제5절'],['6','제6절'],['7','제7절'],['all','전체 절']].map(([v,t])=>`<option value="${v}" ${memoryState.chapter===v?'selected':''}>${t}</option>`).join('')}</select></label><label>분석 분류<select onchange="memoryChoose('category',this.value)"><option value="all">전체 분류</option>${cats.map(c=>`<option value="${esc(c)}" ${memoryState.category===c?'selected':''}>${esc(c)}</option>`).join('')}</select></label><label>암기 상태<select onchange="memoryChoose('filter',this.value)">${Object.entries(filterNames).map(([v,t])=>`<option value="${v}" ${memoryState.filter===v?'selected':''}>${t}</option>`).join('')}</select></label></div><div class="memory-quick"><button type="button" class="${memoryState.filter==='weak'?'active':''}" aria-pressed="${memoryState.filter==='weak'}" onclick="memoryChoose('filter',memoryState.filter==='weak'?'all':'weak')">모름·헷갈림 집중 복습</button></div></div></section>`;
+ if(!list.length)return intro+controls+'<div class="memory-workspace"><div class="panel no memory-empty">선택한 조건에 해당하는 공식이 없습니다. 필터를 바꿔 주세요.</div>'+memoryRecordControls()+'</div>';
+ memoryState.index=Math.min(memoryState.index,list.length-1);let d=list[memoryState.index];let status=memoryRead(d.id);let answer=`<button type="button" id="memoryFlip" class="memory-flip ${memoryState.reveal?'memory-answer':'memory-hidden'}" aria-expanded="${memoryState.reveal}" aria-label="${memoryState.reveal?'공식 다시 가리기: '+esc(d.formula):'정답 공식 확인: '+esc(d.name)}" onclick="memoryToggle()"><span class="mf-face mf-front" aria-hidden="${memoryState.reveal}"><span class="mf-prompt">공식을 기억해 보세요.</span><span class="mf-hint">↻ 카드를 눌러 정답 확인</span></span><span class="mf-face mf-answer" aria-hidden="${!memoryState.reveal}">${renderFormula(d.formula)}<span class="mf-hint">↶ 다시 누르면 공식 가리기</span></span></button>`;
+ let assess=`<section class="memory-assessment" aria-label="암기 상태 평가"><div class="memory-assessment-heading"><strong>암기 상태 평가</strong><span>정답 확인 후 선택</span></div><div class="memory-actions memory-assess">${[['unknown','모름'],['unsure','헷갈림'],['done','암기 완료']].map(([v,t],i)=>`<button type="button" data-rating="${v}" class="btn ${memoryState.reveal&&status===v?'selected':''}" ${memoryState.reveal?'':'disabled'} aria-pressed="${status===v}" onclick="memoryStore('${d.id}','${v}')"><kbd aria-hidden="true">${i+1}</kbd><span class="memory-dot" aria-hidden="true"></span>${t}<span aria-hidden="true" style="display:inline-block;width:1em">${status===v?'✓':''}</span></button>`).join('')}</div></section>`;
+ return intro+controls+`<div class="memory-workspace"><div class="memory-card"><div class="memory-heading"><div><span class="tiny">${esc(d.chapter)} · ${esc(d.category)} · ${esc(d.id)}</span><h2 style="margin:5px 0;font-size:22px">${esc(d.name)}</h2></div><div class="memory-heading-tools"><button type="button" class="memory-shuffle" aria-pressed="${memoryState.shuffle}" ${list.length<2&&!memoryState.shuffle?'disabled':''} onclick="memoryShuffleToggle()" aria-label="${memoryState.shuffle?'기존 순서로 돌아가기':'카드 섞기'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h3c4 0 6 12 10 12h5m-4-4 4 4-4 4M3 18h3c4 0 6-12 10-12h5m-4-4 4 4-4 4"/></svg>${memoryState.shuffle?'섞기 켜짐':'카드 섞기'}</button><span class="memory-counter" aria-label="현재 학습 순서">현재 ${memoryState.index+1} / ${list.length}</span></div></div>${answer}${assess}<div class="memory-actions memory-nav-actions"><button class="btn" onclick="memoryMove(-1)">← 이전 공식</button><button class="btn memory-detail-link" onclick="memoryOpenDetail('${d.id}')">상세학습 보기</button><button class="btn" onclick="memoryMove(1)">다음 공식 →</button></div><p class="memory-key-hint"><kbd>&lt;</kbd> / <kbd>←</kbd> 이전 · <kbd>&gt;</kbd> / <kbd>→</kbd> 다음 · <kbd>Enter</kbd> 카드 전환 · <kbd>1</kbd> 모름 · <kbd>2</kbd> 헷갈림 · <kbd>3</kbd> 암기 완료</p><p class="memory-footnote">표시되는 정답은 기존 Master DB의 교재 대조 공식입니다. 공식의 변형 관계는 ‘상세학습 보기’에서 확인하세요.</p></div>${memoryRecordControls()}</div>`;
+}
+
+function render(){document.querySelectorAll('[data-nav]').forEach(el=>{const active=el.dataset.nav===state.view||(state.view==='detail'&&el.dataset.nav==='beta');el.classList.toggle('active',active);if(active)el.setAttribute?.('aria-current','page');else el.removeAttribute?.('aria-current')});app.innerHTML=state.view==='home'?homeView():state.view==='toc'?tocView():state.view==='map'?mapView():state.view==='browse'?browseView():state.view==='memory'?memoryView():state.view==='beta'?stepNav('beta',state.chapter||1)+`<h1 class="pageTitle">공식 상세학습</h1><p class="desc">제1절부터 제7절까지 학습할 공식을 선택하세요. 상세화면에서 직접 클릭하여 공식을 펼칠 수 있습니다.</p>`+`<div class="detail-index">${cards()}</div>`:detailView()};document.querySelectorAll('[data-nav]').forEach(el=>el.addEventListener('click',()=>{if(el.dataset.nav==='browse')state.chapter=0;nav(el.dataset.nav)}));render();
+</script></body></html>
